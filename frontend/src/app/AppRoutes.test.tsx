@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { I18nProvider } from '../i18n/I18nProvider';
@@ -34,7 +34,7 @@ function stubApi(me: (() => Response | Promise<Response>)[] = []) {
 }
 
 function renderAt(path: string) {
-  render(
+  return render(
     <I18nProvider>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -114,7 +114,9 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(location()).toHaveTextContent('/signup');
   });
 
-  it('a successful registration leads to the provisional view; a reload restores it with GET /me', async () => {
+  // QA-M11-001 (QA-01): esta prueba no recarga ni vuelve a consultar /me (solo hace el 401 inicial y
+  // el registro). La restauración tras recargar la comprueba la siguiente prueba.
+  it('a successful registration signs in and leads to the provisional view, without another GET /me', async () => {
     const u = userEvent.setup();
     const registered = { ...user, email: 'bea@example.com' };
     const fetchMock = vi.fn(async (url: string) => {
@@ -129,6 +131,54 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     await u.click(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByTestId('signed-in-as')).toHaveTextContent('bea@example.com');
     expect(location()).toHaveTextContent('/');
+    expect(fetchMock.mock.calls.map((call) => call[0])).toEqual(['/api/auth/me', '/api/auth/register']);
+  });
+
+  it('after a full remount (a reload), a new app instance restores the session only from GET /api/auth/me', async () => {
+    const u = userEvent.setup();
+    const registered = { ...user, email: 'bea@example.com' };
+
+    // 1. Primera instancia: sin sesión, se registra y queda autenticada.
+    const first = vi.fn(async (url: string) => {
+      if (url === '/api/auth/me') return unauthenticated();
+      if (url === '/api/auth/register') return json(201, { user: registered });
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    vi.stubGlobal('fetch', first);
+    const firstApp = renderAt('/signup');
+    await u.type(await screen.findByLabelText('Email'), 'bea@example.com');
+    await u.type(screen.getByLabelText('Password'), 'correct horse battery');
+    await u.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(await screen.findByTestId('signed-in-as')).toHaveTextContent('bea@example.com');
+
+    // 2. Se desmonta por completo: no queda ningún árbol de React ni SessionProvider.
+    firstApp.unmount();
+    expect(screen.queryByTestId('signed-in-as')).not.toBeInTheDocument();
+    expect(firstApp.container).toBeEmptyDOMElement();
+
+    // 3. Nueva instancia con otro fetch: /me responde 200, pero solo cuando la prueba lo libera.
+    let releaseMe!: () => void;
+    const second = vi.fn(async (url: string) => {
+      if (url === '/api/auth/me') {
+        await new Promise<void>((resolve) => (releaseMe = resolve));
+        return json(200, { user: registered });
+      }
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    vi.stubGlobal('fetch', second);
+    renderAt('/');
+
+    // 4. Arranca sin sesión conocida: nada se ha heredado de la primera instancia.
+    expect(screen.getByText('Loading…')).toHaveAttribute('role', 'status');
+    expect(screen.queryByTestId('signed-in-as')).not.toBeInTheDocument();
+    await waitFor(() => expect(second).toHaveBeenCalledTimes(1));
+    expect(second).toHaveBeenCalledWith('/api/auth/me', expect.objectContaining({ method: 'GET', credentials: 'same-origin' }));
+
+    // 5–6. El servidor confirma la sesión y la interfaz muestra el usuario recuperado.
+    await act(async () => releaseMe());
+    expect(await screen.findByTestId('signed-in-as')).toHaveTextContent('You are signed in as bea@example.com.');
+    expect(location()).toHaveTextContent('/');
+    expect(second.mock.calls.map((call) => call[0])).toEqual(['/api/auth/me']);
   });
 
   it('App mounts the browser router', async () => {

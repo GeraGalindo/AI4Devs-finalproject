@@ -437,6 +437,30 @@ describe('security headers (helmet, D8)', () => {
     expect(res.headers['x-powered-by']).toBeUndefined();
   });
 
+  // QA-M11-001 (QA-04, M7): sin esta prueba, quitar `form-action` u otra directiva no rompía nada.
+  it('declares every directive of the D8 policy with its exact sources', async () => {
+    const directives = Object.fromEntries(
+      csp(await request(app).get('/api/health'))
+        .split(';')
+        .map((d) => d.trim().split(/\s+/))
+        .filter(([name]) => name)
+        .map(([name, ...sources]) => [name, sources.join(' ')]),
+    );
+    expect(directives).toMatchObject({
+      'default-src': "'self'",
+      'base-uri': "'self'",
+      'connect-src': "'self'",
+      'font-src': "'self'",
+      'form-action': "'self'",
+      'frame-ancestors': "'none'",
+      'img-src': "'self' data:",
+      'object-src': "'none'",
+      'script-src': "'self'",
+      'script-src-attr': "'none'",
+      'style-src': "'self'",
+    });
+  });
+
   it('omits HSTS and upgrade-insecure-requests in development and test', async () => {
     for (const nodeEnv of ['development', 'test'] as const) {
       const res = await request(makeApp({ config: { nodeEnv, appOrigin: ORIGIN, jwtSecret: DEV_JWT_SECRET } })).get('/api/health');

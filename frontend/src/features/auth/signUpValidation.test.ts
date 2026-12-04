@@ -1,3 +1,4 @@
+import { catalogTable, catalogValue } from '../../test/validation-catalog';
 import { characters, EMAIL_MAX_LENGTH, emailProblem, normalizeEmail, passwordProblem } from './signUpValidation';
 
 describe('emailProblem (same rules as the backend emailSchema)', () => {
@@ -59,5 +60,26 @@ describe('passwordProblem (12 to 128 code points, not trimmed)', () => {
     ['11 characters plus surrounding spaces', ` ${'a'.repeat(10)} `, undefined],
   ])('%s', (_label, password, problem) => {
     expect(passwordProblem(password)).toBe(problem);
+  });
+});
+
+/** Catálogo compartido con el backend (QA-M11-001, QA-05): mismo resultado que `registerBodySchema`. */
+describe('shared validation catalog (QA-M11-001): frontend sign-up validation', () => {
+  it.each(catalogTable('password'))('password: %s', (_label, c) => {
+    expect(passwordProblem(catalogValue(c))).toBe(c.valid ? undefined : c.problem);
+  });
+
+  it.each(catalogTable('email'))('email: %s', (_label, c) => {
+    const email = catalogValue(c);
+    expect(emailProblem(email)).toBe(c.valid ? undefined : c.problem);
+    if (c.normalized !== undefined) expect(normalizeEmail(email)).toBe(c.normalized);
+  });
+
+  it('every invalid password and email case names the frontend problem', () => {
+    for (const field of ['password', 'email'] as const) {
+      for (const [label, c] of catalogTable(field)) {
+        if (!c.valid) expect(c.problem, `${field}: ${label}`).toBeDefined();
+      }
+    }
   });
 });

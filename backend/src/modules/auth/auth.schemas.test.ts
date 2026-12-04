@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { isIanaTimeZone, loginBodySchema, registerBodySchema } from './auth.schemas.js';
 
@@ -111,5 +112,55 @@ describe('login body schema', () => {
     ['a malformed email', { email: 'ana', password: 'x' }],
   ])('rejects %s', (_label, input) => {
     expect(loginBodySchema.safeParse(input).success).toBe(false);
+  });
+});
+
+/**
+ * Catálogo compartido con el frontend (QA-M11-001, QA-05): los mismos casos deben dar el mismo
+ * resultado en `registerBodySchema` (la autoridad) y en la validación local de la SPA.
+ */
+interface CatalogCase {
+  label: string;
+  value?: string;
+  parts?: (string | [string, number])[];
+  valid: boolean;
+  normalized?: string;
+}
+type Catalog = Record<'password' | 'email' | 'timezone', CatalogCase[]>;
+
+const catalog = JSON.parse(
+  readFileSync(new URL('../../../../test-fixtures/auth-validation-cases.json', import.meta.url), 'utf8'),
+) as Catalog;
+
+function valueOf(c: CatalogCase): string {
+  if (c.value !== undefined) return c.value;
+  if (!c.parts) throw new Error(`catalog case "${c.label}" has neither value nor parts`);
+  return c.parts.map((part) => (typeof part === 'string' ? part : part[0].repeat(part[1]))).join('');
+}
+
+const table = (field: keyof Catalog) => catalog[field].map((c) => [c.label, c] as const);
+
+describe('shared validation catalog (QA-M11-001): backend registerBodySchema', () => {
+  it('has valid and invalid cases for every field', () => {
+    for (const field of ['password', 'email', 'timezone'] as const) {
+      expect(catalog[field].some((c) => c.valid), field).toBe(true);
+      expect(catalog[field].some((c) => !c.valid), field).toBe(true);
+    }
+  });
+
+  it.each(table('password'))('password: %s', (_label, c) => {
+    expect(fieldErrors({ ...valid, password: valueOf(c) })).toEqual(c.valid ? [] : ['password']);
+  });
+
+  it.each(table('email'))('email: %s', (_label, c) => {
+    const email = valueOf(c);
+    expect(fieldErrors({ ...valid, email })).toEqual(c.valid ? [] : ['email']);
+    if (c.normalized !== undefined) expect(registerBodySchema.parse({ ...valid, email }).email).toBe(c.normalized);
+  });
+
+  it.each(table('timezone'))('timezone: %s', (_label, c) => {
+    const timezone = valueOf(c);
+    expect(isIanaTimeZone(timezone)).toBe(c.valid);
+    expect(fieldErrors({ ...valid, timezone })).toEqual(c.valid ? [] : ['timezone']);
   });
 });
