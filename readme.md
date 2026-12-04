@@ -1100,17 +1100,23 @@ Otras comprobaciones locales de DEV-007:
 - **Dependencias:** `pg` 8.23.1 y `@types/pg` 8.23.1 en `e2e`, que ya estaban en el *lockfile* por el backend: no se descarga nada nuevo. `npm audit --audit-level=high` informa de 0 vulnerabilidades.
 - ***Build*:** el JS pasa de 309,05 kB (97,90 kB gzip) a 329,24 kB (104,70 kB gzip) y el CSS de 2,14 kB a 6,61 kB: el formulario y los componentes de DEV-039 entran por fin en el *build* y en el E2E de la CSP.
 
-**QA-M11-001: fortalecimiento de la suite** (ejecución **local** del 2026-12-01, Node 24.13.0 y PostgreSQL 17.12 en Docker; sin CI todavía). Incremento de calidad previo a la Entrega 3, sin funcionalidad nueva ni cambios en el código de producción. Informe completo, con la evidencia Red → Green y las mutaciones: [`docs/qa-m11-001.md`](docs/qa-m11-001.md).
+**QA-M11-001: fortalecimiento de la suite** (ejecución local del 2026-12-01, con Node 24.13.0 y PostgreSQL 17.12 en Docker; **integrado en `main`** con el PR #20, merge commit `cc5683d`, y la CI en verde). Incremento de calidad previo a la Entrega 3, sin funcionalidad nueva ni cambios en el código de producción. Informe completo, con la evidencia Red → Green y las mutaciones: [`docs/qa-m11-001.md`](docs/qa-m11-001.md).
 
 | Mejora | Qué cambia | Evidencia |
 |--------|-----------|-----------|
 | QA-01: restauración de sesión | `AppRoutes.test.tsx`: la prueba que decía "a reload restores it" no recargaba (solo `/me` 401 y el registro); ahora se llama como lo que hace. Una prueba nueva desmonta la app, monta otra instancia y recupera la sesión solo con `GET /api/auth/me` `200` | Sin `/me` al arrancar, la prueba antigua seguía en verde y la nueva falla |
 | QA-02: aislamiento de la integración | `health.test.ts` usa `TEST_DATABASE_URL` (antes, `DATABASE_URL`). La salvaguarda compara los alias locales (`localhost`, `127.0.0.1`, `[::1]`) y el puerto por defecto, exige un host local y comprueba `current_database()` antes de migrar. La prueba que se niega a vaciar la base de desarrollo falla en CI si falta `DATABASE_URL` y en local se marca omitida con su motivo | Rojo antes del cambio (`expected 'calicoach' to match /_test$/` y 5 casos de alias y host) |
-| QA-03: zonas horarias | `timezone-parity.test.ts`. **Contrato** (bloquea): PostgreSQL acepta toda zona que admite el backend y da el resultado esperado, escrito a mano, en 30 instantes de medianoche y cambios de hora (Madrid, Bogotá, Kiritimati, Pago Pago, Calcuta y Lord Howe). **Diagnóstico** (no bloquea): compara Node con PostgreSQL en 427 zonas (418 canónicas y 9 alias en el entorno auditado) e informa de diferencias conocidas, resueltas y nuevas | 15 diferencias en 7 zonas por versiones de tzdata distintas: decisión de autoridad en 3.2 |
+| QA-03: zonas horarias | `timezone-parity.test.ts`. **Contrato** (bloquea): PostgreSQL acepta toda zona que admite el backend y da el resultado esperado, escrito a mano, en 30 instantes de medianoche y cambios de hora (Madrid, Bogotá, Kiritimati, Pago Pago, Calcuta y Lord Howe). **Diagnóstico** (no bloquea): compara Node con PostgreSQL en 427 zonas (418 canónicas y 9 alias en el entorno auditado) e informa de diferencias conocidas, resueltas y nuevas | Contrato superado en local y en CI. El diagnóstico depende de la versión de Node y tzdata, y sus diferencias no son fallos funcionales: en local, 15 en 7 zonas (Node 24.13.0, tzdata 2025b); en CI, 1 en `America/Havana` (Node 24.22.3, tzdata 2026e). Decisión de autoridad en 3.2 |
 | QA-04: mutaciones | M2 (sin comparar la versión del token) y M3 (sin el mapeo de P2002) detectadas; M7 (sin `form-action`) sobrevivía. Nueva prueba de contrato con todas las directivas de la CSP | M7: rojo contra el mutante y verde con el código original |
 | QA-05: catálogo compartido | `test-fixtures/auth-validation-cases.json` (65 casos de contraseña, email y zona), leído por las pruebas del backend y del frontend | Ninguna divergencia. Con un cambio solo en el backend, el frontend antiguo seguía en verde; con el catálogo, falla |
 
 Totales locales: backend 201 → 268, frontend 270 → 337, integración 104 → 143 (diagnóstico de zonas incluido), salvaguardas de E2E 12 → 12. No se ha eliminado ninguna prueba. *Lint*, tipos y *build* sin errores. El E2E de Playwright no se ha ejecutado: no se ha modificado.
+
+Resultados en CI:
+- **PR #20:** 773/773 pruebas (backend 268, frontend 337, salvaguardas de E2E 12, integración 143 y Playwright 13) y `npm audit` sin vulnerabilidades. La auditoría quedó desbloqueada antes con SEC-001 (PR #21, merge commit `57c0826`), que actualizó `cross-spawn` a 7.1.2.
+- **`main` tras el merge:** la CI también pasa. El E2E se omite por diseño, porque `ci.yml` solo lo ejecuta en *pull requests* o a mano.
+
+Detalle en [`docs/qa-m11-001.md`](docs/qa-m11-001.md) §6.1.
 
 | Nivel | Herramienta | Qué se prueba | Casos clave |
 |-------|-------------|---------------|-------------|
@@ -1624,7 +1630,11 @@ Si hay que cambiar ese contenido, se crea una **nueva versión del programa**: u
 - **Instantes** (`activated_at`, `completed_at`, `closed_at`, `finished_at`, `set_logs.created_at`): `timestamptz` con el `now` del `Clock`, para que las pruebas controlen el tiempo (2.6).
 - **Cambio de zona horaria:** las fechas planificadas no se recalculan [Confirmada]. Afecta solo a cuándo se considera vencida una sesión, que es el riesgo aceptado en 2.1.
 - **Fecha local en el código:** se recomienda tratar `date` como texto `YYYY-MM-DD` en el dominio y no convertirlo a la hora local del servidor (ver riesgos).
-- **PostgreSQL es la autoridad de las zonas horarias [Confirmada, QA-M11-001]:** la interpretación de las zonas IANA en las reglas de negocio (activación y calendario, sesión de hoy, restricciones de registro por fecha, cierre automático y sesiones evaluables que dependan de la fecha) se hace en PostgreSQL. JavaScript (`Intl`) solo valida que la zona existe y no toma decisiones de negocio con su propia conversión. Motivo: Node 24.13.0 (ICU 77.1, tzdata 2025b) y PostgreSQL 17.12 (tzdata 2026f del sistema) ya dan horas distintas en 7 zonas, como `America/Vancouver` (`docs/qa-m11-001.md`). Se aplicará al implementar la Entrega 3.
+- **PostgreSQL es la autoridad de las zonas horarias [Confirmada, QA-M11-001]:** la interpretación de las zonas IANA en las reglas de negocio (activación y calendario, sesión de hoy, restricciones de registro por fecha, cierre automático y sesiones evaluables que dependan de la fecha) se hace en PostgreSQL. JavaScript (`Intl`) solo valida que la zona existe y no toma decisiones de negocio con su propia conversión. Motivo: Node y PostgreSQL usan sus propias bases de datos de zonas, cuyas versiones pueden diferir, y el resultado depende del entorno:
+  - en local, Node 24.13.0 (ICU 77.1, tzdata 2025b) y PostgreSQL 17.12 (tzdata 2026f del sistema) dan horas distintas en 7 zonas, como `America/Vancouver`;
+  - en la CI del PR #20, con Node 24.22.3 (tzdata 2026e), solo difiere `America/Havana`.
+
+  Ver `docs/qa-m11-001.md`. Se aplicará al implementar la Entrega 3.
 
 #### Prevención de duplicados
 
