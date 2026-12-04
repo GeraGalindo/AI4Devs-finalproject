@@ -65,7 +65,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 26:** DEV-007 (parcial) se registra después del Prompt 25, en la misma sección (decisión T10). Incluye el análisis y la implementación.
 - **Prompt 27:** el cierre documental de la Entrega 2 se registra después del Prompt 26, en la misma sección, por decisión del autor. Incluye la auditoría de solo lectura, la preparación del cierre y los ajustes finales, que forman un único encargo.
 - **Prompt 28:** QA-M11-001 inaugura la sección «Prompts de calidad previos a la Entrega 3», después del Prompt 27 y antes del Anexo, porque no es un ticket DEV ni pertenece a la Entrega 2. Incluye la auditoría, el incremento y las dos aprobaciones del Product Owner.
-- **Prompt 29:** SEC-001 inaugura la sección «Prompts de mantenimiento», antes del Anexo, porque no es un prompt de implementación ni de calidad. El número 28 está reservado para QA-M11-001, que se registra en su propio Pull Request (#20, pendiente de merge); por eso este archivo pasa del 27 al 29 hasta que se integre. Incluye el análisis y la autorización de la corrección, que forman un único encargo.
+- **Prompt 29:** SEC-001 inaugura la sección «Prompts de mantenimiento», antes del Anexo, porque no es un prompt de implementación ni de calidad. El número 28 está reservado para QA-M11-001, que se registra en su propio Pull Request (#20, pendiente de merge); por eso este archivo pasa del 27 al 29 hasta que se integre. Incluye el análisis y la autorización de la corrección, que forman un único encargo. *Actualización:* SEC-001 se integró en `main` (PR #21, `57c0826`) y el PR #20 incorporó `main`, así que la numeración ya es continua (27, 28 y 29).
 
 ---
 
@@ -7047,6 +7047,25 @@ Si encuentras otro defecto que exija modificar código de producción, detente y
 - **Checkpoint B:** pendiente de su revisión. No hay commit, push ni PR.
 - **Estado:** QA-M11-001 no cambia el estado de ningún ticket DEV. DEV-038, DEV-039, DEV-006 y DEV-007 siguen **parciales**, y DEV-008 no se ha empezado.
 
+**Seguimiento posterior** (añadido después; no cambia lo anterior):
+- **Checkpoint B:** completado. El Product Owner revisó el informe y pidió una revisión final de integridad en solo lectura.
+- **Revisión final:** completada, sin modificar archivos:
+  - diff sin cambios de producción, dependencias, CI ni secretos;
+  - clasificación del catálogo: 2 casos nuevos en los dos lados, 35 nuevos en un lado y 28 ya cubiertos en ambos;
+  - evaluación del diagnóstico de zonas y sus limitaciones;
+  - recuento de 773 pruebas (760 verificadas en local y 13 de Playwright pendientes);
+  - veredicto: GO con dos ajustes menores.
+- **Checkpoint C:** completado.
+  - Ajustes aprobados: `readme.md` 2.6 pasa de «~420 zonas» a «427 zonas (418 canónicas y 9 alias)», y `docs/qa-m11-001.md` §4 recoge las limitaciones conocidas del diagnóstico.
+  - Commits `f1875bd` (`test: strengthen M11 regression and integration coverage`) y `0ed43e5` (`docs: document QA-M11-001 findings and testing decisions`).
+  - **PR #20** publicado hacia `main`.
+- **Primera CI del PR #20:** falló en `npm audit --audit-level=high` por avisos nuevos sobre `cross-spawn` 7.0.6, ajenos a este incremento (`main` fallaba igual). Los pasos siguientes del job principal no se ejecutaron; el E2E pasó (13/13). Se corrigió en SEC-001 (Prompt 29, PR #21).
+- **Integración de `main`:**
+  - el merge commit `ce5277d` incorpora SEC-001;
+  - los conflictos en `CLAUDE.md` §6 y en `prompts.md` se resolvieron conservando los dos lados;
+  - validación local: `npm audit` 0, backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143 contra `calicoach_test`.
+- **CI:** pendiente de la verificación completa del PR #20 después de integrar SEC-001. Merge pendiente de la autorización del Product Owner.
+
 ---
 
 ## Prompts de mantenimiento
@@ -7266,6 +7285,18 @@ Detente y espera mi aprobación para publicar SEC-001.
 **Revisión humana:**
 - **Análisis:** el autor revisó el informe y aprobó la rama, la versión y el registro de este prompt.
 - **Publicación:** pendiente de la aprobación del autor; no hay commit, push ni PR.
+
+**Seguimiento posterior** (añadido después; no cambia lo anterior):
+- **Implementación y validación:** completadas y aprobadas por el autor.
+- **Commits:** `04a3118` (`fix(deps): update cross-spawn to 7.1.2 (SEC-001)`, solo `package-lock.json`) y `fd5b39a` (`docs: record SEC-001 maintenance decisions`).
+- **CI del PR #21:** satisfactoria:
+  - `npm ci` y `npm audit --audit-level=high` sin vulnerabilidades;
+  - *lint*, *typecheck* y *build*;
+  - backend 201/201, frontend 270/270 y salvaguardas 12/12;
+  - migraciones, salvaguarda de la base de datos e integración 104/104;
+  - Playwright 13/13.
+- **PR #21:** integrado en `main` con el merge commit `57c0826`, tras la autorización del autor. La CI de `main` después del merge también pasó.
+- **PR #20:** incorporó `main` en su rama (merge commit `ce5277d`).
 
 ---
 
