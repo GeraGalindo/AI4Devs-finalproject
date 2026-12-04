@@ -1,3 +1,4 @@
+import { catalogTable, catalogValue } from '../../test/validation-catalog';
 import { detectTimeZone, isIanaTimeZone, listTimeZones, TIME_ZONE_MAX_LENGTH } from './timeZones';
 
 function mockResolvedTimeZone(timeZone: unknown) {
@@ -69,5 +70,12 @@ describe('listTimeZones', () => {
     } finally {
       Object.defineProperty(Intl, 'supportedValuesOf', { value: original, configurable: true, writable: true });
     }
+  });
+});
+
+/** Catálogo compartido con el backend (QA-M11-001, QA-05): mismo resultado que `isIanaTimeZone` del backend. */
+describe('shared validation catalog (QA-M11-001): frontend isIanaTimeZone', () => {
+  it.each(catalogTable('timezone'))('timezone: %s', (_label, c) => {
+    expect(isIanaTimeZone(catalogValue(c))).toBe(c.valid);
   });
 });
