@@ -15,7 +15,7 @@
 
 ### **0.1. Tu nombre completo:**
 
-Gerardo Galindo. *Confirmado por el autor en el cierre de la Entrega 2.*
+Gerardo Galindo.
 
 ### **0.2. Nombre del proyecto:**
 
