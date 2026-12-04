@@ -14,6 +14,7 @@ Puedes añadir adicionalmente la conversación completa como link o archivo adju
 8. [Prompts de implementación de la Entrega 2](#prompts-de-implementación-de-la-entrega-2)
 9. [Prompts de calidad previos a la Entrega 3](#prompts-de-calidad-previos-a-la-entrega-3)
 10. [Prompts de mantenimiento](#prompts-de-mantenimiento)
+11. [Prompts de cierre documental](#prompts-de-cierre-documental)
 
 ### Mapa de prompts registrados
 
@@ -50,6 +51,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 27 | Cierre documental de la Entrega 2 (auditoría, preparación y ajustes) | **Prompts de implementación de la Entrega 2** | `readme.md` (0.1, 0.4, 0.5, 1.3, 1.4, 2, 2.6, 6 y 7), `docs/s01-signup.png` (nueva) y `prompts.md` |
 | 28 | QA-M11-001: auditoría y fortalecimiento de la suite de pruebas (Módulo 11) | **Prompts de calidad previos a la Entrega 3** | Pruebas nuevas y modificadas (backend, integración y frontend), `backend/tests/support/test-database.ts`, `test-fixtures/auth-validation-cases.json` (nuevo), `docs/qa-m11-001.md` (nuevo), `CLAUDE.md` (§6), `readme.md` (1.4, 2.6 y 3.2) y `prompts.md` |
 | 29 | SEC-001: vulnerabilidad de `cross-spawn` que bloqueaba `npm audit` en la CI | **Prompts de mantenimiento** | `package-lock.json` (`cross-spawn` 7.0.6 → 7.1.2), `CLAUDE.md` (§6) y `prompts.md` |
+| 30 | Cierre documental del Módulo 11 (QA-M11-001 y SEC-001 integrados) | **Prompts de cierre documental** | `readme.md` (0.1, 2.6 y 3.2), `docs/qa-m11-001.md` y `prompts.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -66,6 +68,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 27:** el cierre documental de la Entrega 2 se registra después del Prompt 26, en la misma sección, por decisión del autor. Incluye la auditoría de solo lectura, la preparación del cierre y los ajustes finales, que forman un único encargo.
 - **Prompt 28:** QA-M11-001 inaugura la sección «Prompts de calidad previos a la Entrega 3», después del Prompt 27 y antes del Anexo, porque no es un ticket DEV ni pertenece a la Entrega 2. Incluye la auditoría, el incremento y las dos aprobaciones del Product Owner.
 - **Prompt 29:** SEC-001 inaugura la sección «Prompts de mantenimiento», antes del Anexo, porque no es un prompt de implementación ni de calidad. El número 28 está reservado para QA-M11-001, que se registra en su propio Pull Request (#20, pendiente de merge); por eso este archivo pasa del 27 al 29 hasta que se integre. Incluye el análisis y la autorización de la corrección, que forman un único encargo. *Actualización:* SEC-001 se integró en `main` (PR #21, `57c0826`) y el PR #20 incorporó `main`, así que la numeración ya es continua (27, 28 y 29).
+- **Prompt 30:** el cierre documental del Módulo 11 inaugura la sección «Prompts de cierre documental», después del Prompt 29 y antes del Anexo, para que el archivo quede en orden numérico. Incluye la autorización del merge del PR #20 con el resumen de cierre y el encargo del PR documental, que forman un único encargo.
 
 ---
 
@@ -7065,6 +7068,7 @@ Si encuentras otro defecto que exija modificar código de producción, detente y
   - los conflictos en `CLAUDE.md` §6 y en `prompts.md` se resolvieron conservando los dos lados;
   - validación local: `npm audit` 0, backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143 contra `calicoach_test`.
 - **CI:** pendiente de la verificación completa del PR #20 después de integrar SEC-001. Merge pendiente de la autorización del Product Owner.
+- **Cierre** (nota añadida en el Prompt 30): la CI del PR #20 pasó entera, con 773/773 pruebas. El Product Owner autorizó el merge, y el PR #20 se integró en `main` el 2026-12-04 con el merge commit `cc5683d`. La CI de `main` también pasó (el E2E se omite por diseño en los *push* a `main`). QA-M11-001 queda **integrado**.
 
 ---
 
@@ -7297,6 +7301,303 @@ Detente y espera mi aprobación para publicar SEC-001.
   - Playwright 13/13.
 - **PR #21:** integrado en `main` con el merge commit `57c0826`, tras la autorización del autor. La CI de `main` después del merge también pasó.
 - **PR #20:** incorporó `main` en su rama (merge commit `ce5277d`).
+
+---
+
+## Prompts de cierre documental
+
+> Prompts que cierran la documentación de un incremento ya integrado. Siguen las mismas convenciones que el resto del archivo.
+
+**Prompt 30 — Cierre documental del Módulo 11 (QA-M11-001 y SEC-001 integrados)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que los Prompts 28 y 29. El usuario actúa como Product Owner.
+- **Contexto:** QA-M11-001 (PR #20) y SEC-001 (PR #21) estaban terminados, pero la documentación seguía diciendo «sin CI todavía», y sus diagnósticos solo describían el entorno local.
+- **Objetivo:**
+  - verificar y fusionar el PR #20, comprobar la CI de `main` y presentar un resumen de cierre del Módulo 11 con una propuesta de PR documental;
+  - tras la aprobación, preparar ese PR en `docs/qa-m11-001-closure`:
+    - aplicar la edición del autor en `readme.md` §0.1;
+    - registrar los resultados de CI;
+    - aclarar que el diagnóstico de zonas depende de la versión de Node y tzdata;
+    - registrar este prompt.
+- **Archivos afectados:**
+  - **modificados:**
+    - `readme.md`: 0.1, la edición del autor; 2.6, estado integrado y resultados de CI; 3.2, el motivo de la autoridad de PostgreSQL según el entorno;
+    - `docs/qa-m11-001.md`: estado en la cabecera, resultado en CI del diagnóstico, nueva subsección 6.1 de resultados de CI y riesgos residuales;
+    - `prompts.md`: mapa, notas, nota de cierre del Prompt 28 y este prompt;
+  - **sin cambios:** código, pruebas, dependencias, CI, `CLAUDE.md`, el contenido histórico de los Prompts 1–29 y el Anexo.
+
+Texto literal del prompt (merge del PR #20 y cierre):
+
+```text
+# Cali Coach — QA-M11-001: Merge autorizado y cierre del Módulo 11
+
+He revisado tu informe final del PR #20 y autorizo su merge a main.
+
+La CI ha superado las 773 pruebas, npm audit informa de 0 vulnerabilidades y el contrato de zonas horarias pasa completamente.
+
+## 1. Comprobaciones antes del merge
+
+Confirma que:
+
+- PR #20 sigue abierto y apunta a main.
+- HEAD sigue siendo `3ef01b7`.
+- No hay commits nuevos inesperados.
+- Todos los checks obligatorios siguen verdes.
+- El PR sigue sin conflictos.
+- El diff contiene únicamente los cambios aprobados de QA-M11-001 y la integración de SEC-001.
+
+Si alguna condición no se cumple, detente y solicita revisión.
+
+## 2. Merge
+
+Si las comprobaciones pasan:
+
+1. Fusiona PR #20 utilizando merge commit, conforme a la práctica del repositorio.
+2. No utilices squash ni rebase.
+3. No elimines la rama remota.
+4. Actualiza `origin/main`.
+5. Confirma el SHA del merge.
+6. Verifica que la CI de main termina correctamente.
+
+## 3. Protección de cambios existentes
+
+- Conserva `stash@{0}` (`fb84719`) con mi modificación de `readme.md` §0.1.
+- No apliques ni elimines el stash.
+- No modifiques `feature/entrega-2-GeraGalindo`.
+- No modifiques código de producción.
+
+## 4. Cierre del Módulo 11
+
+Después de verificar el merge y la CI de main, prepara un resumen de cierre con:
+
+- PR #20 y SHA del merge.
+- Resultados de CI.
+- Total de pruebas por categoría.
+- Cobertura funcional añadida por QA-01 a QA-05.
+- Mutaciones detectadas y pendientes.
+- Resultado del contrato de zonas horarias.
+- Diferencias diagnósticas conocidas.
+- Riesgos y deuda técnica pendientes.
+
+Distingue claramente los resultados observados en local de los observados en CI.
+
+No interpretes las diferencias diagnósticas de tzdata como fallos funcionales.
+
+## 5. Próximo trabajo — Solo propuesta
+
+Prepara una propuesta breve para un PR independiente de documentación que incluya:
+
+1. Mi edición aprobada de `readme.md` §0.1.
+2. Aclaración de que los resultados del diagnóstico de zonas horarias dependen de la versión de Node/tzdata.
+3. Actualización del estado de QA-M11-001 a integrado.
+
+No crees todavía ese PR.
+
+Deja como tareas independientes, sin implementarlas:
+
+- Evaluar si conviene fijar una versión exacta de Node.
+- Actualizar las versiones obsoletas de GitHub Actions.
+- Revisar la duplicación de pruebas y las mutaciones pendientes.
+- Revisar `INVALID_CREDENTIALS` en `errors.json`.
+
+## 6. Informe final
+
+Entrega:
+
+1. Confirmación del merge del PR #20.
+2. SHA actualizado de main.
+3. Resultado de CI en main.
+4. Estado de Git.
+5. Confirmación del stash.
+6. Resumen de cierre del Módulo 11.
+7. Propuesta de documentación posterior.
+8. Riesgos pendientes.
+
+No inicies Entrega 3.
+
+Detente después del informe y espera mis siguientes instrucciones.
+```
+
+Texto literal del prompt (cierre documental):
+
+```text
+# Cali Coach — DOC-M11-001: Cierre documental del Módulo 11
+
+He revisado tu informe final y confirmo que QA-M11-001 está cerrado técnicamente.
+
+Apruebo preparar el PR de cierre documental con las siguientes decisiones.
+
+## 1. Rama
+
+Crea desde el `origin/main` actualizado (`cc5683d`):
+
+`docs/qa-m11-001-closure`
+
+Antes de empezar, confirma:
+
+- Que el árbol de trabajo está limpio.
+- Que PR #20 y PR #21 están integrados.
+- Que el stash `fb84719` contiene exclusivamente mi edición aprobada de `readme.md` §0.1.
+- Que la rama protegida de Entrega 2 sigue intacta.
+
+## 2. Cambios autorizados
+
+### A. README §0.1
+
+Aplica únicamente la modificación editorial que hice manualmente:
+
+Eliminar la frase:
+
+"Confirmado por el autor en el cierre de la Entrega 2."
+
+No modifiques el resto de esa sección.
+
+Conserva el stash original hasta que hayamos verificado el merge del PR documental. No ejecutes `git stash drop` ni `git stash clear`.
+
+### B. Documentación QA-M11-001
+
+Actualiza:
+
+- `readme.md` §2.6 y §3.2.
+- `docs/qa-m11-001.md` en las secciones pertinentes.
+- `prompts.md`.
+
+Refleja los resultados confirmados:
+
+- PR #20 integrado.
+- Merge commit `cc5683d`.
+- PR #21 integrado previamente, merge `57c0826`.
+- 773/773 pruebas correctas en el PR #20.
+- CI de main satisfactoria, con Playwright omitido por diseño.
+- npm audit: 0 vulnerabilidades.
+- Contrato de zonas horarias satisfactorio en local y CI.
+- Diagnóstico local: 15 diferencias en 7 zonas, Node 24.13.0 / tzdata 2025b.
+- Diagnóstico CI: 1 diferencia conocida en America/Havana, Node 24.22.3 / tzdata 2026e.
+- PostgreSQL sigue siendo la autoridad temporal para la lógica de negocio.
+
+No afirmes conocer la versión de tzdata de PostgreSQL en CI, porque no se ha verificado.
+
+Distingue claramente los resultados diagnósticos de los fallos funcionales.
+
+### C. Prompt 30
+
+Registra esta fase como Prompt 30 en `prompts.md`, siguiendo las convenciones existentes.
+
+Incluye:
+
+- Contexto y objetivo del cierre.
+- Decisiones del Product Owner.
+- Archivos modificados.
+- Validaciones realizadas.
+- Estado de los PR #20 y #21.
+- Riesgos y deuda técnica pendientes.
+
+Conserva íntegros los Prompts 1–29, sus textos literales y el Anexo.
+
+Actualiza el seguimiento del Prompt 28 únicamente con una nota de cierre, sin reescribir su contenido histórico.
+
+## 3. Commits propuestos
+
+Prepara dos commits:
+
+**Commit 1:**
+
+`docs: remove redundant README section 0.1 note`
+
+Incluye exclusivamente la edición de §0.1.
+
+**Commit 2:**
+
+`docs: close QA-M11-001 and document CI results`
+
+Incluye los cambios restantes de documentación.
+
+Como ambos commits pueden afectar `readme.md`, utiliza staging selectivo y comprueba el diff de cada commit.
+
+## 4. Validación
+
+Verifica:
+
+- `git diff --check`.
+- Integridad de los Prompts 1–29.
+- Registro correcto del Prompt 30.
+- Índice y mapa actualizados.
+- Anexo intacto.
+- Enlaces internos válidos.
+- Coherencia entre README, informe QA y prompts.
+- Ausencia de cambios de producción, dependencias y tests.
+
+No es necesario repetir las 773 pruebas si los cambios son exclusivamente documentales.
+
+## 5. Checkpoint
+
+Al terminar, presenta:
+
+1. Diff por archivo.
+2. Verificación del contenido de ambos commits propuestos.
+3. Resultado de las comprobaciones.
+4. Confirmación de que el stash sigue disponible.
+5. Estado de Git.
+6. Riesgos pendientes.
+7. Recomendación GO / NO-GO para commit y PR.
+
+No hagas commit todavía.
+
+No hagas push ni crees PR.
+
+No hagas merge.
+
+No inicies Entrega 3.
+
+Detente y espera mi autorización.
+```
+
+**Decisiones humanas:**
+- **Merge del PR #20:** autorizado con *merge commit*, sin *squash* ni *rebase*, conservando la rama remota.
+- **README §0.1:** el autor eliminó a mano la frase «Confirmado por el autor en el cierre de la Entrega 2.» porque era un comentario innecesario, y la aprobó como cambio editorial. Se guardó en un *stash* mientras se trabajaba en otras ramas. Se incorpora en un commit propio, y el *stash* se conserva hasta verificar el merge de este PR.
+- **Contenido del cierre:**
+  - PR #20 integrado (`cc5683d`), PR #21 integrado antes (`57c0826`), 773/773 pruebas en el PR #20, CI de `main` en verde con Playwright omitido por diseño y `npm audit` sin vulnerabilidades;
+  - contrato de zonas superado en local y en CI;
+  - diagnóstico local de 15 diferencias en 7 zonas y diagnóstico en CI de 1 diferencia en `America/Havana`;
+  - PostgreSQL sigue siendo la autoridad temporal para la lógica de negocio;
+  - no se afirma qué versión de tzdata trae el PostgreSQL de CI, porque no se ha verificado.
+- **Registro:** este prompt como Prompt 30, más una nota de cierre en el Prompt 28 sin reescribir su contenido histórico.
+- **Ubicación:** el Prompt 30 va después del Prompt 29, en una sección propia, para que el archivo quede en orden numérico (28, 29 y 30).
+- **Tareas independientes,** fuera de este PR:
+  - evaluar si conviene fijar una versión exacta de Node;
+  - actualizar las versiones obsoletas de GitHub Actions;
+  - revisar la duplicación de pruebas y las mutaciones pendientes;
+  - revisar `INVALID_CREDENTIALS` en `errors.json`.
+
+**Resultado generado por la IA:**
+- **Merge del PR #20.** Antes del merge se comprobaron la base (`main`), la cabeza (`3ef01b7`), los 4 commits previstos, los 15 archivos, los checks en verde y el estado `CLEAN`. Se fusionó con *merge commit* fijando el SHA de la cabeza: `main` = `cc5683d`.
+- **CI de `main` (run 47372181408):**
+  - `npm audit` sin vulnerabilidades;
+  - backend 268, frontend 337, salvaguardas de E2E 12 e integración 143, con el diagnóstico igual que en el PR;
+  - el E2E se omite porque `ci.yml` solo lo ejecuta en *pull requests* o a mano.
+- **Resumen de cierre y propuesta** del PR documental, con resultados locales y de CI separados.
+- **PR documental**, en la rama `docs/qa-m11-001-closure` desde `cc5683d`:
+  - la edición de §0.1 se aplicó con `git stash apply`, que conserva el *stash*;
+  - se actualizaron `readme.md` 2.6 y 3.2, `docs/qa-m11-001.md` y `prompts.md` con los resultados confirmados;
+  - se prepararon dos commits con *staging* selectivo, uno solo para §0.1 y otro para el resto.
+- **Validación** (local, 2026-12-04; solo documentación, sin repetir las 773 pruebas):
+  - `git diff --check`;
+  - los Prompts 1–29 y sus textos literales se conservan, y el *hash* del Anexo no cambia;
+  - índice y mapa coherentes, y anclajes y rutas relativas válidos;
+  - ningún cambio en código, pruebas, dependencias ni CI.
+- **Estado de los PR:** PR #21 integrado (`57c0826`) y PR #20 integrado (`cc5683d`), los dos con la CI en verde.
+- **Riesgos y deuda pendientes:**
+  - el diagnóstico cambia con la versión de Node, porque `.nvmrc` = `24`;
+  - `America/Havana` sigue difiriendo en CI;
+  - no se ha comprobado la tzdata del PostgreSQL de CI;
+  - Playwright no corre en los *push* a `main`;
+  - las tareas independientes citadas;
+  - DEV-038, DEV-039, DEV-006 y DEV-007 siguen parciales.
+
+**Revisión humana:**
+- **Merge y cierre:** el autor revisó el resumen de cierre y aprobó la propuesta de PR documental.
+- **Publicación del PR documental:** pendiente de la aprobación del autor; no hay commit, push ni PR.
+- **Estado:** no se ha iniciado la Entrega 3.
 
 ---
 
