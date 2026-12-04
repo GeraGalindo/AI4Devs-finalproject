@@ -12,6 +12,7 @@ Puedes añadir adicionalmente la conversación completa como link o archivo adju
 6. [Tickets de trabajo](#6-tickets-de-trabajo)
 7. [Pull requests](#7-pull-requests)
 8. [Prompts de implementación de la Entrega 2](#prompts-de-implementación-de-la-entrega-2)
+9. [Prompts de mantenimiento](#prompts-de-mantenimiento)
 
 ### Mapa de prompts registrados
 
@@ -46,6 +47,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 25 | DEV-006 (parcial): cliente HTTP, sesión y router | **Prompts de implementación de la Entrega 2** | Código nuevo (`frontend/src/shared/api/`, `frontend/src/features/auth/` y `frontend/src/app/AppRoutes.tsx`, con sus pruebas), `frontend/src/app/App.tsx`, dependencias, `CLAUDE.md`, `readme.md` (0.3, 1.2, 1.4, 2.2, 2.6 y 6) y `prompts.md` |
 | 26 | DEV-007 (parcial): registro de extremo a extremo y E2E en cada PR | **Prompts de implementación de la Entrega 2** | Código nuevo (`frontend/src/features/auth/`, `e2e/support/`, `e2e/scripts/` y `e2e/tests/spa-build.signup.spec.ts`, con sus pruebas), rutas, catálogo `auth`, E2E existentes, Playwright, CI, dependencias de `e2e`, `CLAUDE.md`, `readme.md` (0.3, 1.4, 2.4, 2.6 y 6), `docs/design-system.md` (5 y 9) y `prompts.md` |
 | 27 | Cierre documental de la Entrega 2 (auditoría, preparación y ajustes) | **Prompts de implementación de la Entrega 2** | `readme.md` (0.1, 0.4, 0.5, 1.3, 1.4, 2, 2.6, 6 y 7), `docs/s01-signup.png` (nueva) y `prompts.md` |
+| 29 | SEC-001: vulnerabilidad de `cross-spawn` que bloqueaba `npm audit` en la CI | **Prompts de mantenimiento** | `package-lock.json` (`cross-spawn` 7.0.6 → 7.1.2), `CLAUDE.md` (§6) y `prompts.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -60,6 +62,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 25:** DEV-006 (parcial) se registra después del Prompt 24, en la misma sección (decisión M8). Incluye el análisis y la implementación.
 - **Prompt 26:** DEV-007 (parcial) se registra después del Prompt 25, en la misma sección (decisión T10). Incluye el análisis y la implementación.
 - **Prompt 27:** el cierre documental de la Entrega 2 se registra después del Prompt 26, en la misma sección, por decisión del autor. Incluye la auditoría de solo lectura, la preparación del cierre y los ajustes finales, que forman un único encargo.
+- **Prompt 29:** SEC-001 inaugura la sección «Prompts de mantenimiento», antes del Anexo, porque no es un prompt de implementación ni de calidad. El número 28 está reservado para QA-M11-001, que se registra en su propio Pull Request (#20, pendiente de merge); por eso este archivo pasa del 27 al 29 hasta que se integre. Incluye el análisis y la autorización de la corrección, que forman un único encargo.
 
 ---
 
@@ -6249,6 +6252,226 @@ Entrega un informe con el diff, los archivos y las comprobaciones realizadas.
 - **Preparación:** el autor revisó el informe y aprobó los ajustes 1–5 del tercer prompt.
 - **Publicación:** pendiente de la aprobación del autor; no hay commit, push ni PR.
 - **Estado:** DEV-038, DEV-039, DEV-006 y DEV-007 siguen **parciales**. DEV-008 no se ha empezado y nada de la Entrega 3 se presenta como completado.
+
+---
+
+## Prompts de mantenimiento
+
+> Prompts de mantenimiento de dependencias, *tooling* o configuración, sin funcionalidad nueva (ramas `chore/<slug>`). Siguen las mismas convenciones que el resto del archivo.
+
+**Prompt 29 — SEC-001: vulnerabilidad de `cross-spawn` que bloqueaba `npm audit` en la CI**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que QA-M11-001. El usuario actúa como Product Owner.
+- **Contexto:** la CI del PR #20 (QA-M11-001) falló en el paso `npm audit --audit-level=high` por dos avisos nuevos sobre `cross-spawn` 7.0.6, publicados después del último verde de `main`. El PR no tocaba el *lockfile*: `main` habría fallado igual. Tras el informe, el Product Owner eligió resolverlo en un PR de mantenimiento independiente (opción A), sin ampliar el alcance de QA-M11-001.
+- **Objetivo:** analizar los avisos y las rutas de la dependencia y, tras la aprobación, actualizar solo `cross-spawn` en el *lockfile* con npm, conservar el ajuste de `effect` (CLAUDE.md §8) y validarlo en un entorno aislado, sin commit, push ni PR.
+- **Archivos afectados:**
+  - **modificados:** `package-lock.json` (solo la entrada `node_modules/cross-spawn`), `CLAUDE.md` (§6, convención `chore/<slug>`) y `prompts.md` (índice, mapa, nota y este prompt);
+  - **sin cambios:** los `package.json`, el código, las pruebas, la CI, `readme.md` (la justificación queda en el Pull Request, por decisión del autor) y los Prompts 1–27.
+
+Texto literal del prompt (análisis):
+
+```text
+# Cali Coach — SEC-001: Resolver vulnerabilidad cross-spawn y desbloquear CI
+
+Apruebo la opción A: crear un PR de mantenimiento independiente para resolver el fallo de npm audit.
+
+## Objetivo
+
+Corregir la vulnerabilidad reportada en cross-spawn 7.0.6, sin ampliar el alcance de QA-M11-001.
+
+## Fase 1 — Análisis y preparación
+
+1. Confirma que origin/main sigue siendo la referencia correcta.
+2. Inspecciona CLAUDE.md y comprueba la convención permitida para ramas de mantenimiento.
+3. Verifica los avisos GHSA-ghv9-86vm-4v8m y GHSA-m6qr-m48x-3xhh.
+4. Determina la versión mínima corregida y compatible de cross-spawn.
+5. Inspecciona todas las rutas de dependencias transitivas.
+6. Comprueba las restricciones de package-lock.json y el ajuste especial de effect documentado en CLAUDE.md §8.
+
+Propón una rama de mantenimiento, preferentemente:
+
+`chore/cross-spawn-audit`
+
+Si esa convención no está autorizada por CLAUDE.md, presenta una alternativa compatible antes de crearla.
+
+## Fase 2 — Corrección mínima
+
+Una vez confirmada una rama válida:
+
+- Actualiza únicamente las entradas necesarias del lockfile.
+- Utiliza los mecanismos de npm para generar un lockfile válido; no cambies manualmente solo el número de versión.
+- No modifiques package.json salvo que sea imprescindible y lo apruebe.
+- No actualices otras dependencias innecesariamente.
+- No cambies código de producción.
+- No desactives npm audit ni reduzcas su severidad.
+- Conserva el ajuste de effect.
+
+## Fase 3 — Validación
+
+Comprueba:
+
+- npm ci desde una instalación limpia.
+- npm audit --audit-level=high.
+- npm ls cross-spawn.
+- Ausencia de cambios inesperados en el lockfile.
+- Lint, typecheck, pruebas y build según corresponda.
+- git diff --check.
+
+Si npm audit encuentra otras vulnerabilidades, informa de ellas antes de ampliar el alcance.
+
+## Fase 4 — Revisión del Product Owner
+
+Presenta:
+
+1. Causa y versión vulnerable.
+2. Versión corregida seleccionada.
+3. Rutas de dependencias afectadas.
+4. Diff exacto del lockfile.
+5. Resultados de validación.
+6. Riesgos pendientes.
+7. Estado de Git.
+
+Detente antes de hacer commit, push o PR y espera mi aprobación.
+
+## Después de aprobar la corrección
+
+El plan será:
+
+1. Crear y verificar el PR de mantenimiento.
+2. Autorizar su merge cuando CI esté verde.
+3. Actualizar la rama del PR #20 con main.
+4. Ejecutar nuevamente toda la CI del PR #20.
+5. Revisar los resultados de timezone-parity.
+6. Autorizar el merge de QA-M11-001 únicamente cuando todas las comprobaciones obligatorias pasen.
+
+No hagas merge de ningún PR sin autorización explícita.
+```
+
+Texto literal del prompt (autorización de las Fases 2 y 3):
+
+```text
+# Cali Coach — SEC-001: Autorización de Fases 2 y 3
+
+He revisado tu análisis de SEC-001 y apruebo proceder con la corrección.
+
+## Decisión 1 — Rama
+
+Apruebo la opción 1.
+
+Crea desde `origin/main`:
+
+`chore/cross-spawn-audit`
+
+Añade a `CLAUDE.md` §6 la convención:
+
+`chore/<slug>` — mantenimiento de dependencias, tooling o configuración sin funcionalidad nueva, desde origin/main.
+
+No modifiques las otras convenciones.
+
+No utilices `test/m11-quality-baseline` como base de esta rama.
+
+## Decisión 2 — Corrección de seguridad
+
+Apruebo actualizar `cross-spawn` de 7.0.6 a 7.1.2.
+
+Condiciones:
+
+- Utiliza npm para generar el lockfile válido.
+- No modifiques manualmente las versiones o hashes.
+- No modifiques package.json.
+- No actualices otras dependencias.
+- Conserva intacto el ajuste de `effect` documentado en CLAUDE.md §8.
+- Verifica que el diff del lockfile contiene exclusivamente las tres líneas esperadas.
+
+Si npm genera cambios adicionales, detente y presenta el diff antes de continuar.
+
+## Decisión 3 — Documentación
+
+Registra SEC-001 como Prompt 29 en `prompts.md`, siguiendo el formato existente.
+
+Conserva íntegros los prompts anteriores.
+
+No modifiques `readme.md`: el cambio de dependencia y su justificación quedarán documentados en el Pull Request.
+
+## Fase 2 — Implementación
+
+Puedes crear la rama y aplicar los cambios autorizados en:
+
+- `package-lock.json`
+- `CLAUDE.md`
+- `prompts.md`
+
+No modifiques otros archivos.
+
+## Fase 3 — Validación
+
+Ejecuta:
+
+1. `npm ci` desde una instalación limpia o un entorno aislado que no afecte al trabajo existente.
+2. `npm audit --audit-level=high`.
+3. `npm ls cross-spawn`.
+4. Lint.
+5. Typecheck.
+6. Pruebas unitarias.
+7. Pruebas frontend.
+8. Build.
+9. `git diff --check`.
+
+Para pruebas de integración, utiliza únicamente `calicoach_test`, con las salvaguardas ya establecidas. No necesitas ejecutar Playwright completo para este cambio de lockfile.
+
+Comprueba que:
+
+- `cross-spawn` resuelve a 7.1.2.
+- La auditoría devuelve cero vulnerabilidades de severidad alta o superior.
+- El ajuste de `effect` sigue intacto.
+- No se introducen modificaciones inesperadas.
+
+## Checkpoint de revisión
+
+Al finalizar, presenta:
+
+1. Diff exacto por archivo.
+2. Resultado de npm ci y npm audit.
+3. Árbol de dependencias de cross-spawn.
+4. Resultados de lint, typecheck, pruebas y build.
+5. Confirmación del ajuste de effect.
+6. Estado Git.
+7. Riesgos pendientes.
+8. Recomendación GO / NO-GO para crear commits y PR.
+
+No hagas commit todavía.
+
+No hagas push ni crees PR.
+
+No hagas merge.
+
+Detente y espera mi aprobación para publicar SEC-001.
+```
+
+**Decisiones humanas:**
+- **Alcance:** un PR de mantenimiento independiente (opción A), en lugar de añadir la corrección al PR #20 (opción B).
+- **Rama:** CLAUDE.md no autorizaba `chore/`. El autor aprobó la convención `chore/<slug>` en §6 (opción 1) y la rama `chore/cross-spawn-audit` desde `origin/main`, no desde `test/m11-quality-baseline`.
+- **Versión:** `cross-spawn` 7.1.2, generada con npm, sin tocar los `package.json` ni otras dependencias y conservando el ajuste de `effect`.
+- **Documentación:** este prompt como Prompt 29; `readme.md` sin cambios, con la justificación en el Pull Request.
+
+**Resultado generado por la IA:**
+- **Análisis** (solo lectura; la corrección se ensayó sobre una copia de los archivos de `origin/main` en un directorio temporal):
+  - `origin/main` = `3e478b6`, la misma base que el PR #20;
+  - GHSA-ghv9-86vm-4v8m (CVE-2026-137199, crítica, publicada el 2026-12-01; afecta a ≥ 7.0.0 y < 7.1.0) y GHSA-m6qr-m48x-3xhh (CVE-2026-137198, alta, publicada el 2026-12-04; afecta a ≥ 7.0.4 y < 7.1.0). Las dos afectan solo a Windows y se corrigen en 7.1.0;
+  - según las notas del propio proyecto, 7.1.1 corrige otra inyección que 7.1.0 dejaba abierta (GHSA-w3gc-668g-rf8f, aún no visible en la base de datos de avisos de GitHub) y 7.1.2 corrige una regresión de 7.1.0. 8.0.0 cambia la API y exige Node ≥ 22.13. Propuesta: **7.1.2**, dentro del rango `^7.0.6` y con las mismas dependencias que 7.0.6;
+  - una sola copia (`node_modules/cross-spawn`), compartida por `eslint@10.15.0`, `argon2@0.45.2` → `cross-env@10.1.0` y `prisma@7.10.1` → `@prisma/dev@0.24.17` → `foreground-child@3.3.1`, que la piden como `^7.0.6`.
+- **Corrección:** rama `chore/cross-spawn-audit` desde `origin/main`. `npm update cross-spawn --package-lock-only --ignore-scripts` cambia exactamente las tres líneas de la entrada (`version`, `resolved` e `integrity`), y el *hash* coincide con el del registro. Más la línea de `chore/<slug>` en CLAUDE.md §6 y este prompt.
+- **Validación (local, 2026-12-04):** en un *worktree* desechable con el nuevo *lockfile* y sin `node_modules`:
+  - `npm ci`: 497 paquetes, 0 vulnerabilidades, y el *lockfile* queda igual;
+  - `npm audit --audit-level=high`: 0 vulnerabilidades;
+  - `npm ls cross-spawn`: 7.1.2 en las tres rutas;
+  - `effect` 3.22.1, con la entrada del *lockfile* idéntica a la de `main`. `npm ls` la sigue marcando como `invalid`, igual que antes (CLAUDE.md §8);
+  - *lint*, *typecheck* y *build* sin errores; unitarias del backend 201/201, frontend 270/270 y salvaguardas de E2E 12/12;
+  - integración 104/104, sin omitidas, contra `calicoach_test`, con `TEST_DATABASE_URL` en el comando y tras comprobar que `current_database()` es `calicoach_test`, que el host es local y que es distinta de `calicoach` y `calicoach_e2e`.
+
+**Revisión humana:**
+- **Análisis:** el autor revisó el informe y aprobó la rama, la versión y el registro de este prompt.
+- **Publicación:** pendiente de la aprobación del autor; no hay commit, push ni PR.
 
 ---
 

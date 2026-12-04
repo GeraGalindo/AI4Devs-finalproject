@@ -80,6 +80,7 @@ Antes de editar código o documentación:
 ## 6. Git y ramas
 
 - No trabajes directamente en `main`. Usa `feature/dev-xxx-<slug>` para tickets y `docs/<slug>` para cambios solo documentales, siempre desde `origin/main` actualizado.
+- `chore/<slug>`: mantenimiento de dependencias, *tooling* o configuración sin funcionalidad nueva, desde `origin/main` (SEC-001).
 - Mensajes con *Conventional Commits* (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:`), en inglés.
 - **No hagas commit, push ni Pull Request sin autorización explícita** del usuario en esa tarea.
 - Nunca uses `--force` sobre `main`, `--no-verify` ni reescribas historial publicado.
