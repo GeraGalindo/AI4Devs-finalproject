@@ -12,6 +12,7 @@ Puedes añadir adicionalmente la conversación completa como link o archivo adju
 6. [Tickets de trabajo](#6-tickets-de-trabajo)
 7. [Pull requests](#7-pull-requests)
 8. [Prompts de implementación de la Entrega 2](#prompts-de-implementación-de-la-entrega-2)
+9. [Prompts de calidad previos a la Entrega 3](#prompts-de-calidad-previos-a-la-entrega-3)
 
 ### Mapa de prompts registrados
 
@@ -46,6 +47,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 25 | DEV-006 (parcial): cliente HTTP, sesión y router | **Prompts de implementación de la Entrega 2** | Código nuevo (`frontend/src/shared/api/`, `frontend/src/features/auth/` y `frontend/src/app/AppRoutes.tsx`, con sus pruebas), `frontend/src/app/App.tsx`, dependencias, `CLAUDE.md`, `readme.md` (0.3, 1.2, 1.4, 2.2, 2.6 y 6) y `prompts.md` |
 | 26 | DEV-007 (parcial): registro de extremo a extremo y E2E en cada PR | **Prompts de implementación de la Entrega 2** | Código nuevo (`frontend/src/features/auth/`, `e2e/support/`, `e2e/scripts/` y `e2e/tests/spa-build.signup.spec.ts`, con sus pruebas), rutas, catálogo `auth`, E2E existentes, Playwright, CI, dependencias de `e2e`, `CLAUDE.md`, `readme.md` (0.3, 1.4, 2.4, 2.6 y 6), `docs/design-system.md` (5 y 9) y `prompts.md` |
 | 27 | Cierre documental de la Entrega 2 (auditoría, preparación y ajustes) | **Prompts de implementación de la Entrega 2** | `readme.md` (0.1, 0.4, 0.5, 1.3, 1.4, 2, 2.6, 6 y 7), `docs/s01-signup.png` (nueva) y `prompts.md` |
+| 28 | QA-M11-001: auditoría y fortalecimiento de la suite de pruebas (Módulo 11) | **Prompts de calidad previos a la Entrega 3** | Pruebas nuevas y modificadas (backend, integración y frontend), `backend/tests/support/test-database.ts`, `test-fixtures/auth-validation-cases.json` (nuevo), `docs/qa-m11-001.md` (nuevo), `CLAUDE.md` (§6), `readme.md` (1.4, 2.6 y 3.2) y `prompts.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -60,6 +62,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 25:** DEV-006 (parcial) se registra después del Prompt 24, en la misma sección (decisión M8). Incluye el análisis y la implementación.
 - **Prompt 26:** DEV-007 (parcial) se registra después del Prompt 25, en la misma sección (decisión T10). Incluye el análisis y la implementación.
 - **Prompt 27:** el cierre documental de la Entrega 2 se registra después del Prompt 26, en la misma sección, por decisión del autor. Incluye la auditoría de solo lectura, la preparación del cierre y los ajustes finales, que forman un único encargo.
+- **Prompt 28:** QA-M11-001 inaugura la sección «Prompts de calidad previos a la Entrega 3», después del Prompt 27 y antes del Anexo, porque no es un ticket DEV ni pertenece a la Entrega 2. Incluye la auditoría, el incremento y las dos aprobaciones del Product Owner.
 
 ---
 
@@ -6249,6 +6252,797 @@ Entrega un informe con el diff, los archivos y las comprobaciones realizadas.
 - **Preparación:** el autor revisó el informe y aprobó los ajustes 1–5 del tercer prompt.
 - **Publicación:** pendiente de la aprobación del autor; no hay commit, push ni PR.
 - **Estado:** DEV-038, DEV-039, DEV-006 y DEV-007 siguen **parciales**. DEV-008 no se ha empezado y nada de la Entrega 3 se presenta como completado.
+
+---
+
+## Prompts de calidad previos a la Entrega 3
+
+**Prompt 28 — QA-M11-001: auditoría y fortalecimiento de la suite de pruebas (Módulo 11)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`). El usuario actúa como Product Owner.
+- **Objetivo:**
+  - auditar en solo lectura el valor de la suite de pruebas al cierre de la Entrega 2, con las prácticas del Módulo 11 de AI4Devs;
+  - tras la aprobación del Product Owner, ejecutar el incremento QA-M11-001: restauración de sesión (QA-01), aislamiento de la integración (QA-02), zonas horarias entre `Intl` y PostgreSQL (QA-03), mutaciones M2, M3 y M7 (QA-04) y un catálogo de validaciones compartido (QA-05).
+- **Archivos afectados:**
+  - **nuevos:**
+    - `backend/tests/integration/timezone-parity.test.ts`;
+    - `test-fixtures/auth-validation-cases.json`;
+    - `frontend/src/test/validation-catalog.ts`;
+    - `docs/qa-m11-001.md`;
+  - **modificados:**
+    - pruebas: `frontend/src/app/AppRoutes.test.tsx`, `backend/tests/integration/health.test.ts`, `backend/tests/integration/test-database-guard.test.ts`, `backend/src/app.contract.test.ts`, `backend/src/modules/auth/auth.schemas.test.ts`, `frontend/src/features/auth/signUpValidation.test.ts` y `frontend/src/features/auth/timeZones.test.ts`;
+    - soporte de pruebas: `backend/tests/support/test-database.ts`;
+    - documentación: `CLAUDE.md` (§6), `readme.md` (1.4, 2.6 y 3.2) y `prompts.md` (mapa, índice y este prompt);
+  - **sin cambios:** código de producción, dependencias, configuración (`tsconfig`, Vitest, ESLint, Playwright), migraciones, CI, E2E y los Prompts 1–27.
+
+Texto literal del prompt (auditoría):
+
+```text
+# Cali Coach — M11: Auditoría de calidad y valor de la suite de testing
+
+Actúa como Senior QA Engineer y Software Architect.
+
+Estamos preparando la Entrega 3 de Cali Coach, pero antes queremos aplicar las prácticas aprendidas en el Módulo 11 de AI4Devs.
+
+La suite reportada al cierre de Entrega 2 contiene:
+- 201 tests backend.
+- 270 tests frontend.
+- 12 tests de salvaguardas E2E.
+- 104 tests de integración.
+- 13 tests E2E con Playwright.
+
+Estas cifras son una referencia histórica, no una garantía de calidad.
+
+## Objetivo
+
+Determinar qué pruebas protegen comportamientos reales, cuáles son redundantes o frágiles y qué riesgos importantes no están cubiertos.
+
+No buscamos alcanzar un porcentaje de cobertura ni reducir artificialmente el número de tests.
+
+## Fase 1 — Inventario
+
+Inspecciona el repositorio y documenta:
+
+- Ubicación de cada suite.
+- Cantidad de tests por archivo y categoría.
+- Comportamiento que protege cada grupo.
+- Dependencias reales y simuladas.
+- Uso de mocks, stubs, spies y fixtures.
+- Pruebas que requieren PostgreSQL.
+- Pruebas que dependen del reloj.
+- Tiempo de ejecución, si puede medirse sin alterar el entorno.
+
+Distingue los niveles de testing por lo que realmente ejecutan, no por el nombre de la carpeta.
+
+## Fase 2 — Valor de las pruebas
+
+Identifica:
+
+1. Tests que verifican detalles internos en lugar de contratos.
+2. Tests que solo comprueban que un mock recibió una llamada.
+3. Tests duplicados entre niveles.
+4. Tests con assertions demasiado débiles.
+5. Tests que pasan aunque la regla esté incorrecta.
+6. Tests acoplados a la implementación.
+7. Tests que dependen de fechas reales o estado compartido.
+8. Suites que podrían reportar éxito sin ejecutar ningún test.
+
+Para cada hallazgo, proporciona archivo, test específico, evidencia y explicación del riesgo.
+
+No clasifiques una prueba como inútil únicamente por ser sencilla.
+
+## Fase 3 — Cobertura de comportamientos críticos
+
+Revisa especialmente:
+
+- Registro y autenticación.
+- Seguridad de cookies y sesiones.
+- Validación de datos.
+- Unicidad de email.
+- Persistencia real en PostgreSQL.
+- Aislamiento entre bases de desarrollo, test y E2E.
+- Errores HTTP y contratos de API.
+- Navegación autenticada y restauración de sesión.
+
+Identifica los riesgos que no estén cubiertos por pruebas capaces de detectar el defecto correspondiente.
+
+## Fase 4 — Aplicación de M11
+
+Evalúa cómo incorporar:
+
+- Red → Green → Refactor.
+- Segundo caso incompatible.
+- Casos límite y valores a ambos lados de los umbrales.
+- Pruebas de contrato antes de pruebas internas.
+- Integración con PostgreSQL real.
+- Reloj controlado y zonas horarias.
+- Verificación de que una suite falla ante una regresión.
+- Separación de refactorización de código y tests.
+
+Propón experimentos de mutación controlada, pero NO los ejecutes todavía.
+
+## Fase 5 — Recomendaciones
+
+Clasifica las pruebas y grupos identificados:
+
+A. Conservar: aportan valor claro.
+B. Fortalecer: protegen algo importante, pero son insuficientes.
+C. Consolidar: presentan duplicación relevante.
+D. Candidatos a eliminar: no aportan protección demostrable.
+E. Añadir: comportamientos críticos sin protección adecuada.
+
+Para B, C y D incluye evidencia concreta y el riesgo de modificar o eliminar esas pruebas.
+
+Prioriza las recomendaciones por impacto y esfuerzo.
+
+## Fase 6 — Estrategia para Entrega 3
+
+Propón una política de testing aplicable a las cinco funcionalidades aprobadas:
+
+F1: Autenticación.
+F2: Programas.
+F3: Today.
+F4: Registro de series.
+F5: Progreso y adherencia.
+
+Define qué comprobar mediante contratos, integración real, unit tests y E2E, evitando duplicación innecesaria.
+
+Incluye una estrategia para fechas y zonas horarias, transacciones y restricciones de base de datos.
+
+## Informe esperado
+
+1. Estado del repositorio.
+2. Inventario cuantitativo de tests.
+3. Evaluación cualitativa con evidencias.
+4. Riesgos críticos sin cobertura.
+5. Tests redundantes o de bajo valor.
+6. Mejoras recomendadas y priorizadas.
+7. Estrategia de testing para Entrega 3.
+8. Primer incremento de mejora recomendado.
+
+## Restricciones
+
+- Trabaja en modo solo lectura.
+- No modifiques archivos.
+- No elimines tests.
+- No crees ramas ni commits.
+- No hagas push ni PR.
+- No instales dependencias.
+- No ejecutes migraciones.
+- No alteres datos existentes.
+- No realices mutaciones experimentales todavía.
+- No comiences la implementación de Entrega 3.
+
+Puedes inspeccionar el código y ejecutar pruebas existentes únicamente si verificas previamente que no modificarán datos o servicios ajenos al entorno de testing.
+
+Distingue hechos observados, hipótesis y recomendaciones.
+
+Espera la aprobación del Product Owner antes de realizar cambios.
+```
+
+Texto literal del prompt (QA-M11-001):
+
+```text
+# Cali Coach — QA-M11-001: Fortalecimiento de la suite de testing
+
+## Rol
+
+Actúa como Senior QA Engineer y Software Architect del proyecto Cali Coach.
+
+El Product Owner ha aprobado realizar un incremento de calidad basado en el Módulo 11 de AI4Devs antes de comenzar la implementación de Entrega 3.
+
+Tu responsabilidad es ejecutar este incremento de forma incremental, verificable y segura.
+
+No debes implementar funcionalidades nuevas del producto.
+
+## 1. Contexto
+
+Repositorio:
+https://github.com/GeraGalindo/AI4Devs-finalproject
+
+La Entrega 2 está finalizada.
+
+Commit de referencia al cierre de Entrega 2:
+`3e478b60885a6f6aabb3621281e48057f97284c4`
+
+La auditoría M11 identificó:
+
+- 201 tests backend.
+- 270 tests frontend.
+- 12 tests de salvaguardas E2E.
+- 104 tests de integración.
+- 13 tests E2E con Playwright.
+
+Se observaron riesgos en:
+- Compatibilidad entre zonas horarias de Intl y PostgreSQL.
+- Contratos y validaciones duplicados entre frontend y backend.
+- Prueba de restauración de sesión con un nombre que no corresponde a lo que ejecuta.
+- Aislamiento incompleto de una prueba de integración.
+- Ausencia de experimentos que demuestren que la suite detecta regresiones.
+
+Las cifras y hallazgos son una línea base histórica. Verifícalos contra el código actual antes de actuar.
+
+## 2. Decisiones aprobadas por el Product Owner
+
+### DP-M11-A — Alcance funcional
+
+Conservar la numeración original F1–F9 del README.
+
+Para planificar Entrega 3, agrupar las funcionalidades en cinco recorridos:
+
+1. Registro, login, logout y gestión de sesión.
+2. Disponibilidad, selección y activación de programa.
+3. Calendario, sesión Today y cierre automático.
+4. Registro de series y finalización de sesión.
+5. Progreso y adherencia.
+
+La disponibilidad y el cierre automático forman parte del alcance funcional aprobado.
+
+No renumerar los identificadores originales del README.
+
+No modificar las decisiones DP-01 a DP-17.
+
+### DP-M11-B — Fixtures E2E
+
+Aprobar fixtures SQL para crear usuarios de pruebas exclusivamente en la base `calicoach_e2e`.
+
+Mantener al menos un E2E que realice el registro real a través de la interfaz y la API.
+
+Los fixtures deben:
+
+- Ejecutarse únicamente en el entorno E2E.
+- Verificar explícitamente la base conectada mediante `current_database()`.
+- Rechazar bases de desarrollo o producción.
+- Utilizar datos deterministas.
+- Evitar depender del límite de cinco registros por hora.
+- No modificar ni relajar los rate limits de producción.
+- Ser idempotentes o permitir una limpieza segura y acotada.
+
+Esta decisión autoriza el diseño del mecanismo, no su implementación en este incremento, salvo que sea estrictamente necesario para ejecutar una prueba aprobada.
+
+### DP-M11-C — Casos de validación compartidos
+
+Utilizar un catálogo de casos de validación compartido entre frontend y backend.
+
+No crear un nuevo paquete npm.
+
+El catálogo debe tener una única fuente de datos para los casos equivalentes, con las adaptaciones mínimas necesarias para cada entorno.
+
+No mover todavía toda la validación a una librería compartida ni introducir dependencias nuevas.
+
+## 3. Alcance de QA-M11-001
+
+Implementar exclusivamente las siguientes mejoras:
+
+### QA-01 — Restauración de sesión
+
+Revisar `AppRoutes.test.tsx`, especialmente la prueba denominada:
+
+"…a reload restores it with GET /me"
+
+La auditoría encontró que no realiza una recarga ni un remontaje real y utiliza un stub que responde 401.
+
+Objetivo:
+
+- Crear una prueba que realmente compruebe la restauración de sesión mediante GET /api/auth/me.
+- Utilizar una respuesta autenticada válida.
+- Verificar el estado visible de la interfaz.
+- Simular correctamente el remontaje o reinicialización pertinente, sin depender de un estado de sesión anterior.
+- No duplicar innecesariamente el E2E existente.
+
+Antes de cambiarla, demuestra y documenta qué comportamiento verifica actualmente.
+
+### QA-02 — Aislamiento de integración
+
+Revisar:
+
+- `tests/integration/health.test.ts`
+- `test-database-guard.test.ts`
+- Configuración de Vitest y globalSetup.
+
+Objetivos:
+
+- Impedir que las pruebas de integración utilicen accidentalmente `DATABASE_URL` de desarrollo.
+- Utilizar `TEST_DATABASE_URL` para operaciones sobre la base de pruebas.
+- Hacer explícita la ausencia de comprobaciones de aislamiento críticas en CI.
+- Evitar que una salvaguarda importante quede omitida silenciosamente.
+
+No hagas que una prueba destruya o modifique la base de desarrollo para comprobar el aislamiento.
+
+Si una comprobación requiere una base de desarrollo disponible, define una estrategia segura y explícita para su ejecución o para informar de su omisión.
+
+### QA-03 — Paridad de zonas horarias
+
+Implementar pruebas de integración que comparen la interpretación de zonas horarias entre JavaScript/Intl y PostgreSQL.
+
+Verificar:
+
+1. Que las zonas aceptadas por el backend son utilizables por PostgreSQL, o identificar y corregir de forma acotada las incompatibilidades comprobadas.
+2. Que la fecha local calculada en JavaScript coincide con la obtenida en PostgreSQL.
+3. Que las pruebas utilizan instantes fijos y reproducibles.
+
+Incluir escenarios representativos:
+
+- Europe/Madrid: cambio de horario de verano.
+- America/Bogota.
+- Pacific/Kiritimati.
+- Pacific/Pago_Pago.
+- Asia/Kolkata.
+- Australia/Lord_Howe.
+
+Incluir instantes antes y después de medianoche local y de transiciones de horario cuando corresponda.
+
+No depender del reloj real.
+
+Si la prueba revela una incompatibilidad que requiere modificar lógica de producción, detenerte y presentar la evidencia y propuesta antes de realizar ese cambio.
+
+### QA-04 — Experimentos de mutación controlada
+
+Realizar una primera muestra de tres experimentos:
+
+M2: eliminar la comparación de versión del token durante la autenticación.
+
+M3: eliminar el mapeo de error P2002.
+
+M7: eliminar una directiva CSP relevante, como `form-action`.
+
+Objetivo:
+
+Demostrar experimentalmente si las pruebas existentes detectan esas regresiones.
+
+Procedimiento obligatorio:
+
+1. Registrar el comportamiento esperado.
+2. Preparar un worktree temporal y desechable.
+3. Aplicar una sola mutación.
+4. Ejecutar la suite mínima relevante.
+5. Registrar qué test falla y por qué.
+6. Revertir completamente la mutación.
+7. Verificar que la suite original vuelve a pasar.
+8. Repetir con la siguiente mutación.
+
+No conservar código mutado en la rama de trabajo.
+
+Si M7 sobrevive, documentarlo como una brecha real. Proponer una prueba que lo detecte y, si está dentro del alcance autorizado, implementarla con evidencia Red → Green.
+
+No ejecutar mutaciones que requieran modificar datos reales o comprometer el aislamiento de las bases.
+
+### QA-05 — Catálogo compartido de validaciones
+
+Preparar un catálogo reutilizable de casos de validación para frontend y backend, sin paquete npm nuevo.
+
+Priorizar:
+
+- Longitud de contraseña: 11, 12, 128 y 129 caracteres Unicode.
+- Emails válidos e inválidos, incluidos límites relevantes.
+- Zonas horarias IANA válidas e inválidas.
+
+Reutilizar los casos donde las reglas sean equivalentes.
+
+No eliminar pruebas que verifiquen contratos distintos, aunque utilicen los mismos datos.
+
+Mantener el backend como autoridad final de validación.
+
+Evitar una refactorización extensa de producción. Si el catálogo exige cambios estructurales significativos, presentar una propuesta antes de implementarlos.
+
+## 4. Seguridad del entorno de pruebas
+
+Antes de ejecutar pruebas de integración:
+
+- Identifica las variables de conexión utilizadas.
+- Verifica que `TEST_DATABASE_URL` apunta a una base cuyo nombre termina en `_test`.
+- Comprueba que no es la misma base que `DATABASE_URL` ni `E2E_DATABASE_URL`, considerando alias de host como localhost y 127.0.0.1.
+- Conéctate y comprueba `current_database()`.
+- Comprueba que el host es local y que no se trata de una base remota.
+- Identifica si el globalSetup ejecutará migraciones o limpieza.
+
+El Product Owner autoriza migraciones y limpieza exclusivamente en una base local de pruebas identificada como `calicoach_test`, siempre que todas las salvaguardas anteriores se cumplan.
+
+No autoriza operaciones destructivas en `calicoach`, `calicoach_e2e`, bases remotas ni ninguna otra base.
+
+Si las comprobaciones no son concluyentes, detente y solicita autorización.
+
+## 5. Método de trabajo
+
+Aplicar las prácticas de M11:
+
+- Red → Green → Refactor.
+- Segundo caso incompatible cuando exista una regla susceptible de hardcoding.
+- Valores límite.
+- Pruebas de contrato.
+- PostgreSQL real para integración.
+- Reloj controlado.
+- Mutaciones controladas.
+- Separación entre refactorización de tests y código de producción.
+
+Evita cambiar tests y lógica de producción simultáneamente para ocultar regresiones.
+
+No persigas un porcentaje de cobertura.
+
+No elimines tests simplemente para reducir su cantidad.
+
+## 6. Organización Git
+
+Primero comprueba:
+
+- main sincronizado con origin/main.
+- Árbol de trabajo limpio.
+- Convenciones de ramas en CLAUDE.md.
+
+Propuesta de rama:
+
+`test/m11-quality-baseline`
+
+Si CLAUDE.md prohíbe esa convención, presenta una alternativa compatible antes de crearla.
+
+No modificar ni utilizar como rama de desarrollo:
+
+`feature/entrega-2-GeraGalindo`
+
+Esta debe permanecer como referencia inmutable de Entrega 2.
+
+No trabajar directamente sobre main.
+
+## 7. Validación
+
+Al finalizar, ejecutar según corresponda:
+
+- Tests backend.
+- Tests frontend.
+- Integración con PostgreSQL real.
+- Salvaguardas E2E.
+- Typecheck.
+- Lint.
+- Build.
+- Comprobación de diferencias Git.
+
+No ejecutar la suite Playwright completa salvo que sea necesaria y pueda hacerse con aislamiento verificado.
+
+Registrar:
+
+- Cantidad de tests antes y después.
+- Tests nuevos y modificados.
+- Tests eliminados, si los hubiera, con justificación.
+- Tiempo de ejecución.
+- Mutaciones detectadas y supervivientes.
+- Riesgos pendientes.
+
+## 8. Documentación
+
+Preparar un informe técnico de QA-M11-001 que incluya:
+
+1. Hallazgos iniciales.
+2. Cambios realizados.
+3. Evidencia Red → Green.
+4. Resultados de mutación.
+5. Pruebas ejecutadas.
+6. Riesgos residuales.
+7. Recomendaciones para Entrega 3.
+
+Registrar el trabajo en prompts.md siguiendo las convenciones del repositorio.
+
+No reescribir prompts anteriores.
+
+No cambiar estados de tickets DEV que no se hayan completado.
+
+## 9. Puntos de control obligatorios
+
+### Checkpoint A — Preparación
+
+Antes de modificar archivos, presenta:
+
+- Rama propuesta y compatibilidad con CLAUDE.md.
+- Archivos que modificarás.
+- Plan de ejecución por etapas.
+- Resultado de la inspección de bases de datos.
+- Riesgos o bloqueos encontrados.
+
+Espera mi aprobación para comenzar.
+
+### Checkpoint B — Implementación
+
+Tras la aprobación, realiza los cambios en la rama autorizada y ejecuta las pruebas permitidas.
+
+No hagas commit todavía.
+
+Presenta el diff resumido, las pruebas ejecutadas y los resultados de mutación.
+
+Espera mi revisión.
+
+### Checkpoint C — Publicación
+
+Solo con autorización explícita:
+
+- Realiza commits.
+- Publica la rama.
+- Crea PR.
+- Verifica CI.
+- Solicita autorización antes del merge.
+
+No hagas merge automáticamente.
+
+## 10. Restricciones
+
+- No implementar funcionalidades de Entrega 3.
+- No comenzar DEV-008.
+- No introducir dependencias nuevas.
+- No modificar decisiones DP-01 a DP-17.
+- No renumerar F1–F9.
+- No cambiar los límites de seguridad.
+- No ejecutar operaciones destructivas fuera de `calicoach_test`.
+- No modificar la rama oficial de Entrega 2.
+- No crear PR ni hacer merge sin aprobación.
+- No ampliar el alcance sin consultar al Product Owner.
+
+Comienza exclusivamente con el Checkpoint A y detente esperando aprobación.
+```
+
+Texto literal del prompt (aprobación del Checkpoint A):
+
+```text
+# Cali Coach — QA-M11-001: Checkpoint A aprobado con ajustes
+
+He revisado tu informe de preparación y apruebo comenzar la implementación de QA-M11-001.
+
+## Decisiones aprobadas
+
+### 1. Rama
+
+Aprobada la opción 1:
+
+`test/m11-quality-baseline`
+
+Puedes ampliar `CLAUDE.md` §6 para incorporar la convención:
+
+`test/<slug>` — incrementos de calidad y testing sin funcionalidad nueva, creados desde `origin/main`.
+
+No modifiques otras convenciones de Git.
+
+### 2. PostgreSQL
+
+Autorizo ejecutar la suite de integración contra:
+
+`calicoach_test`
+
+Puedes ejecutar las migraciones necesarias y la limpieza que realiza la suite exclusivamente sobre esa base.
+
+Condiciones:
+
+- Verificar antes de ejecutar `current_database() = 'calicoach_test'`.
+- Comprobar que la conexión es local.
+- Comprobar que no coincide con `DATABASE_URL` ni `E2E_DATABASE_URL`, considerando alias de host.
+- Utilizar `TEST_DATABASE_URL` explícitamente en los comandos.
+- No modificar `backend/.env`.
+- No ejecutar operaciones destructivas en `calicoach` ni `calicoach_e2e`.
+- Detenerte si falla cualquier salvaguarda.
+
+### 3. Catálogo compartido
+
+Aprobado:
+
+`test-fixtures/auth-validation-cases.json`
+
+Debe contener casos reutilizables entre frontend y backend, sin paquete npm ni dependencias nuevas.
+
+Mantén los casos específicos de cada entorno cuando prueben contratos distintos.
+
+### 4. Documentación
+
+Aprobado:
+
+- `prompts.md`: Prompt 28.
+- `docs/qa-m11-001.md`: informe técnico completo.
+- `readme.md` §2.6: resumen breve con enlace al informe.
+
+## Ajuste A — Restauración de sesión
+
+En QA-01, la nueva prueba debe demostrar que:
+
+1. Una primera instancia de la aplicación consigue una sesión autenticada.
+2. Esa instancia se desmonta completamente.
+3. Una nueva instancia se monta sin conservar estado de React ni del SessionProvider anterior.
+4. La nueva instancia consulta GET `/api/auth/me`.
+5. El servidor responde con un usuario autenticado válido.
+6. La interfaz muestra el estado autenticado recuperado.
+
+No permitas que el test pase por conservar accidentalmente estado en memoria.
+
+La prueba debe fallar si se elimina la consulta `/me` durante la inicialización.
+
+Conserva el E2E existente como protección del flujo real con cookies.
+
+## Ajuste B — Calidad de los experimentos de mutación
+
+Para M2, M3 y M7:
+
+- Una mutación se considera detectada únicamente si una prueba falla por una aserción relacionada con la regresión.
+- Un error de compilación, configuración, migraciones o dependencias no cuenta como mutación detectada.
+- Registra el nombre exacto de la prueba que detecta cada mutación.
+- Si la mutación sobrevive, registra el riesgo y la prueba faltante.
+- No modifiques código de producción para hacer que una mutación muera.
+
+M3 debe utilizar la integración con PostgreSQL real cuando corresponda.
+
+Para M7, si la mutación sobrevive, añade una prueba de contrato que verifique la directiva CSP afectada, demuestra rojo con la mutación y verde con el código original.
+
+No conserves ninguna mutación en la rama principal de trabajo.
+
+## Ejecución
+
+Puedes proceder con las etapas QA-01 a QA-05 y la validación final descritas en tu Checkpoint A.
+
+Mantén las siguientes restricciones:
+
+- No implementar funcionalidades nuevas.
+- No iniciar DEV-008.
+- No eliminar tests sin autorización.
+- No introducir dependencias nuevas.
+- No modificar lógica de producción sin consultar.
+- No tocar la rama `feature/entrega-2-GeraGalindo`.
+- No hacer commits todavía.
+- No publicar ramas ni crear PR.
+- No hacer merge.
+
+Si encuentras incompatibilidades reales de zonas horarias, validaciones divergentes o cambios necesarios en producción, detente y presenta el hallazgo antes de corregirlo.
+
+## Entregable — Checkpoint B
+
+Cuando termines, presenta:
+
+1. Resumen de cambios por archivo.
+2. Diff resumido.
+3. Pruebas ejecutadas, resultados y duración.
+4. Comparación de tests antes y después.
+5. Resultados de M2, M3 y M7, con evidencia.
+6. Estado del aislamiento de bases de datos.
+7. Hallazgos pendientes y riesgos residuales.
+8. Estado de Git y confirmación de que no hiciste commit.
+
+Detente al finalizar el Checkpoint B y espera mi revisión.
+```
+
+Texto literal del prompt (resolución del bloqueo de QA-03):
+
+```text
+# Cali Coach — QA-M11-001: Resolución del bloqueo QA-03
+
+He revisado el hallazgo de incompatibilidad entre Node.js/ICU y PostgreSQL.
+
+Apruebo continuar con QA-M11-001 bajo las siguientes decisiones.
+
+## Decisión 1 — Autoridad de zonas horarias
+
+Apruebo la opción 1, con ajustes.
+
+PostgreSQL será la autoridad para interpretar las zonas horarias IANA utilizadas por las reglas de negocio relacionadas con:
+
+- Activación y calendario de programas.
+- Sesión programada para hoy.
+- Restricciones de registro por fecha.
+- Cierre automático.
+- Cálculo de sesiones evaluables cuando dependa de la fecha.
+
+JavaScript podrá seguir validando las zonas, pero no deberá tomar decisiones de negocio basadas en una interpretación temporal potencialmente distinta.
+
+Esta decisión se aplicará durante la implementación de Entrega 3. No modifiques ahora la lógica de producción.
+
+Documenta esta decisión en el informe QA-M11-001 y en la sección pertinente del README.
+
+## Decisión 2 — Tests de zonas horarias
+
+Mantén dos tipos de comprobación:
+
+### A. Tests obligatorios de contrato
+
+Deben verificar:
+
+- Que PostgreSQL acepta las zonas que admite el backend.
+- Que los escenarios críticos de fecha local se interpretan correctamente.
+- Que los casos de medianoche y cambios de horario tienen resultados esperados explícitos.
+- Que las pruebas utilizan instantes fijos.
+
+Estos tests deben pasar en CI.
+
+### B. Diagnóstico de diferencias entre Node y PostgreSQL
+
+Conserva una comprobación diagnóstica de las diferencias entre ambas implementaciones.
+
+No conviertas las 14 diferencias actuales en una condición que deba mantenerse para siempre.
+
+Si una diferencia conocida desaparece, no debe provocar un fallo.
+
+Si aparece una diferencia nueva, debe quedar identificada y documentada para revisión.
+
+La comparación completa entre Node y PostgreSQL no debe bloquear CI únicamente porque sus versiones de tzdata sean distintas.
+
+No ocultes errores reales de los tests obligatorios mediante skips generales.
+
+No actualices Node, ICU ni PostgreSQL en este incremento.
+
+## Decisión 3 — Continuar QA-04 y QA-05
+
+Autorizo continuar con:
+
+- QA-04: mutaciones M2, M3 y M7.
+- QA-05: catálogo compartido de validaciones.
+
+Respeta el alcance aprobado.
+
+No introduzcas dependencias nuevas ni modifiques lógica de producción.
+
+## Decisión 4 — Protección del entorno
+
+He visto que renombraste temporalmente backend/.env para simular una variable ausente.
+
+Aunque lo restauraste, no vuelvas a modificar archivos de configuración locales para ejecutar estos experimentos.
+
+Utiliza entornos explícitos por proceso, preservando los archivos existentes.
+
+Mantén las comprobaciones de aislamiento antes de ejecutar integración.
+
+## Checkpoint B
+
+Cuando termines, presenta:
+
+1. Resultado de QA-01 a QA-05.
+2. Tests antes y después.
+3. Resultados de M2, M3 y M7.
+4. Evidencia Red → Green.
+5. Resultados obligatorios y diagnósticos de QA-03, diferenciados.
+6. Diff y archivos modificados.
+7. Riesgos pendientes.
+8. Estado Git, sin commits.
+
+No hagas commit, push ni PR.
+
+Si encuentras otro defecto que exija modificar código de producción, detente y solicita aprobación.
+```
+
+**Decisiones humanas:**
+- **Tras la auditoría:**
+  - mantener la numeración F1–F9 y agrupar la Entrega 3 en cinco recorridos, con la disponibilidad y el cierre automático dentro del alcance (DP-M11-A);
+  - *fixtures* SQL para el E2E, solo diseño (DP-M11-B);
+  - catálogo de validaciones compartido sin paquete npm (DP-M11-C);
+  - alcance QA-01 a QA-05.
+- **Checkpoint A:**
+  - rama `test/m11-quality-baseline` y convención `test/<slug>` en CLAUDE.md;
+  - integración autorizada solo sobre `calicoach_test`, con salvaguardas y sin modificar `backend/.env`;
+  - catálogo en `test-fixtures/auth-validation-cases.json`;
+  - informe en `docs/qa-m11-001.md`;
+  - ajustes A (restauración real) y B (criterio de mutación detectada).
+- **Bloqueo de QA-03:**
+  - PostgreSQL es la autoridad de las zonas horarias en las reglas de negocio, aplicable en la Entrega 3;
+  - contrato obligatorio y diagnóstico no bloqueante;
+  - continuar con QA-04 y QA-05;
+  - no volver a modificar archivos de configuración locales.
+
+**Resultado generado por la IA:**
+- **Auditoría** (solo lectura):
+  - inventario por lo que ejecuta cada suite: 201, 270, 12, 104 y 13;
+  - 14 hallazgos con evidencia, riesgos sin cubrir y clasificación A–E;
+  - mutaciones M1–M13 propuestas, estrategia para la Entrega 3 y primer incremento recomendado.
+  - Se ejecutaron solo las suites sin PostgreSQL.
+  - Se avisó de la diferencia entre la numeración F1–F5 del prompt y la F1–F9 del README.
+- **Checkpoint A:**
+  - inspección de solo lectura de `calicoach`, `calicoach_test` y `calicoach_e2e`;
+  - avance de QA-03: las 418 zonas canónicas existen en PostgreSQL;
+  - la rama propuesta no encajaba en CLAUDE.md y se propusieron alternativas.
+- **Implementación:** cambios, evidencia Red → Green, mutaciones y resultados en `docs/qa-m11-001.md`:
+  - QA-01: una prueba de restauración real; la antigua no detectaba la falta de `/me`;
+  - QA-02: `health.test` sobre `calicoach_test` y una salvaguarda con alias locales, host local y omisión explícita;
+  - QA-03: un contrato de 32 pruebas y un diagnóstico que encontró 15 diferencias en 7 zonas (ICU 2025b frente a tzdata 2026f). La ejecución se detuvo para pedir una decisión;
+  - QA-04: M2 y M3 detectadas, M7 sobrevivía y se cubrió con una prueba de contrato de la CSP;
+  - QA-05: un catálogo de 65 casos sin divergencias entre los dos lados.
+- **Incidencia:** durante QA-02 se renombró `backend/.env` unos segundos para simular la falta de `DATABASE_URL`. Se restauró intacto, se informó al Product Owner y después solo se usaron variables de entorno por proceso.
+- **Validación (local, 2026-12-01):**
+  - backend 268/268, frontend 337/337, salvaguardas de E2E 12/12 e integración 143/143 contra `calicoach_test`, tras la comprobación de seguridad;
+  - *lint*, tipos y *build* sin errores;
+  - Playwright no se ha ejecutado.
+
+**Revisión humana:**
+- **Auditoría y Checkpoint A:** revisados y aprobados con ajustes por el Product Owner.
+- **Checkpoint B:** pendiente de su revisión. No hay commit, push ni PR.
+- **Estado:** QA-M11-001 no cambia el estado de ningún ticket DEV. DEV-038, DEV-039, DEV-006 y DEV-007 siguen **parciales**, y DEV-008 no se ha empezado.
 
 ---
 
