@@ -48,6 +48,8 @@ Los principios parten de la sección 1.3 del README y de las decisiones del Prod
 
 **Tokens [Propuesta]:** los valores concretos son una propuesta inicial que habrá que contrastar con el mockup. Los nombres son semánticos, para poder cambiar el valor sin tocar los componentes. **Implementados como variables CSS en DEV-039 (parcial):** `frontend/src/shared/styles/tokens.css`, con el prefijo `--` (por ejemplo, `--color-bg`). Una prueba calcula el contraste de las combinaciones reales a partir de ese archivo.
 
+> **Anotación (2026-12-05, DOC-D3-001):** el Product Owner **aprobó visualmente** el tema oscuro y la paleta al ejecutar la aplicación en local (`readme.md` 1.4, validación manual de la Entrega 2). Esa aprobación no cambia la etiqueta: los tokens siguen como **[Propuesta]** porque la **comparación con el mockup original sigue pendiente**. También queda trabajo de DEV-039, que sigue **parcial**: los componentes de navegación y de estado, axe y la comprobación real de 44 px y 320 px (`readme.md`, sección 6). Ni el sistema de diseño completo ni sus componentes están aprobados ni implementados en su totalidad.
+
 ### 2.1. Color
 
 Contraste calculado con la fórmula de luminancia relativa de WCAG 2.1 sobre los tres fondos. Es un cálculo de los valores propuestos, no una auditoría de pantallas implementadas.

@@ -29,6 +29,8 @@ Aplicación web *mobile-first* para practicantes intermedios de calistenia. Asig
 
 **No disponible todavía.** No hay ningún despliegue (DEV-036, sección 6; criterio de éxito CE6). En la Entrega 2 la aplicación se ejecuta en local (1.4).
 
+**Entrega 3 (decisión D3-06, 2026-12-05):** la validación inicial del despliegue se adelanta para detectar pronto los problemas propios de la plataforma (HTTPS, la *cookie* `__Host-session` y `trust proxy`). La plataforma de alojamiento **no está elegida** y no hay infraestructura creada. Detalle en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §8.
+
 > Puede ser pública o privada, en cuyo caso deberás compartir los accesos de manera segura. Puedes enviarlos a [alvaro@lidr.co](mailto:alvaro@lidr.co) usando algún servicio como [onetimesecret](https://onetimesecret.com/).
 
 ### 0.5. URL o archivo comprimido del repositorio
@@ -80,7 +82,7 @@ Ofrecer a practicantes intermedios de calistenia una **planificación de entrena
 
 #### Criterios de éxito del MVP
 
-Son criterios de aceptación del producto. Se considerarán cumplidos solo cuando se verifiquen (tests o pruebas manuales documentadas en la sección 2.6). **Hasta ahora no se ha ejecutado ninguna prueba.**
+Son criterios de aceptación del producto. Se considerarán cumplidos solo cuando se verifiquen (tests o pruebas manuales documentadas en la sección 2.6). ~~**Hasta ahora no se ha ejecutado ninguna prueba.**~~ **Actualizado (2026-12-05, DOC-D3-001):** **todavía no se ha verificado ninguno.** Las pruebas que ya existen y se ejecutan en local y en la CI (2.6) cubren la base técnica, la autenticación y el registro; no son las pruebas de aceptación del MVP que exigen estos criterios.
 
 | ID | Criterio | Cómo se verificará |
 |----|----------|--------------------|
@@ -103,7 +105,7 @@ Para que el alcance quepa en un proyecto académico de unas 30 horas, las funcio
 
 | ID | Funcionalidad | Descripción | Problema | Prioridad |
 |----|---------------|-------------|----------|-----------|
-| F1 | Registro e inicio de sesión | Cuenta con email y contraseña para guardar el programa y el progreso de cada usuario. *(supuesto)* | — | Imprescindible |
+| F1 | Registro e inicio de sesión | Cuenta con email y contraseña para guardar el programa y el progreso de cada usuario. ~~*(supuesto)*~~ *(confirmada; implementada en el backend en DEV-004. Interfaz parcial en DEV-007: el registro está hecho; el inicio y el cierre de sesión siguen pendientes. F1 no está terminada)* | — | Imprescindible |
 | F2 | Configuración de disponibilidad | El usuario elige entre 2 y 6 **días fijos** de la semana (por ejemplo, lunes, miércoles y viernes). **No se pueden cambiar mientras haya un programa activo** (DP-06). | P3 | Imprescindible |
 | F3 | Catálogo de programas preconfigurados | Programas con nivel, objetivo, **duración en semanas** y sesiones por tipo y variante (Push A/B, Pull A/B, Push-Pull A, Legs & Core A/B). Las variantes A y B de un mismo tipo son sesiones diferentes, que pueden variar en ejercicios, volumen, intensidad y objetivo; su contenido concreto se definirá más adelante. Cada sesión indica ejercicios, series, repeticiones o tiempo y descanso. Las repeticiones prescritas son **fijas**, sin rangos (DP-05). Los programas se cargan como datos semilla: el catálogo inicial tiene **3 programas de 6 semanas** (DP-02, DP-04), cuyo contenido está por definir. | P1, P2, P4 | Imprescindible |
 | F4 | Inscripción y generación del calendario | Al inscribirse, el sistema genera todas las sesiones del programa y las asigna a fechas según las reglas de planificación (ver abajo). Solo hay **un programa activo** por usuario (DP-07). | P2, P3 | Imprescindible |
@@ -184,6 +186,8 @@ El Product Owner ha resuelto las 17 decisiones que estaban abiertas. **Todas est
 | DP-15 | **Sesión de autenticación:** 7 días absolutos. Al caducar, hay que volver a iniciar sesión. Sin renovación automática. Se mantienen la cookie `HttpOnly`, `Secure` y `SameSite` y la protección CSRF | F1; 2.5; sección 4 | DEV-004 |
 | DP-16 | **HU-21 sigue siendo Should.** La pantalla de historial completo no forma parte del recorrido obligatorio. Los datos históricos de inscripciones y sesiones se conservan, y los endpoints existentes no se eliminan | HU-21; S-16 (`docs/design-system.md`) | DEV-034 |
 | DP-17 | **HU-23 (hitos) queda como mejora posterior.** No hay insignias, recompensas ni notificaciones en el MVP. La historia se conserva | F10; HU-23 | Ninguno |
+
+**Decisiones de planificación de la Entrega 3 (D3-01 a D3-09).** Las aprobó el Product Owner el 2026-12-05 y están en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) (§2), con su estado de ejecución. Complementan DP-01 a DP-17 y no las modifican.
 
 **Contenido y cuestiones que siguen abiertos.** No forman parte del registro DP:
 - **Contenido de los 3 programas** (DP-02): nombres, objetivos, ejercicios, prescripciones y para qué números de días (2 a 6) es compatible cada uno. Un programa solo se puede activar para un N si tiene plantilla para cada hueco de su secuencia (2.1).
@@ -273,17 +277,28 @@ flowchart TD
 ### **1.4. Instrucciones de instalación:**
 > Documenta de manera precisa las instrucciones para instalar y poner en marcha el proyecto en local (librerías, backend, frontend, servidor, base de datos, migraciones y semillas de datos, etc.)
 
-> **Borrador de DEV-001, ampliado en DEV-002, DEV-003, DEV-004 y DEV-007 (parcial), y revisado en el cierre de la Entrega 2.** Cubre el arranque local, las migraciones de Prisma, la configuración segura del backend, el secreto de la sesión, la base aislada de los E2E (`calicoach_e2e`), la validación manual del registro y una guía para comprobarlo. Las *seeds* se añadirán con DEV-010, y la versión definitiva de esta sección es de DEV-037.
+> **Borrador de DEV-001, ampliado en DEV-002, DEV-003, DEV-004 y DEV-007 (parcial), revisado en el cierre de la Entrega 2 y con la versión exacta de Node de CHORE-D3-001.** Cubre el arranque local, las migraciones de Prisma, la configuración segura del backend, el secreto de la sesión, la base aislada de los E2E (`calicoach_e2e`), la validación manual del registro y una guía para comprobarlo. Las *seeds* se añadirán con DEV-010, y la versión definitiva de esta sección es de DEV-037.
 
 #### Requisitos previos
 
 | Herramienta | Versión | Uso |
 |-------------|---------|-----|
-| Node.js | 24 (`.nvmrc`) | Frontend, backend y herramientas. npm 11 viene incluido |
+| Node.js | **24.22.3**, la versión exacta de `.nvmrc` (CHORE-D3-001) | Frontend, backend y herramientas. Incluye npm **11.19.1**, la versión validada; no hace falta actualizar npm por separado |
 | Docker con Docker Compose v2 | Reciente | PostgreSQL 17 local (`docker-compose.yml`) |
 | Git | Cualquiera reciente | — |
 
 No hace falta instalar PostgreSQL en el sistema.
+
+**Versión de Node del proyecto.** La define `.nvmrc`. Con `nvm`, desde la raíz del repositorio:
+
+```bash
+nvm install   # solo si 24.22.3 no está instalada: la descarga y la instala
+nvm use       # activa 24.22.3 en la shell actual
+node -v       # v24.22.3
+npm -v        # 11.19.1
+```
+
+`nvm use` solo cambia la shell actual: no modifica la versión por defecto de `nvm` ni la del sistema. `engines.node` del `package.json` raíz sigue en `>=24`, sin cambios; la versión exacta es la referencia para el desarrollo local y la CI, que la lee del mismo `.nvmrc`.
 
 #### Puesta en marcha
 
@@ -863,7 +878,7 @@ flowchart LR
 
 - **Local [Implementado en DEV-001 y DEV-002]:** PostgreSQL 17 con `docker-compose`, backend (`tsx watch`) y frontend (Vite) con sus servidores de desarrollo; el *proxy* de Vite redirige `/api` al backend. Las migraciones de Prisma se aplican con `npm run db:migrate` (DEV-002); la *seed* llegará con DEV-010.
 - **Despliegue [Propuesta]:** un único servicio web en una plataforma PaaS, todavía por elegir. Express sirve la API en `/api` y el *build* estático de la SPA, con un mismo origen y sin CORS. La base de datos es un PostgreSQL gestionado. Las migraciones se ejecutan en el paso de *release*, y los secretos se guardan en variables de entorno.
-- **CI [Implementado en DEV-001]:** `.github/workflows/ci.yml` ejecuta en cada PR y en cada *push* a `main`: `npm ci`, *lint*, comprobación de tipos, tests unitarios y de componentes, tests de integración contra un PostgreSQL 17 de servicio y *build*. No usa secretos. El *smoke* E2E (Playwright, Chromium) solo se lanzaba manualmente con `workflow_dispatch`; **desde DEV-007, el job de E2E corre en cada PR** (y con `workflow_dispatch`), prepara `calicoach_e2e` con migraciones, ejecuta toda la suite y comprueba que la base de desarrollo sigue sin tablas. Primera ejecución en GitHub: en verde en el PR #3, en `workflow_dispatch` (con E2E) y en `main` tras el merge (ver sección 7). **Ampliada en DEV-002 (en verde en el PR #5 y en `main`, sección 7):** aplica las migraciones (`db:migrate`), muestra su estado (`db:status`), comprueba el *drift* (`db:drift`), verifica que la salvaguarda rechaza la base de desarrollo como base de pruebas, ejecuta la integración en `calicoach_test` y comprueba que una fila centinela de la base de desarrollo sigue intacta.
+- **CI [Implementado en DEV-001]:** `.github/workflows/ci.yml` ejecuta en cada PR y en cada *push* a `main`: `npm ci`, *lint*, comprobación de tipos, tests unitarios y de componentes, tests de integración contra un PostgreSQL 17 de servicio y *build*. No usa secretos. El *smoke* E2E (Playwright, Chromium) solo se lanzaba manualmente con `workflow_dispatch`; **desde DEV-007, el job de E2E corre en cada PR** (y con `workflow_dispatch`), prepara `calicoach_e2e` con migraciones, ejecuta toda la suite y comprueba que la base de desarrollo sigue sin tablas. Primera ejecución en GitHub: en verde en el PR #3, en `workflow_dispatch` (con E2E) y en `main` tras el merge (ver sección 7). **Ampliada en DEV-002 (en verde en el PR #5 y en `main`, sección 7):** aplica las migraciones (`db:migrate`), muestra su estado (`db:status`), comprueba el *drift* (`db:drift`), verifica que la salvaguarda rechaza la base de desarrollo como base de pruebas, ejecuta la integración en `calicoach_test` y comprueba que una fila centinela de la base de desarrollo sigue intacta. **Mantenimiento CHORE-D3-001 (PR #23):** la aplicación se instala con Node 24.22.3 desde `.nvmrc`, y las acciones pasan a `actions/checkout@v5`, `actions/setup-node@v5` y `actions/upload-artifact@v6`, que se ejecutan internamente con `node24`. Ese runtime interno de las acciones es independiente del Node que compila y prueba la aplicación (ver 2.6).
 - **Sin** colas, *brokers*, cachés externas ni microservicios. La tarea programada opcional se ejecuta en el mismo proceso.
 
 ### **2.5. Seguridad**
@@ -874,7 +889,7 @@ flowchart LR
 
 | Área | Medida [Propuesta] |
 |------|--------------------|
-| Contraseñas | *Hash* con bcrypt o argon2, longitud mínima y nunca registrarlas en *logs*. |
+| Contraseñas | *Hash* con bcrypt o argon2, longitud mínima y nunca registrarlas en *logs*. **Resuelto en DEV-004:** Argon2id, de 12 a 128 caracteres (ver "Implementación en DEV-004"). |
 | Autenticación | JWT en una cookie `__Host-session` (`httpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, sin `Domain`). Caducidad y revocación más abajo. |
 | CSRF | Comprobación de `Origin` y cabecera personalizada obligatoria en toda operación que modifica datos (más abajo). |
 | Autorización | Restricción por usuario en todas las capas (más abajo). |
@@ -1118,6 +1133,22 @@ Resultados en CI:
 
 Detalle en [`docs/qa-m11-001.md`](docs/qa-m11-001.md) §6.1.
 
+**CHORE-D3-001: mantenimiento de la CI** (Entrega 3, decisión D3-02; PR #23, *merge commit* `1f964e5`, 2026-12-05). Paquete de mantenimiento auxiliar, no un ticket DEV. No cambia el código de la aplicación, las pruebas, las dependencias ni el *lockfile*.
+
+| Cambio | Antes | Después |
+|--------|-------|---------|
+| `.nvmrc` | `24` | `24.22.3` (npm 11.19.1 incluido) |
+| `actions/checkout` (×2) | `@v4` (runtime interno `node20`) | `@v5` (`node24`) |
+| `actions/setup-node` (×2) | `@v4` (`node20`) | `@v5` (`node24`) |
+| `actions/upload-artifact` (×1) | `@v4` (`node20`) | `@v6` (`node24`) |
+
+- **Sin cambios:** `engines.node` (`>=24`), los *triggers*, los jobs, los permisos, la caché, la condición del E2E, la imagen de PostgreSQL y el contrato de zonas horarias.
+- **Validación local** (2026-12-05, Node 24.22.3 instalada con `nvm`): 773/773 pruebas (backend 268, frontend 337, salvaguardas de E2E 12, integración 143 y Playwright 13); `npm audit --audit-level=high` sin vulnerabilidades altas ni críticas.
+- **CI del PR** ([47496060784](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47496060784), sobre `cd77e4c`): 773/773, con el mismo desglose. Los avisos de Node 20 de las acciones han desaparecido.
+- **CI de `main` tras el merge** ([47503381434](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47503381434), sobre `1f964e5`): 760/760 ejecutadas (backend 268, frontend 337, salvaguardas 12 e integración 143). Playwright se omite por diseño en los *push*.
+- **En las dos CI:** el contrato de zonas horarias (bloqueante) pasa y el diagnóstico (no bloqueante) solo informa. `npm audit` da 1 vulnerabilidad baja (`minimatch`, aceptada temporalmente como SEC-002) y ninguna alta ni crítica.
+- **Límites:** fijar Node reduce la variación del runtime, pero no garantiza la misma tzdata de PostgreSQL en todos los entornos. La subida real de artefactos con `upload-artifact@v6` no se ha comprobado, porque ese paso solo corre si falla el E2E (CHORE-D3-003). La deuda técnica aceptada está en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §11.
+
 | Nivel | Herramienta | Qué se prueba | Casos clave |
 |-------|-------------|---------------|-------------|
 | Unidad: `scheduler` | Vitest | Generación del calendario (CE2) | Tablas con N = 2…6 y varias duraciones: total `N × semanas`, secuencia A/B exacta de cada N, `weekNumber = floor(i/N)+1`, fechas en orden y solo en los días elegidos. Inicio a mitad de semana. Cambios de mes, de año y de horario. Política confirmada DP-01: una activación en un día elegido empieza el siguiente día elegido, nunca el mismo día. Con 6 semanas (DP-04), `N × 6` sesiones. |
@@ -1340,7 +1371,7 @@ Cuenta del atleta. Contiene también la zona horaria y la disponibilidad que ges
 |---------|------|---------------|-------------|
 | `id` | `uuid` | PK, `DEFAULT gen_random_uuid()` | Identificador. Es el `sub` del JWT (2.5). |
 | `email` | `text` | NOT NULL, UNIQUE, `CHECK (email = lower(btrim(email)))` | Se guarda normalizado. Así la unicidad no depende de mayúsculas ni requiere la extensión `citext`. |
-| `password_hash` | `text` | NOT NULL | *Hash* bcrypt o argon2 (2.5). La contraseña nunca se guarda. |
+| `password_hash` | `text` | NOT NULL | *Hash* bcrypt o argon2 (2.5); **Argon2id desde DEV-004**. La contraseña nunca se guarda. |
 | `token_version` | `integer` | NOT NULL, `DEFAULT 0`, `CHECK (token_version >= 0)` | Revocación de tokens: se incrementa al cerrar sesión o cambiar la contraseña (2.5). |
 | `timezone` | `text` | NOT NULL | Zona horaria IANA (por ejemplo, `Europe/Madrid`). Se toma del navegador al registrarse y es editable (2.2). Su validez se comprueba en la aplicación (ver "Reglas con validación transaccional"). |
 | `available_weekdays` | `smallint[]` | NULL; `CHECK (available_weekdays IS NULL OR (cardinality(available_weekdays) BETWEEN 2 AND 6 AND available_weekdays <@ '{0,1,2,3,4,5,6}'::smallint[]))` | Días fijos elegidos (F2). Vale NULL hasta que el usuario los configura. |
@@ -2896,8 +2927,8 @@ Si se reenvía la misma petición, la respuesta es `409`:
 > - las historias HU-04 a HU-23 las descomponen en incrementos pequeños, verificables y entregables por separado.
 >
 > Igual que el resto de la sección:
-> - no hay nada implementado;
-> - las pruebas citadas son propuestas;
+> - ~~no hay nada implementado~~ **Actualizado (2026-12-05, DOC-D3-001):** HU-04 (crear cuenta) está implementada en el backend (DEV-004) y en la interfaz (S-01, DEV-007). HU-05 (iniciar, mantener y cerrar la sesión) está implementada en el backend (DEV-004) y solo en parte en la interfaz: la sesión se restaura al recargar (S-03), pero faltan el inicio de sesión (S-02), el cierre y la vuelta al acceso cuando la sesión caduca (DEV-007). Las historias HU-06 a HU-23 no están implementadas. Ninguna historia se da por terminada aquí;
+> - las pruebas citadas son propuestas, salvo las de la parte ya implementada de HU-04 y HU-05, que existen y se ejecutan en la CI (2.6);
 > - las decisiones del Product Owner están confirmadas y se citan por su identificador (DP-01 a DP-17, en 1.2). El campo "Pendiente" de cada historia recoge solo lo que todavía no está definido.
 >
 > Los criterios que ya están en HU-01 a HU-03 no se repiten: se citan como "HU-0X, criterio N".
@@ -3468,7 +3499,7 @@ Queda por definir el **contenido** de los 3 programas (1.2), que afecta a HU-08 
 
 > Documenta 3 de los tickets de trabajo principales del desarrollo, uno de backend, uno de frontend, y uno de bases de datos. Da todo el detalle requerido para desarrollar la tarea de inicio a fin teniendo en cuenta las buenas prácticas al respecto.
 
-> **Estado de esta sección:** son los **tres tickets técnicos previstos** para implementar las historias HU-01 a HU-03. Ninguno está terminado: existen el andamiaje técnico de DEV-001 y la migración de `users` de DEV-002 (parte de T-03), sin pruebas de negocio. Las pruebas citadas son **propuestas** de 2.6, 3.2 y la sección 4. La "Definición de terminado" describe condiciones **futuras** para cerrar cada ticket, no condiciones ya cumplidas. Las especificaciones detalladas no se repiten aquí: cada ticket remite a la sección correspondiente.
+> **Estado de esta sección:** son los **tres tickets técnicos previstos** para implementar las historias HU-01 a HU-03. Ninguno está terminado: existen el andamiaje técnico de DEV-001 y la migración de `users` de DEV-002 (parte de T-03), sin pruebas de negocio. **Actualizado (2026-12-05, DOC-D3-001):** existen además, como partes de T-01, DEV-003 (base del backend) y DEV-004 (autenticación), los dos terminados, y, como partes de T-02, las bases parciales del frontend de DEV-038, DEV-039, DEV-006 y DEV-007. Tienen pruebas de autenticación y de registro (2.6), pero no hay pruebas de las reglas de negocio del MVP, que todavía no existen. T-01, T-02 y T-03 siguen sin terminar. Las pruebas citadas son **propuestas** de 2.6, 3.2 y la sección 4. La "Definición de terminado" describe condiciones **futuras** para cerrar cada ticket, no condiciones ya cumplidas. Las especificaciones detalladas no se repiten aquí: cada ticket remite a la sección correspondiente.
 >
 > Los tickets se numeran según la plantilla (backend, frontend, base de datos). El **orden de implementación recomendado** es distinto: T-03 → T-01 → T-02 (ver "Dependencias y orden de implementación").
 
@@ -3527,7 +3558,7 @@ Queda por definir el **contenido** de los 3 programas (1.2), que afecta a HU-08 
    - validación Zod en modo estricto;
    - manejador central de errores con `{ error: { code, message, details, requestId } }`.
 3. **`auth`:**
-   - `register`, `login`, `me` y `logout`, con un *hash* de contraseña bcrypt o argon2 (2.5; la elección se hará al implementar);
+   - `register`, `login`, `me` y `logout`, con un *hash* de contraseña bcrypt o argon2 (2.5; la elección se hará al implementar) *(resuelto en DEV-004: Argon2id)*;
    - un *hash* de relleno cuando el email no existe, para que el tiempo de respuesta no lo revele;
    - `logout` incrementa `token_version`;
    - el JWT nunca va en el cuerpo de la respuesta.
@@ -3613,7 +3644,7 @@ Queda por definir el **contenido** de los 3 programas (1.2), que afecta a HU-08 
   - DP-12 y DP-13: adherencia;
   - DP-15: 7 días sin renovación.
 
-  Siguen abiertas solo las decisiones técnicas de 1.2: bcrypt o argon2, umbrales y redondeo.
+  Siguen abiertas solo las decisiones técnicas de 1.2: ~~bcrypt o argon2, umbrales~~ y redondeo. *(Resueltos en DEV-004: Argon2id y los umbrales del límite de peticiones.)*
 
 **Definición de terminado** (condiciones para cerrarlo; aún no se cumplen)
 - Endpoints, dominio y *middleware* implementados según las tareas 1–11.
@@ -3899,7 +3930,7 @@ Las decisiones del Product Owner que afectan a cada ticket figuran en su apartad
 #### Backlog técnico ampliado del MVP
 
 > **Qué es este apartado.** Descompone los tickets de alto nivel T-01, T-02 y T-03, que se mantienen tal cual, en tickets pequeños y verificables. Están organizados por los incrementos I1–I6 de la sección 5.
-> - Es un **plan [Propuesta]**: solo DEV-001 está terminado (PR #3, fusionado). Los demás tickets no están empezados y las pruebas citadas son propuestas.
+> - Es un **plan [Propuesta]**. ~~Solo DEV-001 está terminado (PR #3, fusionado). Los demás tickets no están empezados y las pruebas citadas son propuestas.~~ **Actualizado (2026-12-05, DOC-D3-001), según la auditoría de la Entrega 3:** de los 39 tickets, **4 están terminados** (DEV-001 a DEV-004), **5 son parciales** (DEV-006, DEV-007, DEV-037, DEV-038 y DEV-039) y **30 no están empezados**. El avance de DEV-037 es solo documental: el borrador de 1.4. Las pruebas de los tickets sin empezar son propuestas. Inventario completo en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §3.
 > - No añade entidades, endpoints ni funcionalidades a lo documentado en las secciones 1–5.
 > - No incluye estimaciones de esfuerzo.
 >
@@ -4009,7 +4040,7 @@ Cada ticket añade solo lo que le es propio.
 - **Objetivo:** F1 según la sección 4.
 - **Alcance:**
   - `register`, `login`, `me` y `logout`;
-  - *hash* bcrypt o argon2, con un *hash* de relleno cuando el usuario no existe;
+  - *hash* bcrypt o argon2 (**Argon2id**, decisión D1 de este ticket), con un *hash* de relleno cuando el usuario no existe;
   - JWT HS256 en cookie, con algoritmo fijo y comprobación de `token_version`;
   - `logout` incrementa `token_version`;
   - límite de peticiones en `register` y `login`;
@@ -4819,6 +4850,7 @@ El núcleo de la reconciliación (DEV-027) y su uso en la activación y en los `
 - **Criterios:** una persona sin contexto previo levanta el proyecto en local siguiendo 1.4, y los resultados documentados coinciden con los de CI.
 - **Pruebas:** una ejecución en limpio de las instrucciones de 1.4.
 - **Pendiente:** ninguno.
+- **Estado:** **parcial, solo documental** (auditoría de la Entrega 3, 2026-12-05). Existe el borrador de 1.4, ampliado ticket a ticket y con la versión exacta de Node de CHORE-D3-001. Faltan las *seeds*, las credenciales de prueba, los pasos de verificación finales, las capturas del flujo y los resultados reales del resto de tickets. No se cerrará hasta tener DEV-035 y DEV-036.
 
 ##### Mejora posterior: sin ticket en el MVP inicial
 
@@ -4940,7 +4972,7 @@ El núcleo de la reconciliación (DEV-027) y su uso en la activación y en los `
 | Contenido de los 3 programas y números de días que admite cada uno (insumo del Product Owner, 1.2) | DEV-010, DEV-013 |
 | Plataforma PaaS y dominio (decisión técnica, 2.4) | DEV-036 |
 | Comparación con el mockup de referencia, que no está en el repositorio | DEV-039 |
-| bcrypt o argon2 y longitud mínima de la contraseña (técnico) | DEV-004 |
+| ~~bcrypt o argon2 y longitud mínima de la contraseña (técnico)~~ Resuelto en DEV-004: Argon2id y de 12 a 128 caracteres | DEV-004 |
 | Estrategia para traducir el contenido almacenado (decisión futura) | DEV-038 |
 
 **Huecos detectados respecto a T-01–T-03** (documentados, no corregidos):
@@ -4961,7 +4993,9 @@ El núcleo de la reconciliación (DEV-027) y su uso en la activación y en los `
 > - **Entrega 2, código funcional:** archivos actualizados, *scaffolds* conectados y el flujo principal parcialmente operativo, con al menos una funcionalidad real de extremo a extremo. Incluye todo lo de la Entrega 1.
 > - **Entrega 3:** de 3 a 5 funcionalidades completas, pruebas y evidencia de funcionamiento, credenciales de prueba y pasos de verificación.
 >
-> Los objetivos de este plan siguen siendo los de trabajo del autor. El formato de entrega, la rama o Pull Request de entrega y las fechas no constan en el repositorio.
+> Los objetivos de este plan siguen siendo los de trabajo del autor. ~~El formato de entrega, la rama o Pull Request de entrega y las fechas no constan en el repositorio.~~
+>
+> **Actualizado (2026-12-05, DOC-D3-001):** la fecha límite oficial de la entrega final es el **11 de febrero de 2027**, y la rama final será **`final-project-GeraGalindo`**. Según la decisión D3-09, `main` sigue siendo la rama de integración, y la rama final se creará desde `main` al cerrar la entrega; **todavía no existe**. Los requisitos oficiales de la Entrega 3 y su estado están al final de este apartado.
 
 **Entrega 1: documentación y diseño.** Objetivo: una especificación coherente y trazable del MVP.
 
@@ -5021,6 +5055,22 @@ Los documentos existen en `main` (Pull Request #1, ya fusionada). **No se ha ver
 - **Fuera del recorrido obligatorio:** HU-21 (Should, DP-16; DEV-034) y HU-23 (F10, mejora posterior, DP-17).
 - **Requisito previo de producto:** el contenido de los 3 programas debe estar definido antes de cerrar DEV-010 (1.2). Sin él, la Entrega 3 solo podría mostrar contenido provisional.
 
+**Requisitos oficiales de la entrega final (Entrega 3).** Estado según la auditoría de la base (2026-12-05, `c18642f`). Ninguno se marca como cumplido sin evidencia. La matriz completa, con lo que falta para cada uno, está en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §9.
+
+| Requisito oficial | Estado |
+|-------------------|--------|
+| De 3 a 5 funcionalidades principales completamente operativas, **sin reducir** las cinco capacidades del MVP (1.2) | NOT SATISFIED: solo la capacidad 1 está, y en parte |
+| Pruebas unitarias de la lógica clave | PARTIAL: autenticación y configuración; falta el dominio de negocio |
+| Pruebas de integración (API y base de datos) | PARTIAL: infraestructura sobre PostgreSQL real; faltan los servicios de negocio |
+| Al menos un E2E del recorrido principal completo | NOT SATISFIED: solo existe el E2E del registro |
+| Aplicación desplegada | NOT SATISFIED: sin despliegue (0.4); la validación se adelanta (D3-06) |
+| Evidencia de funcionamiento (URL, vídeo de 2–3 minutos o credenciales con pasos de verificación) | NOT SATISFIED |
+| Instrucciones de instalación (1.4) | PARTIAL: borrador de DEV-037 |
+| Datos semilla y credenciales de prueba | NOT SATISFIED: sin *seeds* (DEV-010) ni usuario de demostración |
+| `.env.example` sin secretos reales | SATISFIED en la base auditada; revisar las variables de producción con DEV-036 |
+| Documentación del flujo de IA (`prompts.md`) | PARTIAL: faltan la síntesis de herramientas y modelos y los 3–5 *workflows* representativos |
+| Rama `final-project-GeraGalindo` y fecha límite (11-02-2027) | NOT SATISFIED: la rama se crea al final (D3-09) |
+
 ---
 
 ## 7. Pull Requests
@@ -5051,8 +5101,15 @@ Los documentos existen en `main` (Pull Request #1, ya fusionada). **No se ha ver
 | [#16](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/16) | `docs: DEV-006 partial closure and PR history` | Documentación (cierre de DEV-006 parcial) | `docs/dev-006-partial-closure` → `main` | 2026-11-27 | `facfad9` | En verde |
 | [#17](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/17) | `feat: DEV-007 partial signup and session restoration` | Implementación (Entrega 2, DEV-007 parcial) | `feature/dev-007-signup-flow` → `main` | 2026-11-27 | `6568928` | En verde |
 | [#18](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/18) | `docs: DEV-007 partial closure` | Documentación (cierre de DEV-007 parcial) | `docs/dev-007-partial-closure` → `main` | 2026-11-27 | `b15b0dc` | En verde |
+| [#19](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/19) | `docs: Entrega 2 documentation closure` | Documentación (cierre de la Entrega 2) | `docs/entrega-2-closure` → `main` | 2026-11-27 | `3e478b6` | En verde |
+| [#20](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/20) | `test: QA-M11-001 — Strengthen regression testing baseline` | Calidad (QA-M11-001) | `test/m11-quality-baseline` → `main` | 2026-12-04 | `cc5683d` | En verde (la primera ejecución falló en `npm audit`) |
+| [#21](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/21) | `fix(deps): update cross-spawn to 7.1.2 (SEC-001)` | Mantenimiento (SEC-001) | `chore/cross-spawn-audit` → `main` | 2026-12-04 | `57c0826` | En verde |
+| [#22](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/22) | `docs: close QA-M11-001 and document CI results (DOC-M11-001)` | Documentación (cierre del Módulo 11) | `docs/qa-m11-001-closure` → `main` | 2026-12-04 | `c18642f` | En verde |
+| [#23](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/23) | `chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)` | Mantenimiento (CHORE-D3-001, Entrega 3) | `chore/d3-ci-maintenance` → `main` | 2026-12-05 | `1f964e5` | En verde |
 
-Todas se fusionaron con *merge commit*, que es la estrategia habitual del repositorio.
+Todas se fusionaron con *merge commit*, que es la estrategia habitual del repositorio. La PR #21 se fusionó **antes** que la #20, aunque tenga un número mayor.
+
+**CI de PR frente a CI de `main`:** en las fichas se separan las dos. La CI de una PR ejecuta también Playwright. La de un *push* a `main` lo omite por diseño (`ci.yml` solo lo ejecuta en *pull requests* o a mano), así que su total no incluye esas 13 pruebas.
 
 **Plantilla para nuevas Pull Requests:** número y título; rama; ticket o entrega; commits; contenido; pruebas locales; GitHub Actions; revisión humana; pendientes.
 
@@ -5496,3 +5553,86 @@ Todas se fusionaron con *merge commit*, que es la estrategia habitual del reposi
 | [46017365437](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/46017365437) | `push` a `main` tras el merge `b15b0dc` | Job de comprobaciones en verde; el E2E no corre en `push` a `main` (T3) |
 
 - **Revisión humana:** el autor revisó el diff documental y autorizó el commit, el push, el PR y el merge condicionado a la CI en verde, que se hizo desde la sesión de Claude Code con su autorización explícita (`merged_by`: el autor). GitHub no registra revisiones ni comentarios.
+
+**Pull Request 19**
+
+**#19 — `docs: Entrega 2 documentation closure`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/19)
+
+- **Rama:** `docs/entrega-2-closure` → `main`. Un commit (`095149f`, "docs: close AI4Devs delivery 2 documentation"). Creada y fusionada el 2026-11-27, a las 16:32:21 UTC, con *merge commit* (`3e478b6`, `3e478b60885a6f6aabb3621281e48057f97284c4`). Ese *merge commit* es la punta de la rama protegida `feature/entrega-2-GeraGalindo`.
+- **Propósito:** el cierre documental de la Entrega 2 (Prompt 27 de `prompts.md`).
+- **Tamaño:** 3 archivos, +569 y −21 líneas.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [46034253587](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/46034253587) | `pull_request` (`095149f`) | Auditoría (0 vulnerabilidades), backend 201/201, frontend 270/270, salvaguardas de E2E 12/12, integración 104/104 y Playwright 13/13. En verde |
+| [46034466078](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/46034466078) | `push` a `main` tras el merge `3e478b6` | Job de comprobaciones en verde; E2E omitido por diseño. Los recuentos no se han extraído: los registros de esta ejecución ya no están disponibles en GitHub |
+
+- **Revisión humana:** según el Prompt 27, el autor revisó la auditoría y la preparación del cierre y aprobó sus ajustes. El merge lo registra GitHub con `merged_by`: el autor. GitHub no registra revisiones ni comentarios.
+
+**Pull Request 20**
+
+**#20 — `test: QA-M11-001 — Strengthen regression testing baseline`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/20)
+
+- **Rama:** `test/m11-quality-baseline` → `main`. Cuatro commits: `f1875bd` (pruebas), `0ed43e5` (documentación de QA-M11-001), `ce5277d` (incorporación de `origin/main`, con SEC-001) y `3ef01b7` (cierre de SEC-001 en la documentación). Fusionada el 2026-12-04, a las 16:06:09 UTC, con *merge commit* (`cc5683d`, `cc5683df2e6423327002a6faeb989e26cd8cf72b`).
+- **Propósito:** QA-M11-001, el fortalecimiento de la suite de pruebas del Módulo 11, sin funcionalidad nueva (2.6 y [`docs/qa-m11-001.md`](docs/qa-m11-001.md)). Prompt 28.
+- **Tamaño:** 15 archivos, +1601 y −26 líneas.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47364683561](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47364683561) | `pull_request` (`0ed43e5`) | **Falló** en `npm audit --audit-level=high` por avisos nuevos de `cross-spawn`, ajenos al incremento. El E2E pasó. Se resolvió con SEC-001 (PR #21) |
+| [47371486598](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47371486598) | `pull_request` (`3ef01b7`) | Auditoría (0 vulnerabilidades), backend 268/268, frontend 337/337, salvaguardas 12/12, integración 143/143 y Playwright 13/13: **773/773**. En verde |
+| [47372181408](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47372181408) | `push` a `main` tras el merge `cc5683d` | Backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143: 760/760 ejecutadas. E2E omitido por diseño. En verde |
+
+- **Revisión humana:** según los Prompts 28 y 30, el autor aprobó el incremento y autorizó el merge con *merge commit*, sin *squash* ni *rebase*, conservando la rama remota. GitHub no registra revisiones ni comentarios.
+
+**Pull Request 21**
+
+**#21 — `fix(deps): update cross-spawn to 7.1.2 (SEC-001)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/21)
+
+- **Rama:** `chore/cross-spawn-audit` → `main`. Dos commits: `04a3118` (solo `package-lock.json`) y `fd5b39a` (documentación de SEC-001). Fusionada el 2026-12-04, a las 15:55:35 UTC, con *merge commit* (`57c0826`, `57c0826d8fe592aaf11ac5a002ea2c768123ed85`), **antes** que la PR #20.
+- **Propósito:** SEC-001, la actualización de `cross-spawn` a 7.1.2 que desbloqueó `npm audit` en la CI. Prompt 29.
+- **Tamaño:** 3 archivos, +227 y −3 líneas.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47368766222](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47368766222) | `pull_request` (`fd5b39a`) | Auditoría (0 vulnerabilidades), backend 201/201, frontend 270/270, salvaguardas 12/12, integración 104/104 y Playwright 13/13. En verde |
+| [47370215623](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47370215623) | `push` a `main` tras el merge `57c0826` | Job de comprobaciones en verde; E2E omitido por diseño. Los recuentos no se han extraído: los registros de esta ejecución ya no están disponibles en GitHub |
+
+- **Revisión humana:** según el seguimiento del Prompt 29, el autor aprobó la implementación y autorizó el merge. GitHub no registra revisiones ni comentarios.
+
+**Pull Request 22**
+
+**#22 — `docs: close QA-M11-001 and document CI results (DOC-M11-001)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/22)
+
+- **Rama:** `docs/qa-m11-001-closure` → `main`. Dos commits: `d835b1e` (edición del autor en 0.1) y `b9dd178` (cierre de QA-M11-001). Fusionada el 2026-12-04, a las 16:21:33 UTC, con *merge commit* (`c18642f`, `c18642f175e491ce5100c7d762a024b778fc6cbe`). Es la base auditada al empezar la Entrega 3.
+- **Propósito:** el cierre documental del Módulo 11, con los resultados de CI de QA-M11-001 y SEC-001. Prompt 30.
+- **Tamaño:** 3 archivos, +339 y −10 líneas.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47374469246](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47374469246) | `pull_request` (`b9dd178`) | Auditoría (0 vulnerabilidades), backend 268/268, frontend 337/337, salvaguardas 12/12, integración 143/143 y Playwright 13/13. En verde |
+| [47375037528](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47375037528) | `push` a `main` tras el merge `c18642f` | Backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143: 760/760 ejecutadas. E2E omitido por diseño. En verde, con el aviso de que las acciones usaban Node 20 |
+
+- **Revisión humana:** el registro del Prompt 30 termina con la publicación pendiente de la aprobación del autor. GitHub registra el merge con `merged_by`: el autor y no registra revisiones ni comentarios. `prompts.md` no documenta más detalles de esa revisión.
+
+**Pull Request 23**
+
+**#23 — `chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/23)
+
+- **Rama:** `chore/d3-ci-maintenance` → `main`, desde la base `c18642f`. Un commit (`cd77e4c`, `cd77e4c267a29abac9a535971dbb401fb591ce49`). Creada el 2026-12-05 y fusionada ese mismo día, a las 09:16:17 UTC, con *merge commit* (`1f964e5`, `1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be`). El merge se hizo con `--match-head-commit cd77e4c`. Sus padres son `c18642f` y `cd77e4c`, y su árbol es idéntico al de `cd77e4c`.
+- **Propósito:** CHORE-D3-001 (decisión D3-02), el mantenimiento mínimo de la CI: Node 24.22.3 exacto en `.nvmrc` y las acciones de GitHub con runtime interno `node24` (2.4 y 2.6). Prompts 34 y 35.
+- **Tamaño:** 2 archivos (`.nvmrc` y `.github/workflows/ci.yml`), +6 y −6 líneas.
+- **Pruebas locales** (2026-12-05, Node 24.22.3): 773/773 (backend 268, frontend 337, salvaguardas 12, integración 143 y Playwright 13); `npm audit` con 1 vulnerabilidad baja y ninguna alta ni crítica.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47496060784](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47496060784) | `pull_request` (`cd77e4c`) | Node v24.22.3 y npm 11.19.1. Backend 268/268, frontend 337/337, salvaguardas 12/12, integración 143/143 y Playwright 13/13: **773/773**. Auditoría: 1 baja (`minimatch`, SEC-002), ninguna alta ni crítica. Contrato de zonas en verde y diagnóstico solo informativo. Sin avisos de Node 20. En verde |
+| [47503381434](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47503381434) | `push` a `main` tras el merge `1f964e5` | Backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143: **760/760 ejecutadas**. Playwright omitido por diseño. La misma auditoría y el mismo resultado de zonas. En verde |
+
+- **Revisión humana:** una revisión técnica independiente con ChatGPT (GPT-6.2) comprobó en GitHub los metadatos de la PR, el diff, los SHA de base y de cabeza, el resultado de la CI, el número de archivos y el alcance aprobado, sin defectos bloqueantes. Después, el Product Owner aprobó B1–B5 y autorizó el merge limitado a la cabeza revisada (Prompt 35). El merge se hizo desde la sesión de Claude Code con esa autorización (`merged_by`: el autor). GitHub no registra revisiones ni comentarios.
+- **Deuda aceptada:** SEC-002, CHORE-D3-002, CHORE-D3-003 y CHORE-D3-004 ([`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §11). La subida real de artefactos no se ha comprobado.
