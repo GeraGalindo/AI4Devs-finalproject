@@ -1,0 +1,250 @@
+# Entrega 3: base auditada y preparación
+
+Registro de la auditoría de base de la Entrega 3 (Prompt 31) y de la preparación posterior (Prompts 32–35), cerrado en DOC-D3-001 (Prompt 36).
+
+- **Naturaleza:** es una **instantánea fechada** (2026-12-05), no un segundo *backlog*. El estado vivo de cada ticket sigue en `readme.md`, sección 6, y las reglas de producto en 1.2. Este documento no se actualiza con cada ticket; si hace falta, se añade una nota fechada.
+- **Alcance:** los hallazgos describen la **base inicial** (`c18642f`). Lo que cambió después, CHORE-D3-001 y esta documentación, se registra explícitamente como resultado posterior.
+- **Estado de DOC-D3-001:** en curso. D3-03 queda pendiente del merge de su PR y de la CI de `main`.
+- **Etiquetas de estado:** las del Prompt 31. Para los tickets: DONE, PARTIAL y NOT STARTED. Para los requisitos: SATISFIED, PARTIAL, NOT SATISFIED y UNVERIFIED.
+
+## 1. Base inicial y base preparada
+
+| Momento | Commit | CI de `main` | Evidencia |
+|---------|--------|--------------|-----------|
+| Base inicial de la auditoría (Prompt 31) | `c18642f175e491ce5100c7d762a024b778fc6cbe` (merge de la PR #22) | [#47375037528](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47375037528), `success` | Auditoría de solo lectura |
+| Sincronización local (Prompt 32, D3-01) | `main` local de `3e478b6` a `c18642f` por *fast-forward* | La misma | **13/13** condiciones posteriores en PASS, sin commits ni push |
+| Base preparada tras CHORE-D3-001 (Prompts 34–35) | `1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be` (merge de la PR #23) | [#47503381434](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47503381434), `success` | §12 |
+
+Ramas de entrega protegidas, sin cambios: `feature/entrega-1-GeraGalindo` (`ac5a392`) y `feature/entrega-2-GeraGalindo` (`3e478b6`). La rama final `final-project-GeraGalindo` no existe todavía (D3-09).
+
+## 2. Decisiones
+
+### 2.1. Decisiones del Product Owner (D3-01 a D3-09)
+
+Aprobadas por el Product Owner el **2026-12-05**. Complementan DP-01 a DP-17 (`readme.md` 1.2) y **no las modifican**. Aprobar una decisión no equivale a haberla ejecutado.
+
+| ID | Decisión aprobada | Estado de ejecución |
+|----|-------------------|---------------------|
+| D3-01 | Sincronizar la base local del repositorio | **Completada** (Prompt 32) |
+| D3-02 | Hacer el mantenimiento mínimo de la CI | **Completada técnicamente** (CHORE-D3-001, PR #23) |
+| D3-03 | Cerrar y documentar la auditoría del Prompt 31 | **Cierre documental en curso** (DOC-D3-001), pendiente del merge y de la CI de `main` |
+| D3-04 | DEV-005 es el siguiente ticket funcional | Aprobada, pendiente |
+| D3-05 | Aplicar el Módulo 12 con alcance limitado: Storybook mínimo, catálogo ejecutable de componentes y un piloto limitado de regresión visual | Aprobada, pendiente (§6) |
+| D3-06 | Adelantar la validación inicial del despliegue | Aprobada, pendiente (§8) |
+| D3-07 | Aplazar la consolidación de las pruebas existentes y evitar duplicaciones nuevas innecesarias | **Política activa** |
+| D3-08 | Definir los tres programas de entrenamiento en paralelo, antes de cerrar DEV-010 | Aprobada, contenido de los programas pendiente |
+| D3-09 | Mantener `main` como rama de integración y crear `final-project-GeraGalindo` en la entrega final | **Política activa** |
+
+### 2.2. Decisiones técnicas auxiliares (A1–A10 y B1–B5)
+
+Son decisiones técnicas y de revisión, **no requisitos de producto nuevos**. Las aprobó el Product Owner el 2026-12-05.
+
+| ID | Decisión | Dónde se aplica |
+|----|----------|-----------------|
+| A1 | Fijar Node 24.22.3 | `.nvmrc` (PR #23) |
+| A2 | `actions/checkout@v5`, `actions/setup-node@v5` y `actions/upload-artifact@v6` | `ci.yml` (PR #23) |
+| A3 | Mantener `engines.node` en `>=24` | Sin cambios en `package.json` ni en el *lockfile* |
+| A4 | Limitar la PR técnica a dos archivos | PR #23 |
+| A5 | Conservar el contrato temporal y el diagnóstico de zonas no bloqueante | CI |
+| A6 | Aprobar las correcciones D1–D10, con los ajustes del asistente revisor | DOC-D3-001 (§5) |
+| A7 | Crear este documento | DOC-D3-001 |
+| A8 | Conservar el historial literal de prompts | `prompts.md` |
+| A9 | Documentar ChatGPT (GPT-6.2) como asistente revisor de los prompts actuales, sin atribuírselo a los anteriores | `prompts.md` |
+| A10 | CHORE-D3-001 antes que DOC-D3-001, en PR independientes y con autorización expresa de cada merge | Orden de ejecución |
+| B1 | Aceptar temporalmente la vulnerabilidad baja de `minimatch` y revisarla antes de la entrega final | SEC-002 (§11) |
+| B2 | Aplazar la política de *install scripts* hasta antes del despliegue | CHORE-D3-002 (§11) |
+| B3 | Aceptar que la subida de artefactos no está comprobada, sin provocar fallos artificiales en la CI | CHORE-D3-003 (§11) |
+| B4 | Registrar la deuda técnica en DOC-D3-001, sin abrir ahora otras PR de mantenimiento | §11 |
+| B5 | Autorizar el merge de la PR #23, limitado a la cabeza revisada | PR #23 (§12) |
+
+## 3. Inventario de tickets
+
+Inventario auditado sobre `c18642f`, sin cambios después: CHORE-D3-001 y DOC-D3-001 no son tickets DEV.
+
+| Estado | Número | Tickets |
+|--------|-------:|---------|
+| DONE | 4 | DEV-001, DEV-002, DEV-003 y DEV-004 |
+| PARTIAL | 5 | DEV-006, DEV-007, DEV-038 y DEV-039 (bases del frontend) y DEV-037 (**avance solo documental**: el borrador de 1.4) |
+| NOT STARTED | 30 | Todos los demás |
+| **Total** | **39** | DEV-001 a DEV-039 |
+
+| Incremento | DONE | PARTIAL | NOT STARTED |
+|------------|-----:|--------:|------------:|
+| I1: acceso y perfil | 4 | 4 (DEV-006, DEV-007, DEV-038 y DEV-039) | 2 (DEV-005 y DEV-008) |
+| I2: catálogo | 0 | 0 | 5 (DEV-009 a DEV-013) |
+| I3: activación y calendario | 0 | 0 | 9 (DEV-014 a DEV-021 y DEV-027) |
+| I4: ejecución | 0 | 0 | 5 (DEV-022 a DEV-026) |
+| I5: reconciliación y cierre | 0 | 0 | 3 (DEV-028 a DEV-030) |
+| I6: progreso y validación | 0 | 1 (DEV-037) | 6 (DEV-031 a DEV-036) |
+
+- **DEV-037** no se da por terminado: le faltan las *seeds*, las credenciales de prueba, los pasos de verificación finales y los resultados reales de los demás tickets. DOC-D3-001 no cambia su estado.
+- **Dependencia sin resolver:** el **contenido de los 3 programas** (DP-02; nombres, ejercicios, prescripciones y números de días compatibles) no está definido. Bloquea el **cierre de DEV-010** y, en cascada, el recorrido principal con datos reales. D3-08 pide definirlo en paralelo.
+- **Paquetes auxiliares**, que no son tickets DEV: QA-M11-001, SEC-001 y DOC-M11-001 (Módulo 11); CHORE-D3-001 y DOC-D3-001 (Entrega 3); SEC-002 y CHORE-D3-002 a CHORE-D3-004 (deuda aceptada, §11).
+- No se calcula ningún porcentaje global de avance.
+
+## 4. Las cinco capacidades del MVP
+
+Las cinco se mantienen en el alcance (1.2). No se reduce el MVP para llegar al mínimo de la entrega oficial.
+
+| Capacidad | Funcionalidades | Estado | Lo que existe | Lo que falta |
+|-----------|-----------------|--------|---------------|--------------|
+| 1. Cuenta y disponibilidad | F1 + F2 (HU-04 a HU-07) | **PARTIAL** | Autenticación completa en el backend (DEV-004); registro (S-01) y restauración de la sesión (S-03) en la interfaz; tabla `users` | API y pantalla de perfil (DEV-005 y DEV-008), inicio y cierre de sesión en la interfaz (S-02, DEV-007), navegación (DEV-006 y DEV-039) |
+| 2. Programas y planificación | F3 + F4 (HU-08 a HU-11 y HU-22) | NOT STARTED | — | Catálogo, *seeds*, `scheduler`, activación transaccional y sus pantallas |
+| 3. Consulta del entrenamiento | F5 (HU-12 a HU-14) | NOT STARTED | — | API de lectura con reconciliación, *Today* y calendario |
+| 4. Ejecución y cierre de sesiones | F6 + F7 + F9 (HU-15 a HU-18) | NOT STARTED | — | `set_logs`, protocolo de bloqueo, T-registro, T-finalizar, T-cierre y sus pantallas |
+| 5. Seguimiento del progreso | F8 (HU-19 y HU-20; HU-21 es Should) | NOT STARTED | — | Consultas, API y pantallas de progreso |
+
+## 5. Hallazgos documentales (D1–D10 y D2b)
+
+Hallazgos del Prompt 31, verificados de nuevo en el Prompt 33 y resueltos en DOC-D3-001. Se conserva el contexto histórico: el texto obsoleto se tacha o se anota con fecha, sin borrarlo.
+
+| ID | Hallazgo original | Clasificación verificada | Decisión | Evidencia | Limitación |
+|----|-------------------|--------------------------|----------|-----------|------------|
+| D1 | `readme.md` 1.1: "no se ha ejecutado ninguna prueba" | Obsoleto | Corregido: ningún criterio CE se ha verificado; las pruebas existentes cubren la base técnica y el registro | 2.6; CI de las PR #20 y #23 | Los CE siguen sin verificar |
+| D2 | Sección 5: "no se ha escrito ni ejecutado ninguna" prueba | **Reclasificado: correcto.** La frase se refiere a HU-01 a HU-03, que no están implementadas | **Sin cambios** | Sin código de negocio | — |
+| D2b | Cabecera del *backlog* ampliado (HU-04 a HU-23): "no hay nada implementado" | Obsoleto (hallazgo nuevo del Prompt 33) | Corregido: HU-04 implementada en backend e interfaz; HU-05 en el backend y en parte en la interfaz; el resto, sin implementar | DEV-004, DEV-007 parcial, E2E del registro | Ninguna historia se da por terminada |
+| D3 | Sección 6: solo existen DEV-001 y DEV-002 | Parcial: "ninguno terminado" es cierto, pero omitía trabajo hecho | Corregido: añade DEV-003 y DEV-004 (T-01) y las bases parciales del frontend (T-02) | PR #7, #9 y #11–#17 | T-01 a T-03 siguen sin terminar |
+| D4 | *Backlog* técnico: solo DEV-001 terminado | Obsoleto | Corregido: 4 DONE, 5 PARTIAL (con DEV-037, documental) y 30 NOT STARTED; estado añadido a DEV-037 | §3 | — |
+| D5 | "bcrypt o argon2" presentado como decisión abierta | Obsoleto en dos sitios; redacción de diseño previa en cuatro | Anotado como resuelto en DEV-004 (Argon2id), conservando la especificación original | `readme.md` 2.5 y DEV-004 | — |
+| D6 | `CLAUDE.md`: "Hasta DEV-007, `/` redirige a `/diagnostics`…" | Obsoleto | Corregido según `AppRoutes.tsx` y `SessionBoundary.tsx` | Código del frontend | Sin cambios de código |
+| D7 | El índice de PR de la sección 7 termina en la #18 | Obsoleto | Añadidas las PR #19 a #23, con CI de PR y CI de `main` por separado | GitHub (§12) | Los registros de las ejecuciones #46034466078 y #47370215623 ya no están disponibles: sus recuentos constan como no extraídos |
+| D8 | Fechas y rama de entrega "no constan" | Obsoleto (dato nuevo del Product Owner) | Corregido: 11-02-2027 y `final-project-GeraGalindo`, creada desde `main` al cierre (D3-09); despliegue anticipado sin elegir plataforma | Prompt 31; D3-06 y D3-09 | La rama no existe todavía |
+| D9 | F1 marcada como *(supuesto)* | Obsoleto | Corregido: confirmada e implementada en el backend; interfaz parcial | DEV-004 y DEV-007 | **F1 no está terminada** |
+| D10 | Tokens [Propuesta] pese a la aprobación del Product Owner | **No del todo obsoleto** | **Solo una anotación** en `docs/design-system.md` §2: aprobación visual del tema y la paleta, comparación con el mockup pendiente y trabajo de DEV-039 restante | `readme.md` 1.4 | La etiqueta [Propuesta] se mantiene |
+
+## 6. Módulo 12 (D3-05)
+
+Alcance limitado aprobado, **todavía sin implementar**:
+
+- Storybook mínimo;
+- un catálogo ejecutable de componentes;
+- historias para los componentes reutilizables que ya existen (`Card`, `Button`, `TextField` e `InlineAlert`);
+- verificación incremental de la accesibilidad;
+- un piloto limitado de regresión visual;
+- reutilización de los *tokens* existentes (`tokens.css`).
+
+**Sin rediseño.** Cada dependencia nueva (Storybook o herramientas de capturas) necesitará su aprobación técnica cuando se implemente.
+
+## 7. Estrategia de pruebas (D3-07)
+
+- **Se conservan las pruebas existentes.** No se elimina ninguna.
+- **Valor de comportamiento antes que cantidad:** cada prueba nueva debe proteger una regla o un riesgo concreto.
+- **Aplazado:** la consolidación de las pruebas duplicadas tras el catálogo compartido y las mutaciones pendientes de QA-M11-001 ([`qa-m11-001.md`](qa-m11-001.md) §7).
+- **E2E del recorrido principal (futuro, DEV-026):** el obstáculo es determinista, porque DP-01 excluye el día de activación y DP-08 solo permite registrar en la fecha programada. Estrategia propuesta:
+  - **ya aprobado (DP-M11-B):** el diseño de *fixtures* SQL en `calicoach_e2e`; se aprobó el diseño, no la implementación;
+  - **propuesto en el Prompt 31, pendiente de revisar en DEV-026:** que la *fixture* desplace las fechas de `scheduled_sessions` para que la primera sesión caiga en el "hoy" de PostgreSQL, y probar la transición de la activación a la primera sesión en **integración** con un reloj fijo (`fixedClock`) y PostgreSQL real.
+- **Sin atajos de reloj en producción:** el `Clock` propio solo se admite con `NODE_ENV=test`, y PostgreSQL sigue siendo la autoridad temporal de las reglas de negocio.
+
+## 8. Preparación del despliegue (D3-06)
+
+Se aprobó **validar pronto la infraestructura de despliegue** para descubrir los problemas propios de la plataforma antes del final. **La plataforma no está elegida**: hace falta una aprobación aparte del Product Owner. **No hay infraestructura creada.**
+
+| Aspecto | Estado en la base auditada |
+|---------|----------------------------|
+| *Build* de producción con un mismo origen | Existe: Express sirve `frontend/dist` |
+| Configuración segura en producción | Existe: `config.ts` exige `https` y un `JWT_SECRET` fuerte |
+| `.env.example` sin secretos | Existe (backend y frontend) |
+| Migraciones | Existen; falta definir el paso de *release* |
+| Endpoint de salud | `GET /api/health` |
+| `trust proxy` | **Falta.** Bloquea detrás del *proxy* de una plataforma (HSTS y límite de peticiones por IP) |
+| *Seeds* y usuario de demostración | **Faltan** (DEV-010 y DEV-037) |
+| Plataforma y PostgreSQL gestionado | **Sin elegir** (2.4, DEV-036) |
+| Dockerfile de la aplicación | No existe; solo es necesario según la plataforma |
+
+**Riesgos:** la *cookie* `__Host-session` y HTTPS solo se comprueban de verdad al desplegar; la gestión de `JWT_SECRET` en la plataforma; los *install scripts* de dependencias nativas (CHORE-D3-002).
+
+## 9. Cumplimiento de la entrega oficial
+
+Requisitos oficiales de la entrega final y su estado en la base auditada (`c18642f`). **No se afirma el cumplimiento de ninguno sin evidencia.**
+
+| Requisito | Estado | Lo que falta |
+|-----------|--------|--------------|
+| De 3 a 5 funcionalidades completamente operativas | NOT SATISFIED | Capacidades completas (§4) |
+| Las cinco capacidades aprobadas del MVP se mantienen | SATISFIED (alcance conservado) | Implementarlas |
+| Pruebas unitarias de la lógica clave | PARTIAL | El dominio de negocio (`scheduler`, `sessionLifecycle`, adherencia) |
+| Pruebas de integración | PARTIAL | Los servicios de negocio y la concurrencia C1–C8 |
+| Al menos un E2E del recorrido principal completo | NOT SATISFIED | DEV-026 y DEV-035 |
+| Despliegue en producción | NOT SATISFIED | DEV-036 |
+| Evidencia (URL, vídeo de 2–3 minutos o credenciales con pasos) | NOT SATISFIED | Despliegue, vídeo y credenciales |
+| Instrucciones de instalación | PARTIAL | Versión final de 1.4 (DEV-037) |
+| *Seeds* y credenciales de prueba | NOT SATISFIED | DEV-010 y DEV-037 |
+| Ejemplos de entorno sin secretos | SATISFIED | Revisar las variables de producción (DEV-036) |
+| Documentación del flujo de IA | PARTIAL | Síntesis de herramientas y modelos y 3–5 *workflows* representativos |
+| Rama final y fecha límite (11-02-2027) | NOT SATISFIED | Crear `final-project-GeraGalindo` desde `main` al cierre (D3-09) |
+
+## 10. Hoja de ruta y camino crítico
+
+Orden aprobado, sin estimaciones de esfuerzo ni de disponibilidad:
+
+1. Preparación de la base (D3-01 a D3-03).
+2. DEV-005 (D3-04).
+3. Módulo 12 con alcance limitado (D3-05).
+4. Completar I1.
+5. I2: catálogo.
+6. I3: planificación y base transaccional.
+7. I4: ejecución.
+8. I5: ciclo de vida de las sesiones.
+9. I6: progreso.
+10. E2E integrado final, despliegue y documentación de la entrega.
+
+- **I5 forma parte del camino crítico:** el cierre de las sesiones (CE3, HU-18 y HU-22) es parte del MVP.
+- **En paralelo:** la definición de los programas (D3-08) y el análisis temprano del despliegue (D3-06).
+- **Mayor riesgo técnico:** el protocolo de bloqueo y el cierre (DEV-021 y DEV-027).
+
+## 11. Deuda técnica aceptada y observaciones
+
+Cuatro elementos de mantenimiento aceptados de forma expresa por el Product Owner (B1–B4). Son identificadores auxiliares, no tickets DEV. **Su corrección no está autorizada todavía.**
+
+| ID | Hallazgo | Decisión | Revisión |
+|----|----------|----------|----------|
+| SEC-002 | `minimatch` 11.0.6–11.0.9, aviso GHSA-3924-r96c-gp9w. Gravedad indicada: baja. Ámbito indicado: dependencias de desarrollo (a través de ESLint y `typescript-eslint`) | Aceptada temporalmente (B1). No se ha verificado la fecha de publicación del aviso | Antes de la entrega final |
+| CHORE-D3-002 | Política de *install scripts* de npm 11.19.1: scripts restringidos para `@prisma/engines`, `prisma`, `argon2` y `esbuild`. La instalación, el *build* y las pruebas pasan | Aplazada (B2). No se habilitarán todos los scripts sin criterio | Antes del despliegue, también en otros sistemas y arquitecturas |
+| CHORE-D3-003 | `upload-artifact@v6` se descargó pero no se ejecutó, porque su condición `failure()` era falsa. La subida real de artefactos no está comprobada | Aceptada (B3). No se provocarán fallos artificiales en la CI | En la próxima ocasión aplicable |
+| CHORE-D3-004 | Avisos `DEP0040` y `DEP0169` en `setup-node`, que ya existían antes | Aplazados | Mantenimiento futuro |
+
+**Observaciones del Prompt 35**, distintas de los cuatro elementos anteriores. **No se ha autorizado ningún cambio de configuración:**
+- Dependabot aparece desactivado;
+- *code scanning* no tiene ningún análisis activo;
+- no hay protección de rama ni *rulesets*.
+
+Por eso, la única fuente de hallazgos de seguridad en GitHub es `npm audit` en la CI. Se mantiene la política vigente: revisión independiente y merge solo con la autorización expresa del Product Owner.
+
+## 12. Evidencia verificada de la PR #23 (CHORE-D3-001)
+
+| Dato | Valor |
+|------|-------|
+| PR | [#23](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/23), `chore/d3-ci-maintenance` → `main` |
+| Base original | `c18642f175e491ce5100c7d762a024b778fc6cbe` |
+| Cabeza revisada | `cd77e4c267a29abac9a535971dbb401fb591ce49` |
+| *Merge commit* | `1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be`, 2026-12-05 09:16:17 UTC, estrategia *merge commit* |
+| Alcance | 1 commit, 2 archivos (`.nvmrc` y `ci.yml`), +6 −6 |
+
+| Categoría | CI de la PR ([#47496060784](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47496060784)) | CI de `main` ([#47503381434](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47503381434)) |
+|-----------|---------------:|----------------:|
+| Backend | 268/268 | 268/268 |
+| Frontend | 337/337 | 337/337 |
+| Salvaguardas de E2E | 12/12 | 12/12 |
+| Integración | 143/143 | 143/143 |
+| Playwright | 13/13 | Omitido por diseño |
+| **Total** | **773/773** | **760/760 ejecutadas** |
+| Resultado | `success` | `success` |
+
+- `npm audit`: 1 vulnerabilidad baja aceptada (SEC-002) y ninguna alta ni crítica.
+- Contrato de zonas horarias (bloqueante): en verde. Diagnóstico no bloqueante: se conserva, solo informativo.
+- Avisos de Node 20 obsoleto: resueltos.
+- Subida real de artefactos: sin comprobar (CHORE-D3-003).
+- `main` local: sincronizado por *fast-forward* tras el merge.
+- **Criterios de aceptación:** los 17 aplicables se cumplen, con las limitaciones aceptadas de forma expresa (B1–B4).
+
+## 13. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 31 | Auditoría de base (solo lectura) | Este documento, §1–§10 |
+| 32 | Sincronización de la base (D3-01) | 13/13 PASS |
+| 33 | Análisis de mantenimiento y documentación | Planes de CHORE-D3-001 y DOC-D3-001 |
+| 34 | Implementación de CHORE-D3-001 | PR #23 |
+| 35 | Merge controlado y cierre técnico | Merge `1f964e5` y CI de `main` |
+| 36 | DOC-D3-001: cierre documental (con la recuperación auxiliar 36-A) | En curso |
+
+Los textos literales y las decisiones humanas están en `prompts.md`, sección «Prompts de la Entrega 3».

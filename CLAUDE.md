@@ -22,6 +22,7 @@ Cali Coach es una aplicación web *mobile-first* para practicantes intermedios d
 | Tickets DEV-001 a DEV-039, dependencias y orden | `readme.md` 6 |
 | Diseño, navegación, accesibilidad e i18n | `docs/design-system.md` |
 | Historial de prompts | `prompts.md` |
+| Base de la Entrega 3: decisiones D3-01 a D3-09, inventario, deuda técnica aceptada y hoja de ruta (instantánea fechada, no un segundo *backlog*) | `docs/entrega-3-baseline.md` |
 
 **Precedencia:** las decisiones DP confirmadas van primero, después lo marcado [Confirmada] y por último lo marcado [Propuesta]. Lo [Pendiente] o lo que no esté documentado **no se decide**: se pregunta al autor.
 
@@ -41,7 +42,7 @@ Antes de editar código o documentación:
 
 ## 5. Estructura y calidad del código
 
-- **Monorepo con npm workspaces:** `backend/`, `frontend/` y `e2e/`. Node 24 (`.nvmrc`), TypeScript en modo `strict` y ESM.
+- **Monorepo con npm workspaces:** `backend/`, `frontend/` y `e2e/`. Node **24.22.3** exacto, fijado en `.nvmrc` (CHORE-D3-001), con npm 11.19.1 incluido; TypeScript en modo `strict` y ESM. `engines.node` sigue en `>=24`.
 - **Backend** (`readme.md` 2.3): monolito modular con `src/modules/<módulo>/` (`*.routes.ts`, `*.controller.ts`, `*.service.ts`, `*.repository.ts`, `*.schemas.ts`), `src/domain/` puro y `src/shared/`.
   - `domain/` no importa Express, `pg`, Prisma ni ningún otro módulo.
   - Un módulo solo expone su servicio; nadie importa repositorios ajenos.
@@ -67,7 +68,7 @@ Antes de editar código o documentación:
   - `apiRequest` ya pone `X-CSRF-Protection`, `Content-Type` solo con cuerpo y `credentials: 'same-origin'`; no fijes `Origin` ni otras cabeceras de seguridad a mano. Cada respuesta con cuerpo necesita su función `parse`, que comprueba la forma sin Zod;
   - los errores llegan como `ApiError`. En pantalla se muestra `translateErrorCode(i18n, error.code)`. El cliente HTTP solo expone identificadores de campos inválidos. Los mensajes visibles se obtienen de los catálogos i18n del frontend; nunca de `details.fields[].message` ni de `error.message` del backend. Cada pantalla marca con `TextField error` los campos de `error.invalidFields`, con mensajes de su propio catálogo (por ejemplo, `auth`);
   - el usuario y el estado de la sesión salen de `useSession()` (`src/features/auth/session.ts`), nunca de `localStorage` ni de las *cookies*. Solo un `401 UNAUTHENTICATED` significa "sin sesión"; `unavailable` es un fallo que se reintenta con `restore()`. Tras un registro correcto se llama a `signedIn(user)` con el `user` de la respuesta;
-  - rutas en `src/app/AppRoutes.tsx`. Hasta DEV-007, `/` redirige a `/diagnostics` y el `SessionProvider` no está montado.
+  - rutas en `src/app/AppRoutes.tsx`. Desde DEV-007 (parcial), `/` y `/signup` van dentro de `SessionBoundary`, que monta el `SessionProvider` y restaura la sesión con `GET /api/auth/me`: sin sesión, `/` lleva a `/signup`; con sesión, `/signup` lleva a `/`, que muestra una vista provisional hasta *Today* (S-06). `/diagnostics` queda fuera y no consulta `/me`, y cualquier otra ruta lleva a `/`.
 - **Pantallas de acceso** (DEV-007, parcial; `src/features/auth/`):
   - las rutas con sesión van dentro de `SessionBoundary`; `/diagnostics` queda fuera y no consulta `/me`;
   - un formulario valida en local con las mismas reglas que el backend (`signUpValidation.ts`, `timeZones.ts`), pero el backend manda: los campos de `error.invalidFields` reciben mensajes del catálogo de la pantalla;
@@ -101,6 +102,7 @@ Comandos (desde la raíz):
 | `npm run test:e2e` (Chromium: *smoke* por Vite y `spa-build`, el *build* real con la CSP; requiere `npx playwright install chromium`). Usa `calicoach_e2e` (`E2E_DATABASE_URL`), que prepara y migra antes de las pruebas, y sus propios servidores en `:3001`, `:5174` y `:3100` | Sí |
 | `npm run db:migrate`, `db:status`, `db:drift` | Sí (sobre `DATABASE_URL`) |
 
+- **Versión de Node** (CHORE-D3-001): antes de validar, activa la versión de `.nvmrc` con `nvm use` (o `nvm install` si no está instalada) y comprueba `node -v` = v24.22.3 y `npm -v` = 11.19.1. No cambies el alias `default` de `nvm` ni la versión global. El runtime interno de las acciones de GitHub (`node24`) es independiente del Node de la aplicación, que `setup-node` instala desde `.nvmrc`. Fijar Node no garantiza la misma tzdata de PostgreSQL en todos los entornos: el contrato de zonas horarias sigue siendo el que bloquea.
 - Antes de dar algo por terminado, ejecuta como mínimo `lint`, `typecheck`, `test`, `test:integration` y `build`, y muestra el resultado real.
 - Las pruebas de integración y de concurrencia van **siempre contra PostgreSQL real**, nunca contra *mocks* de la base de datos (2.6).
 - Cada ticket añade sus propias pruebas (sección 6, "Calidad en cada incremento").

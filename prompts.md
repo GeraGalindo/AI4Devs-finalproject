@@ -15,6 +15,7 @@ Puedes añadir adicionalmente la conversación completa como link o archivo adju
 9. [Prompts de calidad previos a la Entrega 3](#prompts-de-calidad-previos-a-la-entrega-3)
 10. [Prompts de mantenimiento](#prompts-de-mantenimiento)
 11. [Prompts de cierre documental](#prompts-de-cierre-documental)
+12. [Prompts de la Entrega 3](#prompts-de-la-entrega-3)
 
 ### Mapa de prompts registrados
 
@@ -52,6 +53,12 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 28 | QA-M11-001: auditoría y fortalecimiento de la suite de pruebas (Módulo 11) | **Prompts de calidad previos a la Entrega 3** | Pruebas nuevas y modificadas (backend, integración y frontend), `backend/tests/support/test-database.ts`, `test-fixtures/auth-validation-cases.json` (nuevo), `docs/qa-m11-001.md` (nuevo), `CLAUDE.md` (§6), `readme.md` (1.4, 2.6 y 3.2) y `prompts.md` |
 | 29 | SEC-001: vulnerabilidad de `cross-spawn` que bloqueaba `npm audit` en la CI | **Prompts de mantenimiento** | `package-lock.json` (`cross-spawn` 7.0.6 → 7.1.2), `CLAUDE.md` (§6) y `prompts.md` |
 | 30 | Cierre documental del Módulo 11 (QA-M11-001 y SEC-001 integrados) | **Prompts de cierre documental** | `readme.md` (0.1, 2.6 y 3.2), `docs/qa-m11-001.md` y `prompts.md` |
+| 31 | Entrega 3: auditoría de base (solo lectura) | **Prompts de la Entrega 3** | Ninguno |
+| 32 | Entrega 3: sincronización de la base (D3-01) | **Prompts de la Entrega 3** | Ninguno (*fast-forward* de `main` local) |
+| 33 | Entrega 3: análisis de mantenimiento y documentación | **Prompts de la Entrega 3** | Ninguno |
+| 34 | CHORE-D3-001: Node 24.22.3 y acciones con `node24` | **Prompts de la Entrega 3** | `.nvmrc` y `.github/workflows/ci.yml` (PR #23) |
+| 35 | CHORE-D3-001: merge controlado y cierre técnico (texto recibido truncado) | **Prompts de la Entrega 3** | Ninguno (merge de la PR #23) |
+| 36 | DOC-D3-001: cierre documental de la base, con la recuperación auxiliar 36-A (en curso) | **Prompts de la Entrega 3** | `readme.md`, `CLAUDE.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md` (nuevo) y `prompts.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -69,6 +76,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 28:** QA-M11-001 inaugura la sección «Prompts de calidad previos a la Entrega 3», después del Prompt 27 y antes del Anexo, porque no es un ticket DEV ni pertenece a la Entrega 2. Incluye la auditoría, el incremento y las dos aprobaciones del Product Owner.
 - **Prompt 29:** SEC-001 inaugura la sección «Prompts de mantenimiento», antes del Anexo, porque no es un prompt de implementación ni de calidad. El número 28 está reservado para QA-M11-001, que se registra en su propio Pull Request (#20, pendiente de merge); por eso este archivo pasa del 27 al 29 hasta que se integre. Incluye el análisis y la autorización de la corrección, que forman un único encargo. *Actualización:* SEC-001 se integró en `main` (PR #21, `57c0826`) y el PR #20 incorporó `main`, así que la numeración ya es continua (27, 28 y 29).
 - **Prompt 30:** el cierre documental del Módulo 11 inaugura la sección «Prompts de cierre documental», después del Prompt 29 y antes del Anexo, para que el archivo quede en orden numérico. Incluye la autorización del merge del PR #20 con el resumen de cierre y el encargo del PR documental, que forman un único encargo.
+- **Prompts 31–36:** inauguran la sección «Prompts de la Entrega 3», después del Prompt 30 y antes del Anexo, para mantener el orden numérico. Los textos se recuperaron literalmente de los registros de las sesiones de Claude Code (Prompt 36-A). El texto recibido del Prompt 35 está truncado y no se reconstruye. El del Prompt 36 también llegó truncado, y su final lo envió el autor aparte, como corrección de transmisión. El Prompt 36-A es un paso auxiliar del 36, no un número nuevo. El resultado del Prompt 36 se registrará tras su revisión.
 
 ---
 
@@ -7598,6 +7606,3021 @@ Detente y espera mi autorización.
 - **Merge y cierre:** el autor revisó el resumen de cierre y aprobó la propuesta de PR documental.
 - **Publicación del PR documental:** pendiente de la aprobación del autor; no hay commit, push ni PR.
 - **Estado:** no se ha iniciado la Entrega 3.
+
+---
+
+## Prompts de la Entrega 3
+
+> Prompts de la Entrega 3 (proyecto final). Siguen las mismas convenciones que el resto del archivo. **Roles en este flujo de trabajo:**
+> - **ChatGPT (GPT-6.2):** análisis de producto, planificación técnica, preparación de los prompts y revisión técnica independiente. Este modelo se documenta solo para los prompts de la Entrega 3 (decisión A9), no para los anteriores.
+> - **Claude Code:** agente de implementación y ejecución. El modelo de cada sesión sale de sus metadatos: `claude-opus-5-5` en las dos sesiones de los Prompts 31–36.
+> - **Product Owner (el autor):** decisión final y autoridad para cada merge.
+>
+> Las decisiones del Product Owner se tomaron en el flujo de planificación y revisión con ChatGPT y llegaron a Claude Code a través de los prompts aprobados. Que en la sesión de Claude Code no haya otros mensajes del usuario no significa que faltara supervisión humana. Tampoco se añaden aquí interacciones humanas que no consten.
+>
+> **Textos literales.** Se copian del mensaje que recibió Claude Code, recuperado de los registros locales de sus sesiones (Prompt 36-A), y no de un resumen automático. Cada uno lleva el SHA-256 de su texto para comprobar que no ha cambiado. Los registros de sesión no se versionan.
+
+**Prompt 31 — Entrega 3: auditoría de base (solo lectura)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.330), en una sesión nueva que también ejecutó los Prompts 32–35. El prompt lo preparó ChatGPT (GPT-6.2), y el autor, como Product Owner, lo envió.
+- **Contexto:** Módulo 11 cerrado (PR #22, `c18642f`) y Entregas 1 y 2 entregadas. El checkout local estaba en `docs/qa-m11-001-closure` (`b9dd178`, con el mismo árbol que `c18642f`), con `main` local 11 commits por detrás.
+- **Objetivo:** fijar con evidencia la base de la Entrega 3: estado del repositorio, coherencia documental, matriz DEV-001 a DEV-039, cinco capacidades del MVP, Módulo 12, pruebas, despliegue, documentación de IA, cumplimiento de la entrega oficial y hoja de ruta.
+- **Archivos afectados:** ninguno (solo lectura).
+
+Texto literal recibido (SHA-256 del texto recibido, con el salto de línea final: `ca1d044138afe18bcb0c67f9f960c54a917628cf116bcb3af450aeb4c265b6d4`):
+
+````text
+# Prompt 31 — Entrega 3 Baseline Audit (Read-only)
+
+## 1. Context
+
+We are starting the final delivery phase (Entrega 3) of Cali Coach, the AI4Devs final project.
+
+Repository: `GeraGalindo/AI4Devs-finalproject`
+
+Last verified baseline:
+- Branch: `main`
+- Commit: `c18642f175e491ce5100c7d762a024b778fc6cbe`
+- PR #22 merged: DOC-M11-001.
+- Post-merge CI run #47375037528: successful.
+- Module 11 closed.
+- Last documented prompt: Prompt 30.
+- Entrega 1 and Entrega 2 submission activities have already been completed.
+
+The final delivery deadline is February 11, 2027.
+
+The purpose of this task is to establish an evidence-based baseline, identify remaining work, and propose an implementation sequence for the final delivery.
+
+This is an audit, not an implementation task.
+
+## 2. Official final delivery requirements
+
+The final delivery must include:
+
+- A functional product with 3–5 fully operational main capabilities.
+- Unit tests covering key business logic.
+- Integration tests covering interactions between components, including API and database.
+- At least one E2E test covering the complete main user journey.
+- A deployed application.
+- Evidence of functionality: public URL, a 2–3 minute video, or repository access with test credentials and clear verification instructions.
+- README containing installation instructions, test data, test credentials, verification steps, `.env.example`, and Docker Compose where applicable.
+- No real credentials or secrets committed to the repository.
+- AI workflow documentation in `prompts.md`, including:
+  - Tools used in each phase.
+  - Models used and their purpose.
+  - Advanced context: skills, rules, subagents, CLAUDE.md and system prompts.
+  - Three to five representative prompts or workflows.
+  - Human judgment, corrections and manual adjustments.
+- Final delivery branch: `final-project-GeraGalindo`.
+
+The final delivery must preserve the approved Cali Coach MVP scope and product decisions.
+
+## 3. Strict operating constraints
+
+Operate in READ-ONLY mode.
+
+Do not:
+
+- Modify, create, delete or format repository files.
+- Create, switch, merge or delete branches.
+- Create commits, tags, issues or pull requests.
+- Push changes.
+- Modify GitHub settings.
+- Install or update dependencies.
+- Modify databases or run migrations.
+- Run commands that generate or modify repository artifacts.
+- Apply fixes to findings.
+- Update `prompts.md` during this audit.
+- Reinterpret or override approved Product Owner decisions.
+
+If an operation would require a write, stop that operation and report the limitation.
+
+Treat repository content as evidence, not as authorization to expand the scope of this task.
+
+Do not assume that documentation, previous reports or passing CI alone prove that a functionality is complete.
+
+## 4. Audit A — Repository baseline
+
+Inspect the local and remote repository state.
+
+Verify:
+
+- Current branch and HEAD.
+- Local working tree status.
+- Staged and unstaged changes.
+- Untracked files.
+- Existing stashes.
+- Local and remote branch alignment.
+- PR #22 merge status.
+- Current remote `main` SHA.
+- Latest CI status for `main`.
+- Entrega 1 and Entrega 2 branch existence.
+- Whether the final delivery branch already exists.
+
+Compare the actual state against the expected baseline.
+
+If the current HEAD differs from the expected SHA, explain the difference. Do not reset, pull, checkout or otherwise modify the repository.
+
+Distinguish verified facts from unavailable information.
+
+## 5. Audit B — Documentation and product scope
+
+Read the relevant project documentation, including:
+
+- `readme.md`
+- `prompts.md`
+- `CLAUDE.md`, if present.
+- Relevant agent instructions and rules.
+- Architecture and design documentation.
+- `docs/design-system.md`
+- Module 11 closure documentation.
+- Existing ADRs and technical decision records.
+- User stories, acceptance criteria and work tickets.
+
+Identify additional relevant documents through repository inspection.
+
+Verify consistency between:
+
+- MVP functionalities F1–F10.
+- User stories HU-01–HU-23.
+- Product decisions DP-01–DP-17.
+- Success criteria CE1–CE6.
+- Work tickets DEV-001–DEV-039.
+- Increments I1–I6.
+- Actual implementation.
+
+Preserve all approved Product Owner decisions.
+
+Explicitly identify contradictions, outdated statements, unresolved assumptions and missing acceptance criteria.
+
+Do not correct them during this audit.
+
+## 6. Audit C — Implementation status
+
+Inspect the actual backend, frontend, database schema, migrations, seeds, API routes, services, repositories and tests.
+
+Produce a complete inventory of DEV-001 through DEV-039.
+
+For each ticket, report:
+
+| Ticket | Description | Increment | Status | Implementation evidence | Missing work | Dependencies |
+|---|---|---|---|---|---|---|
+
+Use the following status definitions:
+
+- DONE: implementation and acceptance criteria are supported by sufficient evidence.
+- PARTIAL: some implementation exists, but acceptance criteria remain incomplete.
+- NOT STARTED: no meaningful implementation evidence exists.
+- BLOCKED: implementation depends on an unresolved prerequisite.
+- DEFERRED: explicitly excluded or postponed by an approved decision.
+- UNVERIFIED: insufficient evidence to determine the status.
+
+Do not classify a ticket as DONE solely because it is mentioned in a merged PR or documentation.
+
+Reference actual file paths, symbols, tests and PRs wherever possible.
+
+Identify any implemented functionality that is not reflected in the documentation.
+
+## 7. Audit D — Five main MVP capabilities
+
+The README groups the MVP into five main capabilities:
+
+1. Account and availability management — F1 + F2.
+2. Programs and planning — F3 + F4.
+3. Workout consultation — F5.
+4. Workout execution and session closure — F6 + F7 + F9.
+5. Progress tracking — F8.
+
+F10 (recognition milestones) is outside the mandatory MVP scope.
+
+HU-21 remains Should according to DP-16.
+
+For each capability, report:
+
+- Associated user stories.
+- Associated work tickets.
+- Existing backend implementation.
+- Existing frontend implementation.
+- Existing database support.
+- Existing test coverage.
+- Missing functionality.
+- Dependencies.
+- Product decisions that must be respected.
+- Acceptance criteria required to consider the capability fully operational.
+
+Identify the minimum complete vertical slice needed to deliver each capability.
+
+Do not redefine or reduce the approved MVP scope.
+
+## 8. Audit E — Module 12 readiness
+
+Assess the existing frontend against the following Module 12 principles:
+
+- The agent should consult an existing component catalog before generating UI.
+- Design tokens should provide a single source of truth.
+- Components should have explicit contracts and documented states.
+- Storybook should serve as an executable component specification.
+- Visual regression should detect unintended appearance changes.
+- Accessibility should be validated.
+- Frontend tests should be assigned to the appropriate testing level.
+
+Inspect:
+
+- Existing design tokens.
+- Global styles.
+- Dark theme implementation.
+- Reusable components.
+- Component variants and states.
+- Component tests.
+- Responsive behavior.
+- Accessibility implementation.
+- Storybook configuration, if present.
+- Visual regression tooling, if present.
+- Frontend internationalization.
+- Existing design documentation.
+- Agent instructions related to frontend implementation.
+
+Produce a gap analysis:
+
+| Module 12 principle | Existing implementation | Gap | Proposed action | Priority |
+|---|---|---|---|---|
+
+Distinguish:
+
+- Work necessary before further frontend development.
+- Work that can be introduced incrementally alongside functional features.
+- Optional improvements that should not delay the MVP.
+
+Do not recommend rebuilding working components without concrete evidence of a problem.
+
+Do not invent course-specific requirements beyond the principles provided above.
+
+## 9. Audit F — Testing strategy and Module 11 follow-up
+
+Inspect the existing test suites and CI configuration.
+
+Classify tests by:
+
+- Unit.
+- Integration.
+- Frontend component.
+- E2E.
+- Security and contract safeguards.
+- Other categories, if applicable.
+
+Report the current test inventory using verifiable evidence. Distinguish source-level counts from previously executed CI results.
+
+Evaluate whether existing tests protect meaningful behaviors.
+
+Identify:
+
+- Potentially redundant tests.
+- Tests that assert implementation details rather than behavior.
+- Tests with weak or missing assertions.
+- Potential false-green scenarios.
+- Excessive mocking.
+- Critical business rules without adequate tests.
+- Tests that provide meaningful security, concurrency or persistence guarantees.
+- Tests that should be reconsidered once more business functionality exists.
+
+Review outstanding Module 11 follow-up items, including:
+
+- Exact Node version pinning.
+- GitHub Actions runtime deprecation.
+- Potential test duplication.
+- Outstanding mutation-testing findings.
+- `INVALID_CREDENTIALS` translation consistency.
+
+Do not remove, consolidate or rewrite any tests.
+
+Do not recommend reducing tests based solely on their number.
+
+For every proposed consolidation or removal, identify which behavior is protected, which other test protects the same behavior, and what confidence could be lost.
+
+### Main E2E journey
+
+Assess what is required to eventually validate:
+
+1. User registration.
+2. Availability and timezone configuration.
+3. Program selection.
+4. Program activation and calendar generation.
+5. Consultation of a scheduled workout.
+6. Set logging.
+7. Explicit session completion.
+8. Updated progress and adherence.
+
+Respect DP-01 and DP-08.
+
+PostgreSQL remains the temporal authority for business decisions.
+
+Identify possible deterministic testing strategies for the transition from program activation to the first scheduled session, without weakening production rules or introducing unsafe production-only test hooks.
+
+Do not implement the strategy.
+
+## 10. Audit G — Deployment readiness
+
+Inspect existing deployment-related configuration.
+
+Evaluate:
+
+- Production build configuration.
+- Frontend and backend serving strategy.
+- Environment variables.
+- `.env.example`.
+- Database migrations.
+- Seed strategy.
+- Docker configuration.
+- Health endpoint.
+- Authentication cookies and HTTPS requirements.
+- CSRF configuration.
+- Secret management.
+- Production logging.
+- Database persistence.
+- Test credentials and demo data.
+- Installation reproducibility.
+
+Identify deployment blockers and prerequisites.
+
+Do not choose a hosting provider or provision infrastructure.
+
+Do not expose secret values. Report variable names and configuration issues only.
+
+## 11. Audit H — AI workflow documentation
+
+Inspect `prompts.md` and relevant agent configuration.
+
+Verify:
+
+- Existing prompt history and ordering.
+- Latest documented prompt number.
+- Preservation of historical prompts.
+- Tools and models documented.
+- Advanced context and agent instructions.
+- Human decisions and manual corrections.
+- Traceability between prompts, implementation and PRs.
+
+Assess readiness against the official requirement of three to five representative prompts or workflows.
+
+Consider the following proposed grouping:
+
+- WF-01: Product discovery and architecture.
+- WF-02: AI-assisted development.
+- WF-03: Security and testing.
+- WF-04: Design System and frontend.
+- WF-05: Deployment and release.
+
+Identify missing evidence and proposed documentation improvements.
+
+Do not modify, summarize away, delete or rewrite historical prompts.
+
+Do not invent model names, tools, human decisions or historical evidence.
+
+## 12. Audit I — Final delivery compliance matrix
+
+Produce a matrix covering every official Entrega 3 requirement.
+
+| Requirement | Status | Current evidence | Missing work | Related tickets | Verification method |
+|---|---|---|---|---|---|
+
+Use:
+
+- SATISFIED
+- PARTIAL
+- NOT SATISFIED
+- UNVERIFIED
+
+Distinguish requirements that are already supported by infrastructure from requirements that are satisfied by the actual functional product.
+
+Do not assign an arbitrary completion percentage.
+
+## 13. Audit J — Remaining implementation roadmap
+
+Based on the actual repository state, propose the remaining implementation sequence.
+
+Preserve the existing I1–I6 incremental structure unless concrete dependencies justify a change.
+
+Prioritize:
+
+1. Critical prerequisites.
+2. Completion of existing partial work.
+3. Functional vertical slices.
+4. Integration and business-rule correctness.
+5. Main E2E journey.
+6. Deployment.
+7. Final documentation and evidence.
+
+For each proposed work package, provide:
+
+| Order | Work package | Existing tickets | Dependencies | Deliverable | Relative effort | Risk |
+|---|---|---|---|---|---|---|
+
+Use relative effort estimates: XS, S, M, L or XL.
+
+Do not invent calendar estimates or assume developer availability.
+
+Identify:
+
+- Critical path.
+- Opportunities to parallelize independent work.
+- Technical decisions requiring approval.
+- Product decisions requiring Product Owner input.
+- Work that can be deferred without compromising the approved MVP.
+- Recommended next implementation ticket or work package.
+
+Specifically identify when the content of the three training programs must be defined and approved.
+
+Do not create new tickets or silently change existing ticket scope.
+
+## 14. Required final report
+
+Return the audit report in Spanish, preserving English technical identifiers.
+
+Use the following structure:
+
+1. Executive summary.
+2. Verified repository baseline.
+3. Documentation consistency findings.
+4. Complete DEV-001–DEV-039 status matrix.
+5. Five MVP capabilities assessment.
+6. Module 12 gap analysis.
+7. Testing assessment and Module 11 follow-up.
+8. Deployment readiness.
+9. AI documentation readiness.
+10. Official Entrega 3 compliance matrix.
+11. Proposed implementation roadmap and critical path.
+12. Risks, blockers and unresolved decisions.
+13. Recommended next action.
+14. Read-only compliance confirmation.
+
+For important findings, include evidence through file paths, relevant line numbers, symbols, test names, commit SHAs or PR references.
+
+Separate:
+
+- Verified facts.
+- Inferences.
+- Recommendations.
+- Unverified information.
+
+Report all blockers and limitations.
+
+At the end, verify that the repository working tree, branch, HEAD and stash state have not been modified by this audit.
+
+Do not proceed with implementation.
+
+Wait for Product Owner review and explicit approval of the next work package.
+````
+
+**Decisiones humanas:**
+- El autor aportó en el prompt los requisitos oficiales de la entrega final, la fecha límite (11-02-2027) y la rama final (`final-project-GeraGalindo`).
+- Según el Prompt 32, el informe lo revisaron y aceptaron el Product Owner y el asistente revisor. El 2026-12-05 el Product Owner aprobó D3-01 a D3-09 (`docs/entrega-3-baseline.md` §2).
+
+**Resultado generado por la IA:**
+- Base técnica sólida, pero producto funcional mínimo: de las cinco capacidades, solo la 1 está parcialmente cubierta, y las demás no tienen implementación.
+- Inventario: 4 DONE, 5 PARTIAL (DEV-037, como borrador de 1.4) y 30 NOT STARTED.
+- Diez hallazgos documentales (D1–D10), la matriz de cumplimiento de la entrega oficial, las brechas del Módulo 12, las estrategias para el E2E principal y una hoja de ruta con DEV-005 como siguiente ticket.
+- Advertencia de que el checkout local no estaba en `main`; no se cambió nada.
+
+**Validación:** solo lectura. No se ejecutaron suites: los recuentos de pruebas son los de la CI. El estado final era idéntico al inicial.
+
+**Revisión humana:** aceptado por el Product Owner, con la revisión del asistente revisor (ChatGPT). Los ajustes posteriores a D2, D2b y D10 se hicieron en el Prompt 33.
+
+**Prompt 32 — Entrega 3: sincronización de la base (D3-01)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 31.
+- **Objetivo:** sincronizar `main` local con `origin/main` por *fast-forward*, sin commits ni push (solo D3-01).
+- **Archivos afectados:** ninguno. Solo cambiaron el checkout local y las referencias `HEAD` y `refs/heads/main`.
+
+Texto literal recibido (SHA-256 del texto recibido, con el salto de línea final: `89372be78f5e48d36eefbff6ff86e57682fb393ac23db31ea171c64240b4dcbe`):
+
+````text
+# Prompt 32 — Entrega 3 Baseline Synchronization & Verification
+
+## 1. Context
+
+Prompt 31 (Entrega 3 Baseline Audit) has been reviewed and accepted by the Product Owner and the reviewing assistant.
+
+On December 5, 2026, the Product Owner explicitly approved the following decisions:
+
+- D3-01: Synchronize the local repository baseline.
+- D3-02: Perform minimal CI maintenance.
+- D3-03: Document and close Prompt 31.
+- D3-04: DEV-005 is the next functional ticket.
+- D3-05: Apply Module 12 with limited scope: minimal Storybook, executable component catalog and a limited visual regression pilot.
+- D3-06: Bring forward the initial deployment validation.
+- D3-07: Defer existing test consolidation and avoid unnecessary new duplication.
+- D3-08: Define the three training programs in parallel, before closing DEV-010.
+- D3-09: Keep main as the integration branch and create final-project-GeraGalindo at final delivery.
+
+These decisions complement, but do not override, DP-01 through DP-17.
+
+This prompt authorizes execution of D3-01 ONLY.
+
+## 2. Expected baseline
+
+Repository: `GeraGalindo/AI4Devs-finalproject`
+
+According to Prompt 31:
+
+- Current local branch: `docs/qa-m11-001-closure`
+- Current local HEAD: `b9dd1783b38b91ac5095076154659942c5f0ff62`
+- Local main: `3e478b6`
+- Expected remote main: `c18642f175e491ce5100c7d762a024b778fc6cbe`
+- PR #22: merged.
+- Latest main CI: run #47375037528, successful.
+- Working tree: clean.
+- Staged changes: none.
+- Untracked files: none.
+- Stashes: zero.
+- Current HEAD and expected remote main have identical trees.
+- Local main is 11 commits behind origin/main.
+- No open PRs.
+
+Protected delivery branches:
+
+- `feature/entrega-1-GeraGalindo`
+- `feature/entrega-2-GeraGalindo`
+
+The final delivery branch does not exist yet and must not be created during this task.
+
+## 3. Authorized operations
+
+You are authorized to:
+
+- Inspect the repository state.
+- Query GitHub and remote references.
+- Fetch origin without pruning.
+- Switch to the existing local main branch.
+- Fast-forward local main to the verified origin/main.
+- Verify the resulting repository state.
+
+No other write operations are authorized.
+
+Do not:
+
+- Modify repository files manually.
+- Create commits.
+- Push changes.
+- Create or delete branches.
+- Delete or modify stashes.
+- Use git reset, git clean, rebase or force operations.
+- Create pull requests or issues.
+- Modify GitHub settings.
+- Install or update dependencies.
+- Execute builds, tests or migrations.
+- Modify prompts.md, readme.md or CLAUDE.md.
+- Start CI maintenance.
+- Start DEV-005.
+- Start Module 12 implementation.
+- Start deployment.
+
+## 4. Phase A — Preflight verification
+
+Before performing any write operation, verify:
+
+1. Repository identity and origin URL.
+2. Current branch and full HEAD SHA.
+3. Working tree, staged and untracked changes.
+4. Existing stashes.
+5. Local main SHA.
+6. Remote main SHA using git ls-remote.
+7. PR #22 merge status and merge SHA.
+8. CI status associated with the expected main SHA.
+9. Existing delivery branch SHAs, both local and remote.
+10. Whether local main can be fast-forwarded to the expected remote main.
+11. Whether the current branch tree is identical to the expected main tree.
+
+If any material condition differs from the expected baseline, stop before synchronization and report the discrepancy.
+
+In particular, stop if:
+
+- The working tree is not clean.
+- A stash exists.
+- Remote main has advanced unexpectedly.
+- Local main contains divergent commits.
+- The repository identity does not match.
+- The expected main CI cannot be verified as successful.
+- Either protected delivery branch differs from the audited baseline.
+
+Do not attempt automatic remediation.
+
+## 5. Phase B — Synchronization
+
+Proceed only if all preflight conditions are satisfied.
+
+Execute the equivalent of:
+
+```bash
+git fetch --no-prune origin
+```
+
+Verify that origin/main still points to:
+
+`c18642f175e491ce5100c7d762a024b778fc6cbe`
+
+Verify the fast-forward relationship:
+
+```bash
+git merge-base --is-ancestor main origin/main
+```
+
+If the command fails, stop.
+
+Then execute:
+
+```bash
+git switch main
+git merge --ff-only origin/main
+```
+
+Do not create a merge commit.
+
+Do not push.
+
+Do not delete the previous documentation branch.
+
+## 6. Phase C — Post-synchronization verification
+
+Verify and report:
+
+- Current branch is main.
+- HEAD equals the expected merge SHA.
+- Local main equals origin/main.
+- Remote main still equals the expected SHA.
+- Working tree is clean.
+- No staged or untracked changes exist.
+- Stash count remains zero.
+- No new commit was created.
+- No push was performed.
+- Both protected delivery branches retain their original SHAs.
+- The previous documentation branch remains unchanged.
+- The final delivery branch has not been created.
+- The verified main CI remains successful.
+
+Confirm that the synchronization changed only the intended local checkout and Git references, without introducing new repository content.
+
+If any postcondition fails, stop and report it. Do not attempt destructive recovery.
+
+## 7. Required final report
+
+Return the report in Spanish, preserving English technical identifiers.
+
+Include:
+
+### A. Preflight results
+
+| Verification | Expected | Actual | Result |
+|---|---|---|---|
+
+### B. Operations executed
+
+List the Git operations actually performed and their outcomes.
+
+### C. Final repository state
+
+| Element | Before | After |
+|---|---|---|
+
+Include branch, HEAD, local main, origin/main, working tree, stash count and protected delivery branches.
+
+### D. Acceptance criteria
+
+Mark each required postcondition as PASS, FAIL or UNVERIFIED.
+
+### E. Scope compliance
+
+Explicitly confirm which authorized operations were performed and whether any unexpected changes occurred.
+
+### F. Blockers and limitations
+
+Report any discrepancy, blocker, failure or unverified condition.
+
+### G. Next recommended action
+
+If synchronization succeeds, recommend proceeding with the documentation and minimal CI maintenance phase.
+
+Do not implement that phase.
+
+Wait for Product Owner review and explicit authorization of the next prompt.
+````
+
+**Decisiones humanas:** aprobación de D3-01 a D3-09 (2026-12-05) y autorización de D3-01 solamente.
+
+**Resultado generado por la IA:**
+- 13 comprobaciones previas en PASS.
+- `git fetch --no-prune origin`, `git switch main` y `git merge --ff-only origin/main`: de `3e478b6` a `c18642f`.
+- **13/13 condiciones posteriores en PASS.** Sin commits, push ni cambios en otras ramas.
+
+**Validación:** comprobaciones de solo lectura de Git y de GitHub antes y después.
+
+**Revisión humana:** aceptado por el Product Owner (Prompt 33: «all 13 acceptance criteria passing»).
+
+**Prompt 33 — Entrega 3: análisis de mantenimiento y documentación (solo lectura)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión.
+- **Objetivo:** preparar, sin implementar, los planes de dos paquetes independientes: CHORE-D3-001 (mantenimiento de la CI, D3-02) y DOC-D3-001 (cierre documental, D3-03).
+- **Archivos afectados:** ninguno (solo lectura).
+
+Texto literal recibido (SHA-256 del texto recibido, con el salto de línea final: `1883449d7226e1ede9a95603565491cded389af47b39037b7e3895ddc7b1787d`):
+
+````text
+# Prompt 33 — Entrega 3 Baseline Maintenance & Documentation
+
+## 1. Context
+
+Prompt 31 (Baseline Audit) has been reviewed and accepted.
+
+Prompt 32 (Baseline Synchronization) has been successfully completed, with all 13 acceptance criteria passing.
+
+Current verified baseline:
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- Branch: `main`
+- HEAD: `c18642f175e491ce5100c7d762a024b778fc6cbe`
+- Local main = origin/main.
+- Working tree: clean.
+- Stashes: zero.
+- Latest main CI: #47375037528, successful.
+- PR #22 merged.
+- No new commits or pushes were performed during Prompt 32.
+
+The Product Owner approved D3-01 through D3-09 on December 5, 2026.
+
+D3-01 is completed.
+
+This prompt addresses:
+
+- D3-02: Minimal CI maintenance.
+- D3-03: Documentation and closure of the baseline audit.
+
+DEV-005 remains the next functional ticket.
+
+## 2. Execution model
+
+This task contains two independent work packages:
+
+- CHORE-D3-001: CI maintenance.
+- DOC-D3-001: Baseline documentation closure.
+
+These are auxiliary work-package identifiers, not new DEV backlog tickets.
+
+Do not mix technical and documentation changes in the same PR.
+
+This prompt authorizes READ-ONLY analysis and preparation of the implementation plans for both work packages.
+
+It does not authorize implementation, branch creation, commits, pushes, PR creation or merges.
+
+Wait for explicit approval after presenting the proposed changes.
+
+## 3. Preflight
+
+Verify:
+
+- Repository identity.
+- Current branch and HEAD.
+- Local main and remote main alignment.
+- Clean working tree.
+- Zero stashes.
+- Latest CI status.
+- No unexpected open PRs.
+- Protected delivery branches remain unchanged.
+
+Expected protected branches:
+
+- `feature/entrega-1-GeraGalindo`: ac5a392.
+- `feature/entrega-2-GeraGalindo`: 3e478b6.
+
+If the baseline differs materially, stop and report the discrepancy.
+
+Do not automatically synchronize or repair anything.
+
+## 4. Work package A — CHORE-D3-001
+
+### Objective
+
+Improve runtime reproducibility and address obsolete GitHub Actions runtimes without changing application functionality.
+
+Proposed branch:
+
+`chore/d3-ci-maintenance`
+
+### A1. Node version inventory
+
+Inspect:
+
+- `.nvmrc`
+- Root and workspace package.json files.
+- engines declarations.
+- CI workflow files.
+- Docker configuration, where applicable.
+- Lockfiles.
+- Installed local Node and npm versions.
+- Node versions used by the latest successful CI runs.
+- Existing runtime requirements in documentation.
+
+Known observations from Prompt 31:
+
+- `.nvmrc` specifies major version 24.
+- Local Node was 24.13.0.
+- CI used Node 24.22.3.
+
+Verify these observations rather than assuming they are still current.
+
+### A2. Exact Node version recommendation
+
+Recommend a specific supported Node 24 patch version.
+
+Justify the recommendation using:
+
+- Official release information.
+- Security and maintenance status.
+- Compatibility with existing dependencies.
+- Existing successful CI evidence.
+- Local development reproducibility.
+
+Do not automatically select the newest release solely because it is newest.
+
+Identify every file that would need to change.
+
+Do not upgrade to a different Node major version.
+
+Do not introduce a new runtime-management tool.
+
+Do not modify the npm lockfile unless a concrete technical requirement is demonstrated and approved.
+
+### A3. GitHub Actions inventory
+
+Inspect all workflow files and identify every referenced action.
+
+Known candidates:
+
+- `actions/checkout@v4`
+- `actions/setup-node@v4`
+- `actions/upload-artifact@v4`
+
+Verify the actual inventory.
+
+For each action, report:
+
+| Action | Current version | Current internal runtime | Proposed version | Proposed internal runtime | Compatibility considerations |
+|---|---|---|---|---|---|
+
+Use official release notes and documentation where available.
+
+Distinguish between:
+
+- The Node runtime used internally by a GitHub Action.
+- The Node runtime installed to build and test Cali Coach.
+
+Check runner compatibility, changed defaults, permissions, caching, artifact behavior and security implications.
+
+Preserve the existing CI workflow behavior unless a specific change is required and approved.
+
+Do not introduce unrelated CI improvements.
+
+### A4. CI behavior preservation
+
+Verify that the proposed changes preserve:
+
+- Existing workflow triggers.
+- Backend and frontend test execution.
+- Integration tests against PostgreSQL.
+- Playwright execution on its currently configured triggers.
+- E2E safeguards.
+- Timezone contract checks.
+- Non-blocking timezone diagnostics.
+- npm audit behavior.
+- Build and artifact behavior.
+- Existing permissions and security boundaries.
+
+PostgreSQL remains the temporal authority for business decisions.
+
+Do not change the test strategy.
+
+Do not enable additional E2E execution on main as part of this maintenance task.
+
+### A5. Proposed implementation diff
+
+Describe the expected changes file by file.
+
+Identify:
+
+- Files to modify.
+- Exact version changes.
+- Expected behavioral impact.
+- Potential compatibility risks.
+- Validation commands.
+- Rollback strategy.
+
+Do not modify files.
+
+### A6. Proposed acceptance criteria
+
+The future implementation must demonstrate:
+
+- Exact supported Node version pinned consistently where necessary.
+- Local and CI runtime expectations aligned.
+- Obsolete action runtime warnings addressed for the actions in scope.
+- Existing CI jobs pass.
+- Existing test inventory is preserved.
+- No unrelated dependency changes.
+- No application behavior changes.
+- No unexpected lockfile changes.
+- No new security findings attributable to the maintenance.
+
+If official action compatibility or runtime information cannot be verified, report it as UNVERIFIED.
+
+## 5. Work package B — DOC-D3-001
+
+### Objective
+
+Close the Entrega 3 baseline audit and eliminate verified documentation contradictions without rewriting project history.
+
+Proposed branch:
+
+`docs/d3-baseline-closure`
+
+### B1. Audit findings
+
+Review the ten findings from Prompt 31 against the actual documentation:
+
+- D1: README success criteria introduction incorrectly states that no tests have been executed.
+- D2: README section 5 incorrectly states that no tests have been written or executed.
+- D3: README section 6 understates the implemented technical foundation.
+- D4: Extended backlog header incorrectly states that only DEV-001 is complete.
+- D5: Password hashing documentation still presents bcrypt versus Argon2 as unresolved.
+- D6: CLAUDE.md contains obsolete statements about routing and SessionProvider.
+- D7: README PR history is missing PRs #19 through #22.
+- D8: Delivery dates and final branch information are missing or obsolete.
+- D9: F1 remains labeled as an assumption despite confirmed product scope and existing backend implementation.
+- D10: Design tokens remain labeled as proposals despite documented Product Owner approval.
+
+For each finding, verify:
+
+- Exact file and section.
+- Current wording.
+- Whether it is genuinely obsolete or intentionally historical.
+- Supporting implementation or decision evidence.
+- Proposed replacement wording.
+
+Do not erase historical context.
+
+Do not mark F1 as fully implemented: frontend login and logout remain incomplete.
+
+Do not mark DEV-039 as complete: the design system remains partial.
+
+If a finding is not supported by sufficient evidence, do not propose changing it.
+
+### B2. Document approved D3 decisions
+
+Propose a dedicated documentation location for the following decisions:
+
+- D3-01: Synchronize the local repository baseline.
+- D3-02: Perform minimal CI maintenance.
+- D3-03: Close and document Prompt 31.
+- D3-04: DEV-005 is the next functional ticket.
+- D3-05: Apply Module 12 with limited scope, including minimal Storybook, executable component catalog and a limited visual regression pilot.
+- D3-06: Bring forward initial deployment validation.
+- D3-07: Defer existing test consolidation and avoid unnecessary new duplication.
+- D3-08: Define the three training programs in parallel, before closing DEV-010.
+- D3-09: Keep main as the integration branch and create final-project-GeraGalindo at final delivery.
+
+All nine decisions were approved by the Product Owner on December 5, 2026.
+
+Preserve DP-01 through DP-17.
+
+Do not confuse approved decisions with completed implementation.
+
+### B3. Baseline audit evidence
+
+Propose a concise audit record containing:
+
+- Verified baseline commit.
+- Ticket inventory: 4 DONE, 5 PARTIAL, 30 NOT STARTED.
+- Five MVP capabilities and their current status.
+- Documentation findings.
+- Module 12 gaps.
+- Testing strategy.
+- Deployment readiness.
+- Official Entrega 3 compliance gaps.
+- Approved roadmap adjustments.
+- Critical risks and dependencies.
+- Prompt 32 synchronization result.
+
+Consider a dedicated document under `docs/`, following existing repository naming conventions.
+
+Do not unnecessarily duplicate the full README.
+
+Do not introduce an arbitrary overall completion percentage.
+
+### B4. Official final delivery requirements
+
+Propose documentation updates reflecting:
+
+- Final deadline: February 11, 2027.
+- Final branch: `final-project-GeraGalindo`.
+- Three to five fully operational main capabilities.
+- Unit, integration and main E2E tests.
+- Deployed application.
+- Functional evidence.
+- Installation and verification instructions.
+- Seed and test credentials.
+- Environment configuration without real secrets.
+- AI workflow documentation.
+
+Preserve the five approved Cali Coach MVP capabilities.
+
+Do not reduce the approved MVP scope to meet the minimum course requirement.
+
+Do not claim any unsatisfied requirement is complete.
+
+### B5. prompts.md traceability
+
+Inspect the current prompt history and documentation conventions.
+
+Propose how to append:
+
+- Prompt 31: Baseline Audit.
+- Prompt 32: Baseline Synchronization.
+- Prompt 33: Baseline Maintenance & Documentation analysis.
+
+Include:
+
+- Literal prompts.
+- Tool and model information where verified.
+- Purpose and scope.
+- Product Owner decisions.
+- Human review and corrections.
+- Execution evidence.
+- Limitations and outcomes.
+
+Preserve all existing prompts and their order.
+
+Do not modify historical literal prompts.
+
+Do not alter historical annexes.
+
+Do not invent model names or execution evidence.
+
+If the exact literal text of a prompt is unavailable, request it from the Product Owner rather than reconstructing it.
+
+Do not implement the final WF-01 to WF-05 summary yet.
+
+### B6. PR history
+
+Verify PRs #19 through #22 using GitHub evidence.
+
+Propose missing entries consistent with the existing README format.
+
+Include only verified:
+
+- PR number and title.
+- Purpose.
+- Merge status.
+- Merge commit.
+- Relevant validation evidence.
+
+Distinguish PR-level CI results from main push CI results.
+
+Do not claim that Playwright ran on main if it was skipped by design.
+
+### B7. Proposed documentation diff
+
+Produce a file-by-file change plan.
+
+For each proposed modification, include:
+
+- File and section.
+- Existing problem.
+- Proposed replacement or addition.
+- Supporting evidence.
+- Reason for the change.
+
+Identify any documentation finding that should be deferred.
+
+Do not edit files.
+
+## 6. Out-of-scope work
+
+Do not:
+
+- Implement DEV-005.
+- Install Storybook.
+- Introduce new frontend components.
+- Add visual regression tooling.
+- Consolidate or remove tests.
+- Complete pending mutation-testing work.
+- Implement INVALID_CREDENTIALS translation.
+- Select or provision hosting infrastructure.
+- Modify product requirements.
+- Define training program content.
+- Change database schemas or migrations.
+- Modify protected delivery branches.
+- Create the final delivery branch.
+
+## 7. Required final report
+
+Return the report in Spanish, preserving English technical identifiers.
+
+Use the following structure:
+
+1. Executive summary.
+2. Verified baseline.
+3. CHORE-D3-001:
+   - Node runtime inventory.
+   - Recommended exact Node version and rationale.
+   - GitHub Actions version and compatibility matrix.
+   - Proposed file changes.
+   - Validation plan.
+   - Risks and rollback strategy.
+4. DOC-D3-001:
+   - D1–D10 verification matrix.
+   - Proposed documentation corrections.
+   - D3 decision record.
+   - Baseline audit record.
+   - Prompt history preservation plan.
+   - PR history updates.
+5. Recommended execution order.
+6. Acceptance criteria for each independent PR.
+7. Decisions requiring Product Owner approval.
+8. Blockers, limitations and unverified information.
+9. Read-only compliance confirmation.
+
+Separate verified facts, recommendations and assumptions.
+
+At the end, verify that branch, HEAD, working tree and stash state remain unchanged.
+
+Do not implement either work package.
+
+Wait for explicit approval of the proposed versions, documentation changes and implementation sequence.
+````
+
+**Decisiones humanas:** el autor separó los dos paquetes en PR independientes, como identificadores auxiliares y no como tickets DEV, y pidió no inventar modelos ni reconstruir prompts.
+
+**Resultado generado por la IA:**
+- **CHORE-D3-001:** recomendación de Node 24.22.3 (la *security release* más reciente de la línea 24, ya usada por la CI) y de `checkout@v5`, `setup-node@v5` y `upload-artifact@v6`, las primeras versiones con `node24`. Sin tocar `engines` ni el *lockfile*.
+- **DOC-D3-001:** matriz D1–D10. D2 se reclasifica como correcto, se añade D2b y D10 queda en una anotación. Propuesta de `docs/entrega-3-baseline.md`, de la sección «Prompts de la Entrega 3» y de las fichas de las PR #19 a #22.
+- Orden recomendado: CHORE antes que DOC.
+
+**Validación:** solo lectura; consultas a `nodejs.org` y a la API de GitHub. Estado final sin cambios.
+
+**Revisión humana:** aceptado. El 2026-12-05 el Product Owner aprobó A1–A10 (Prompt 34), con los ajustes del asistente revisor a D1–D10 (A6) y la atribución de ChatGPT (GPT-6.2) como revisor de los prompts actuales (A9).
+
+**Prompt 34 — CHORE-D3-001: implementación del mantenimiento de la CI**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión.
+- **Objetivo:** implementar CHORE-D3-001 en `chore/d3-ci-maintenance`, validarlo, publicar la PR y comprobar su CI, sin merge.
+- **Archivos afectados:** `.nvmrc` y `.github/workflows/ci.yml` (PR #23). La documentación se dejó para DOC-D3-001.
+
+Texto literal recibido (SHA-256 del texto recibido, con el salto de línea final: `42aa1923f6e6aef5f4f4ab9f739210cb990efa3f46eb892df027b249b640bd81`):
+
+````text
+# Prompt 34 — CHORE-D3-001: CI Maintenance Implementation
+
+## 1. Context and authorization
+
+Prompt 33 (Baseline Maintenance & Documentation Analysis) has been reviewed and accepted.
+
+On December 5, 2026, the Product Owner explicitly approved all ten technical decisions:
+
+- A1: Pin Node 24.22.3.
+- A2: Upgrade GitHub Actions to checkout@v5, setup-node@v5 and upload-artifact@v6.
+- A3: Preserve engines.node >=24.
+- A4: Restrict the technical PR to two files.
+- A5: Preserve the temporal contract and non-blocking timezone diagnostic.
+- A6: Approve documentation corrections D1–D10, including the reviewing assistant's adjustments.
+- A7: Create docs/entrega-3-baseline.md.
+- A8: Preserve the existing literal prompt history.
+- A9: Document ChatGPT (GPT-6.2) as the reviewing assistant for the current prompts, without retrospective attribution.
+- A10: Execute CHORE-D3-001 before DOC-D3-001, using independent PRs and explicit merge authorization.
+
+This prompt authorizes implementation of CHORE-D3-001 ONLY.
+
+A6–A9 will be implemented during the subsequent documentation work package.
+
+DEV-005 remains the next functional ticket.
+
+## 2. Expected baseline
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- Current branch: `main`
+- Expected HEAD: `c18642f175e491ce5100c7d762a024b778fc6cbe`
+- Local main = origin/main.
+- Working tree: clean.
+- Stashes: zero.
+- Latest main CI: #47375037528, successful.
+- No open PRs.
+- PR #22 merged.
+
+Protected delivery branches:
+
+- `feature/entrega-1-GeraGalindo`: ac5a392.
+- `feature/entrega-2-GeraGalindo`: 3e478b6.
+
+The final delivery branch must not be created.
+
+## 3. Authorized scope
+
+Work package: `CHORE-D3-001`
+
+Branch: `chore/d3-ci-maintenance`
+
+Only the following tracked files may be modified:
+
+1. `.nvmrc`
+2. `.github/workflows/ci.yml`
+
+You are authorized to:
+
+- Inspect and verify the repository baseline.
+- Create the approved feature branch.
+- Implement the exact approved changes.
+- Install and activate Node 24.22.3 through an existing local version manager, subject to the safeguards below.
+- Install existing project dependencies using npm ci.
+- Execute the existing validation suite.
+- Commit the approved changes.
+- Push the approved feature branch.
+- Open a PR targeting main.
+- Monitor and inspect the PR CI results.
+
+You are NOT authorized to merge the PR.
+
+## 4. Phase A — Preflight
+
+Verify:
+
+1. Repository identity and origin URL.
+2. Current branch and full HEAD SHA.
+3. Clean working tree, including staged and untracked files.
+4. Zero stashes.
+5. Local main, origin/main and remote main alignment.
+6. Latest successful main CI.
+7. No unexpected open PRs.
+8. Protected delivery branch SHAs.
+9. Current Node and npm versions.
+10. Availability of an existing local Node version manager.
+11. Current contents of .nvmrc.
+12. Current GitHub Actions references and their occurrence counts.
+
+Confirm that the selected action versions use the Node 24 internal runtime and that no known compatibility or security issue invalidates the approved selection.
+
+If a material discrepancy exists, stop and report it.
+
+Do not automatically repair the baseline or select alternative versions.
+
+## 5. Phase B — Local runtime preparation
+
+The approved application runtime is Node 24.22.3.
+
+If this version is already installed, activate it using the existing version manager.
+
+If it is not installed but an existing version manager is available, install and activate exactly 24.22.3.
+
+If no suitable version manager is available, stop before implementation and request instructions.
+
+Do not:
+
+- Install a new version manager.
+- Use sudo.
+- Modify shell startup files.
+- Change the user's global default Node version.
+- Remove existing Node installations.
+- Upgrade npm independently.
+- Modify global npm packages.
+
+Verify:
+
+- `node --version` returns v24.22.3.
+- `npm --version` returns the bundled version.
+
+The expected bundled npm version from Prompt 33 is 11.19.1. Report any discrepancy before proceeding.
+
+Record the original runtime and the method used to activate the approved runtime.
+
+Ensure all subsequent validation commands use the approved Node version.
+
+## 6. Phase C — Implementation
+
+Create the approved branch from the verified main baseline:
+
+`chore/d3-ci-maintenance`
+
+### C1. Pin Node
+
+Modify `.nvmrc`:
+
+Before:
+
+```text
+24
+```
+
+After:
+
+```text
+24.22.3
+```
+
+Do not change package.json or engines.node.
+
+### C2. Update GitHub Actions
+
+Modify `.github/workflows/ci.yml` using only the following substitutions:
+
+| Action | Before | After | Expected occurrences |
+|---|---|---|---|
+| actions/checkout | @v4 | @v5 | 2 |
+| actions/setup-node | @v4 | @v5 | 2 |
+| actions/upload-artifact | @v4 | @v6 | 1 |
+
+Preserve all existing action inputs and configuration.
+
+Do not modify:
+
+- Workflow triggers.
+- Job definitions.
+- Job dependencies.
+- Permissions.
+- Concurrency settings.
+- Runner configuration.
+- Cache configuration.
+- Artifact names, paths or retention.
+- Environment variables.
+- PostgreSQL service configuration.
+- Test commands.
+- Build commands.
+- E2E execution conditions.
+- Timezone checks.
+
+Do not introduce unrelated formatting changes.
+
+## 7. Phase D — Diff verification
+
+Before executing the validation suite, verify:
+
+- Exactly two tracked files are modified.
+- .nvmrc contains exactly the approved version.
+- All five action references have been updated.
+- No unrelated workflow configuration has changed.
+- package.json is unchanged.
+- package-lock.json is unchanged.
+- Application code is unchanged.
+- Test files are unchanged.
+- Documentation is unchanged.
+
+Run git diff --check.
+
+Show the complete implementation diff.
+
+If any unauthorized modification exists, stop and report it.
+
+Do not silently discard unexpected changes.
+
+## 8. Phase E — Local validation
+
+Use the repository's existing documented commands and scripts.
+
+Inspect package.json and existing validation instructions before executing commands.
+
+Run the applicable existing validation suite, including:
+
+1. npm ci.
+2. npm audit --audit-level=high.
+3. Lint.
+4. Typecheck.
+5. Backend unit tests.
+6. Frontend tests.
+7. E2E safeguard tests.
+8. Integration tests against the dedicated test database.
+9. Build.
+10. Playwright E2E tests.
+11. Existing timezone contract and diagnostic checks.
+
+Do not invent new scripts or validation commands when existing equivalents are available.
+
+Use only the dedicated test databases and existing approved test infrastructure.
+
+Do not execute destructive operations against development or production databases.
+
+Do not modify tests to make them pass.
+
+Do not update dependencies to resolve an unexpected audit failure.
+
+If an existing prerequisite is unavailable, report it as a blocker.
+
+### E1. Expected test inventory
+
+The established PR CI baseline is:
+
+| Category | Expected tests |
+|---|---:|
+| Backend | 268 |
+| Frontend | 337 |
+| E2E safeguards | 12 |
+| Integration | 143 |
+| Playwright E2E | 13 |
+| Total | 773 |
+
+Report actual local results by category.
+
+If the local inventory differs from the CI baseline, investigate the reason without modifying tests or configuration.
+
+Do not claim 773/773 unless all five categories have actually executed successfully.
+
+### E2. Temporal contract
+
+Preserve the following approved requirements:
+
+- PostgreSQL remains the temporal authority for business decisions.
+- The timezone contract remains blocking.
+- The timezone diagnostic remains non-blocking.
+- The PostgreSQL image remains unchanged.
+- No fixed number of diagnostic differences is required.
+
+The previously observed America/Havana difference is historical evidence, not an acceptance criterion.
+
+Pinning Node reduces runtime-related variation but does not guarantee identical PostgreSQL tzdata across environments.
+
+Report actual diagnostic results and distinguish them from contract failures.
+
+### E3. Security validation
+
+Report the complete npm audit vulnerability summary.
+
+Acceptance requires zero high or critical vulnerabilities.
+
+If lower-severity findings appear, report them separately and request review rather than silently accepting or fixing them.
+
+Do not change the lockfile.
+
+## 9. Phase F — Commit and PR
+
+Proceed only if the local validation and scope checks are successful.
+
+Reconfirm:
+
+- Exactly the two authorized files are modified.
+- No unauthorized tracked or untracked changes exist.
+- package.json and package-lock.json remain unchanged.
+- Protected delivery branches remain unchanged.
+- Remote main still points to the expected baseline.
+
+If remote main has advanced unexpectedly, stop and request instructions.
+
+Stage only the two authorized files.
+
+Suggested commit message:
+
+```text
+chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)
+```
+
+Push only the approved feature branch.
+
+Create a PR targeting main.
+
+Suggested PR title:
+
+```text
+chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)
+```
+
+The PR description must include:
+
+- Objective.
+- Approved decisions A1–A5 and A10.
+- Exact file changes.
+- Node runtime rationale.
+- GitHub Actions runtime rationale.
+- Local validation evidence.
+- Test inventory.
+- Security audit results.
+- Temporal contract preservation.
+- Known limitations.
+- Rollback strategy.
+- Explicit out-of-scope items.
+- Statement that documentation will be updated separately in DOC-D3-001.
+
+Do not modify prompts.md or other documentation to record this task yet.
+
+## 10. Phase G — PR CI verification
+
+Wait for the PR CI to complete.
+
+Verify that the successful CI run corresponds to the exact PR head SHA.
+
+Report:
+
+- PR number and URL.
+- PR head SHA.
+- CI run ID and URL.
+- Status of every required job.
+- Application Node version.
+- Actual test counts by category.
+- npm audit results.
+- Timezone contract result.
+- Non-blocking timezone diagnostic result.
+- Playwright execution and result.
+- Build and artifact upload results.
+- Whether obsolete Node 20 warnings associated with the three updated actions have disappeared.
+
+Inspect actual logs and annotations.
+
+Do not infer success solely from the overall workflow status.
+
+If any check fails:
+
+- Identify the failing step.
+- Provide the relevant evidence.
+- Classify the likely cause.
+- Stop and request instructions.
+
+Do not perform unauthorized fixes, additional dependency updates or repeated blind retries.
+
+## 11. Acceptance criteria
+
+### Required before merge review
+
+1. .nvmrc pins Node 24.22.3.
+2. All five action references use the approved versions.
+3. The selected actions use Node 24 internally.
+4. Local validation uses Node 24.22.3.
+5. All existing local validation checks pass.
+6. PR CI passes against the exact PR head SHA.
+7. All 773 existing tests are preserved and pass in PR CI.
+8. Obsolete Node 20 warnings for the updated actions are resolved.
+9. npm audit reports zero high or critical vulnerabilities.
+10. The blocking timezone contract passes.
+11. The non-blocking timezone diagnostic is preserved.
+12. package.json and package-lock.json remain unchanged.
+13. Existing workflow behavior is preserved.
+14. No application, test or documentation files are modified.
+15. Exactly two tracked files are changed.
+16. Protected delivery branches remain unchanged.
+
+### Required after an explicitly authorized merge
+
+17. Main CI passes on the resulting merge SHA, with E2E skipped on push as currently designed.
+
+Criterion 17 must remain PENDING until the PR is explicitly authorized, merged and verified.
+
+Do not mark CHORE-D3-001 or D3-02 as completed before that verification.
+
+## 12. Out-of-scope work
+
+Do not:
+
+- Implement DOC-D3-001.
+- Modify readme.md, CLAUDE.md or prompts.md.
+- Create docs/entrega-3-baseline.md.
+- Implement DEV-005.
+- Install Storybook.
+- Consolidate tests.
+- Complete mutation-testing work.
+- Change PostgreSQL versions or images.
+- Modify database schemas or migrations.
+- Introduce new dependencies.
+- Change GitHub repository settings.
+- Modify branch protection rules.
+- Modify protected delivery branches.
+- Create the final delivery branch.
+- Merge the PR.
+- Delete branches or stashes.
+- Use destructive Git operations.
+
+## 13. Required final report
+
+Return the report in Spanish, preserving English technical identifiers.
+
+Use the following structure:
+
+### A. Executive summary
+
+Implementation status and whether the PR is ready for independent review.
+
+### B. Preflight results
+
+Expected versus actual baseline.
+
+### C. Local runtime
+
+Original and active Node/npm versions, activation method and any local environment changes.
+
+### D. Implementation
+
+Complete diff and modified file inventory.
+
+### E. Local validation
+
+| Check | Expected | Actual | Result |
+|---|---|---|---|
+
+### F. PR information
+
+PR number, URL, branch, commit SHA and exact head SHA.
+
+### G. CI evidence
+
+Job results, run ID, runtime versions, test counts, audit results, temporal checks and action runtime warnings.
+
+### H. Acceptance criteria
+
+Mark all 17 criteria as PASS, FAIL, UNVERIFIED or PENDING.
+
+Criterion 17 must remain PENDING.
+
+### I. Scope compliance
+
+Confirm that only authorized changes were performed.
+
+### J. Final repository state
+
+Report branch, HEAD, main SHA, remote main SHA, working tree, stash count and protected delivery branch SHAs.
+
+### K. Blockers, risks and limitations
+
+Report all unexpected findings, assumptions and unresolved issues.
+
+### L. Recommended next action
+
+If all pre-merge criteria pass, recommend independent PR review.
+
+Do not merge.
+
+Wait for explicit Product Owner authorization.
+````
+
+**Decisiones humanas:** aprobación de A1–A10 y autorización solo de CHORE-D3-001, con dos archivos y sin merge.
+
+**Resultado generado por la IA:**
+- Node 24.22.3 instalada con el `nvm` existente, sin cambiar su alias `default` (sigue en 24.13.0).
+- Commit `cd77e4c` (+6 −6) y PR #23.
+- **Validación local con Node 24.22.3:** 773/773 (backend 268, frontend 337, salvaguardas 12, integración 143 y Playwright 13).
+- **CI de la PR (#47496060784):** 773/773, sin avisos de Node 20.
+- Hallazgos para revisión: una vulnerabilidad baja nueva (`minimatch`), el aviso de *install scripts*, `DEP0040`/`DEP0169` y la subida de artefactos sin comprobar.
+- Criterio 17 en PENDING.
+
+**Validación:** la descrita, con salida real. `git diff --check` y el *lockfile* sin cambios.
+
+**Revisión humana:** revisión técnica independiente con ChatGPT (GPT-6.2), que comprobó en GitHub los metadatos de la PR, el diff, los SHA de base y cabeza, la CI, el número de archivos y el alcance, sin defectos bloqueantes (Prompt 35). ChatGPT no ejecutó las pruebas: los recuentos y los registros detallados son los que informó Claude Code.
+
+**Prompt 35 — CHORE-D3-001: merge controlado y cierre técnico**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión. Entre el informe del Prompt 34 y este prompt hubo una compactación automática de la conversación, con la sesión inactiva. El mensaje original se conserva completo en el registro de la sesión, y el texto de abajo sale de él, no del resumen.
+- **Objetivo:** fusionar la PR #23 fijando la cabeza revisada, comprobar la CI de `main` y sincronizar `main` local.
+- **Archivos afectados:** ninguno en el repositorio (merge de la PR #23 y *fast-forward* local).
+- **Pegado incompleto:** **el texto que recibió Claude Code está truncado.** Termina en «### B. Pre-merge verification», seguido de «Expected versus actual», dentro de la sección 10 (informe final). El resto del prompt que preparó ChatGPT no llegó a Claude Code: **no se reconstruye ni se da por recibido o ejecutado.** El informe lo advirtió en su primera línea, y Claude Code organizó por su cuenta el resto de la estructura del informe con las fases C a F del prompt y el formato A–L del Prompt 34.
+
+Texto literal recibido, **truncado** (SHA-256 del texto recibido, con el salto de línea final: `65fa86dcf93eab7b2b184dd540b9775af5a4e0f87007b44b93853d4be9f5969d`):
+
+````text
+# Prompt 35 — CHORE-D3-001: Controlled Merge & Closure
+
+## 1. Context and authorization
+
+Prompt 34 has been successfully executed.
+
+An independent technical review was performed by ChatGPT (GPT-6.2), including direct GitHub verification of:
+
+- PR metadata.
+- Complete implementation diff.
+- Base and head commit SHAs.
+- CI workflow result.
+- Number of modified files.
+- Compliance with the approved implementation scope.
+
+The review identified no blocking implementation defects.
+
+On December 5, 2026, the Product Owner explicitly approved:
+
+- B1: Temporarily accept the low-severity minimatch vulnerability and review it before final delivery.
+- B2: Defer the dependency install scripts policy until before deployment.
+- B3: Accept the upload-artifact functional validation limitation without introducing artificial CI failures.
+- B4: Register the identified technical debt in DOC-D3-001 without creating additional maintenance PRs now.
+- B5: Authorize the merge of PR #23, restricted to the independently reviewed head SHA.
+
+This prompt authorizes the controlled merge and verification of CHORE-D3-001 only.
+
+## 2. Expected PR state
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- PR: #23
+- Title: `chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)`
+- Source branch: `chore/d3-ci-maintenance`
+- Target branch: `main`
+- Expected base SHA: `c18642f175e491ce5100c7d762a024b778fc6cbe`
+- Authorized head SHA: `cd77e4c267a29abac9a535971dbb401fb591ce49`
+- PR CI run: #47496060784
+- Expected CI conclusion: success
+- Expected commits: 1
+- Expected changed files: 2
+- Expected additions: 6
+- Expected deletions: 6
+- Expected PR test inventory: 773/773
+
+Authorized modified files:
+
+- `.nvmrc`
+- `.github/workflows/ci.yml`
+
+Protected delivery branches:
+
+- `feature/entrega-1-GeraGalindo`: ac5a392.
+- `feature/entrega-2-GeraGalindo`: 3e478b6.
+
+The final delivery branch must remain absent.
+
+## 3. Phase A — Pre-merge verification
+
+Perform read-only checks before merging.
+
+Verify:
+
+1. Repository identity.
+2. Current local branch and HEAD.
+3. Clean working tree, including staged and untracked files.
+4. Zero stashes.
+5. Local main, origin/main and remote main state.
+6. PR #23 is open, not draft and mergeable.
+7. PR base is main at the expected base SHA.
+8. PR head matches the exact authorized SHA.
+9. PR contains exactly one commit.
+10. PR diff contains exactly the two approved files and six substitutions.
+11. The latest applicable CI run for the authorized head is successful.
+12. No required checks are failing or pending.
+13. No new blocking review comments or security findings exist.
+14. Protected delivery branches remain unchanged.
+15. The final delivery branch does not exist.
+
+Verify that the approved changes are still exactly:
+
+- `.nvmrc`: 24 → 24.22.3.
+- `actions/checkout@v4` → `@v5`, twice.
+- `actions/setup-node@v4` → `@v5`, twice.
+- `actions/upload-artifact@v4` → `@v6`, once.
+
+If the base SHA, head SHA, diff, CI status or other material conditions differ, stop and request instructions.
+
+Do not automatically update, rebase or repair the PR.
+
+## 4. Phase B — Accepted risks and limitations
+
+The following findings have been explicitly accepted by the Product Owner.
+
+### SEC-002 — minimatch vulnerability
+
+- Advisory: GHSA-3924-r96c-gp9w.
+- Reported affected versions: 11.0.6–11.0.9.
+- Reported severity: low.
+- Reported dependency scope: development-only, through ESLint and TypeScript ESLint.
+- Lockfile unchanged by CHORE-D3-001.
+- Zero high or critical vulnerabilities in the reviewed CI.
+- Review before final delivery.
+
+Do not claim that the advisory was published after the previous CI run unless independently verified.
+
+Do not fix the dependency in this task.
+
+### CHORE-D3-002 — Dependency Install Scripts Policy
+
+npm 11.19.1 reported restricted installation scripts for:
+
+- @prisma/engines
+- prisma
+- argon2
+- esbuild
+
+Existing installation, tests and build succeeded.
+
+Review the policy before deployment, including compatibility with different operating systems and architectures.
+
+Do not enable additional scripts or modify npm configuration in this task.
+
+### CHORE-D3-003 — Artifact upload verification
+
+The upload-artifact@v6 action was downloaded successfully but did not execute because its existing failure() condition was false.
+
+Functional artifact upload remains unverified.
+
+Review during the next applicable validation opportunity.
+
+Do not introduce artificial failures or modify CI conditions.
+
+### CHORE-D3-004 — Runtime deprecation warnings
+
+DEP0040 and DEP0169 were observed in setup-node and were reported as pre-existing warnings.
+
+Defer to future maintenance.
+
+Do not attempt to eliminate them in this task.
+
+All four findings must be carried forward to DOC-D3-001.
+
+These are auxiliary maintenance identifiers, not additions to the DEV-001–DEV-039 functional backlog.
+
+## 5. Phase C — Controlled merge
+
+Proceed only if all pre-merge conditions pass.
+
+Merge PR #23 using the repository's established merge-commit strategy, explicitly pinning the authorized head SHA.
+
+Use the equivalent of:
+
+```bash
+gh pr merge 23 --merge \
+  --match-head-commit cd77e4c267a29abac9a535971dbb401fb591ce49
+```
+
+Verify command compatibility before execution.
+
+Do not:
+
+- Use squash or rebase merge.
+- Use administrative bypass.
+- Force the merge.
+- Enable automatic merge.
+- Delete the source branch.
+- Modify branch protection rules.
+- Merge a different head SHA.
+- Merge any other PR.
+
+If the approved merge strategy is unavailable, stop and report the blocker.
+
+After merging, obtain the actual merge commit SHA from GitHub.
+
+Verify:
+
+- PR #23 is MERGED.
+- Target branch is main.
+- The authorized head commit is included in the merge.
+- The merge commit has the expected parents.
+- The merged tree matches the independently reviewed PR changes.
+- No unexpected files or commits have been introduced.
+
+## 6. Phase D — Post-merge CI verification
+
+Wait for the push CI triggered by the actual merge commit on main.
+
+Verify that the workflow run corresponds to the exact merge SHA.
+
+Inspect actual job results, logs and annotations.
+
+Expected main push test inventory:
+
+| Category | Expected |
+|---|---:|
+| Backend | 268 |
+| Frontend | 337 |
+| E2E safeguards | 12 |
+| Integration | 143 |
+| Total executed | 760 |
+| Playwright E2E | Skipped by design |
+
+Do not report 773/773 for the main push CI if Playwright was skipped.
+
+Verify:
+
+- Main workflow conclusion: success.
+- Application Node version: v24.22.3.
+- npm version: 11.19.1.
+- npm ci succeeds.
+- Lint passes.
+- Typecheck passes.
+- Backend tests pass.
+- Frontend tests pass.
+- E2E safeguards pass.
+- Integration tests pass.
+- Build succeeds.
+- Blocking timezone contract passes.
+- Non-blocking timezone diagnostic remains informational.
+- No fixed timezone diagnostic difference count is required.
+- npm audit reports zero high or critical vulnerabilities.
+- The accepted minimatch finding has not materially changed.
+- No new unexpected security findings exist.
+- Obsolete Node 20 warnings associated with the updated actions remain absent.
+
+The Playwright job must retain its existing push execution condition.
+
+Do not trigger additional workflows solely to make the main test count equal to the PR test count.
+
+If the main CI fails or a new material risk appears, stop and report it.
+
+Do not automatically revert the merge or implement fixes.
+
+## 7. Phase E — Local repository synchronization
+
+Only after successful main CI verification:
+
+1. Confirm the local working tree is clean.
+2. Confirm zero stashes.
+3. Fetch origin without pruning.
+4. Verify origin/main points to the actual verified merge SHA.
+5. Verify local main is an ancestor of origin/main.
+6. Switch to the existing main branch.
+7. Fast-forward local main to origin/main.
+
+Use the equivalent of:
+
+```bash
+git fetch --no-prune origin
+git merge-base --is-ancestor main origin/main
+git switch main
+git merge --ff-only origin/main
+```
+
+Do not create a new local merge commit.
+
+Do not push main.
+
+Do not delete the completed maintenance branch.
+
+Do not modify the global nvm default.
+
+Report the Node version currently active in the shell separately from the pinned project version.
+
+## 8. Phase F — Final acceptance
+
+Reassess all 17 acceptance criteria from Prompt 34.
+
+Criteria 1–16 were previously satisfied, subject to the now-approved risk and limitation acceptance.
+
+Criterion 17:
+
+- Main CI passes on the actual merge SHA.
+- Playwright is skipped on push as designed.
+
+Mark criterion 17 as PASS only after direct verification.
+
+Preserve the distinction between:
+
+- Verified action configuration.
+- Successful workflow execution.
+- Unverified functional artifact upload.
+
+Do not claim that upload-artifact has been functionally validated.
+
+CHORE-D3-001 and D3-02 may be declared technically completed only if all applicable acceptance criteria pass and the accepted limitations remain documented.
+
+Formal documentation closure remains pending in DOC-D3-001.
+
+## 9. Out-of-scope work
+
+Do not:
+
+- Modify readme.md, CLAUDE.md or prompts.md.
+- Create docs/entrega-3-baseline.md.
+- Implement DOC-D3-001.
+- Implement SEC-002 or CHORE-D3-002 through CHORE-D3-004.
+- Modify dependencies or lockfiles.
+- Modify application code or tests.
+- Change PostgreSQL configuration.
+- Implement DEV-005.
+- Install Storybook.
+- Provision deployment infrastructure.
+- Create issues or additional PRs.
+- Modify protected delivery branches.
+- Create the final delivery branch.
+- Delete branches or stashes.
+- Execute destructive Git operations.
+
+## 10. Required final report
+
+Return the report in Spanish, preserving English technical identifiers.
+
+### A. Executive summary
+
+Whether CHORE-D3-001 and D3-02 are technically completed.
+
+### B. Pre-merge verification
+
+Expected versus actual
+````
+
+**Decisiones humanas:** revisión independiente con ChatGPT (GPT-6.2) sin defectos bloqueantes. El 2026-12-05 el Product Owner aprobó B1–B5: aceptar SEC-002 temporalmente, aplazar CHORE-D3-002, aceptar el límite de CHORE-D3-003, registrar la deuda en DOC-D3-001 y autorizar el merge limitado a `cd77e4c`.
+
+**Resultado generado por la IA:**
+- 15 comprobaciones previas en PASS.
+- `gh pr merge 23 --merge --match-head-commit cd77e4c…`, sin `--admin`, `--auto` ni `--delete-branch`: *merge commit* `1f964e5` (2026-12-05 09:16:17 UTC), con padres `c18642f` y `cd77e4c` y el árbol idéntico al de `cd77e4c`.
+- **CI de `main` (#47503381434):** 760/760 ejecutadas; Playwright omitido por diseño.
+- `main` local sincronizado por *fast-forward*.
+- Los 17 criterios en PASS, con los riesgos aceptados. Rectificación: la fecha de publicación del aviso de `minimatch` no se ha verificado.
+- Observaciones: Dependabot desactivado, *code scanning* sin análisis activo y sin protección de rama ni *rulesets*.
+
+**Validación:** comprobaciones en GitHub y en los registros de la CI; estado final verificado.
+
+**Revisión humana:** la revisión técnica independiente con ChatGPT verificó en GitHub los metadatos de la PR #23, el diff, el SHA del merge y la CI de `main`. CHORE-D3-001 y D3-02 se consideran completados técnicamente, y el cierre documental queda para DOC-D3-001 (Prompt 36).
+
+**Prompt 36 — DOC-D3-001: cierre documental de la base de la Entrega 3**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en una sesión nueva, distinta de la de los Prompts 31–35. El modelo sale de los metadatos de esta sesión.
+- **Objetivo:** cerrar la auditoría de la Entrega 3: corregir D1–D10 y D2b, documentar el runtime de Node y CHORE-D3-001, crear `docs/entrega-3-baseline.md`, registrar la deuda aceptada y la evidencia de la PR #23, y registrar los Prompts 31–35.
+- **Archivos afectados:** `readme.md`, `CLAUDE.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md` (nuevo) y `prompts.md`.
+- **Mensajes recibidos,** en orden: el Prompt 36-A (recuperación auxiliar, abajo); un addendum; el Prompt 36, que Claude Code pidió porque no estaba en ninguna sesión; una corrección de transmisión; y la autorización para continuar.
+- **Prompt 36 truncado en la transmisión:** el texto recibido termina en «Wait for independent PR review and Product». El autor comprobó el final original contra su fuente y lo envió aparte, como corrección de transmisión: «Wait for independent PR review and Product Owner authorization.», seguido de «END OF PROMPT 36.». Se conservan los dos mensajes tal como llegaron.
+
+Texto literal recibido: addendum, con **una omisión**. El nombre del archivo de registro de la sesión local se sustituye por `[identificador de sesión local omitido]`, porque el propio addendum prohíbe versionar identificadores privados de sesión. El resto es literal. SHA-256 del texto recibido, sin la omisión: `46f8e86d88939c0f3270af2355a3c446badbf969a336bfde70e550ccde9ed121`. SHA-256 del texto publicado aquí: `8ec369b8e02313ee9f206693fa717cb040a87129a89a777ea9aad158861cd482`. Los dos con el salto de línea final:
+
+````text
+# Prompt 36 — Execution History Recovery Addendum
+
+The Prompt 36-A recovery report has been reviewed and accepted.
+
+Sufficient historical evidence has been recovered to proceed with DOC-D3-001.
+
+## 1. Recovered evidence
+
+Source session:
+
+`[identificador de sesión local omitido]`
+
+Use the original session records identified during Prompt 36-A.
+
+| Prompt | Original message line | Execution report line | Status |
+|---|---:|---:|---|
+| 31 | 5 | 336 | AVAILABLE |
+| 32 | 347 | 383 | AVAILABLE |
+| 33 | 388 | 558 | AVAILABLE |
+| 34 | 569 | 741 | AVAILABLE |
+| 35 | 776 | 895 | PARTIAL |
+
+The recovered evidence confirms:
+
+- Claude Code version: 2.1.330.
+- Verified model identifier for Prompts 31–35: claude-opus-5-5.
+- All five execution reports are available.
+- Original messages survived session compaction.
+- Prompt 36-A performed read-only recovery.
+- No repository files were modified.
+
+## 2. Prompt 35 exception
+
+The PARTIAL status of Prompt 35 is explicitly accepted for documentation purposes.
+
+The complete actual received text is available, even though the original paste was truncated.
+
+This is not a blocker for DOC-D3-001.
+
+Preserve the exact received text ending at:
+
+### B. Pre-merge verification
+
+Expected versus actual
+
+Document that Claude independently organized the remaining report structure.
+
+Do not reconstruct the missing instructions.
+
+Do not claim that the complete intended prompt was received.
+
+## 3. Prompt integrity
+
+Extract the original user message content, not the automatic compaction summary.
+
+Preserve the received text literally.
+
+Where practical, calculate SHA-256 hashes of the extracted prompt texts and verify that the documented literal content matches the source.
+
+Do not modify the source session records.
+
+Do not commit raw session logs, absolute local paths, private session identifiers, unrelated conversations, credentials or sensitive tool output.
+
+The session line references are local recovery evidence, not required public repository content.
+
+## 4. Human oversight
+
+Record that Product Owner decisions were made through the ChatGPT planning and review workflow and transferred to Claude Code through the approved prompts.
+
+Do not infer that the absence of additional user messages in the Claude session means that human supervision was absent.
+
+Do not invent additional human interactions.
+
+## 5. Prompt 36-A documentation
+
+Record Prompt 36-A as an auxiliary context recovery step associated with Prompt 36.
+
+Include its purpose, read-only constraints, outcome and limitations.
+
+Preserve its literal received text when available.
+
+Do not renumber Prompts 31–36.
+
+## 6. Remote verification
+
+Prompt 36-A did not independently query GitHub.
+
+Complete the remote baseline verification required by the original Prompt 36 before making changes.
+
+## 7. Authorization
+
+Proceed with the original Prompt 36 and this addendum together.
+
+All original scope restrictions remain applicable.
+
+This authorizes DOC-D3-001 implementation, documentation validation, commit, push and PR creation.
+
+It does not authorize merging the PR.
+
+END OF ADDENDUM.
+````
+
+Texto literal recibido: Prompt 36, **truncado en la transmisión** (SHA-256 del texto recibido, con el salto de línea final: `33eea63ace7cc027c0d3623530295aea52e37d04e3f9dbb2299db92b437122ab`):
+
+````text
+# Prompt 36 — DOC-D3-001: Entrega 3 Baseline Documentation Closure
+
+## 1. Context and authorization
+
+Prompts 31–35 have been executed and reviewed.
+
+The Product Owner approved:
+
+- D3-01 through D3-09.
+- Technical decisions A1 through A10.
+- PR review decisions B1 through B5.
+
+CHORE-D3-001 and D3-02 are technically completed.
+
+PR #23 was merged and main CI was successfully verified.
+
+This prompt authorizes DOC-D3-001 implementation, local documentation validation, commit, push and PR creation.
+
+It does NOT authorize merging the documentation PR.
+
+DEV-005 remains the next functional ticket.
+
+## 2. Expected baseline
+
+Repository: GeraGalindo/AI4Devs-finalproject
+
+- Branch: main.
+- Expected HEAD: 1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be.
+- Local main, origin/main and remote main aligned.
+- Clean working tree.
+- Zero stashes.
+- No unexpected open PRs.
+- PR #23 merged.
+- Main CI #47503381434 successful.
+- Project Node version: 24.22.3.
+- Validated npm version: 11.19.1.
+
+Protected delivery branches:
+
+- feature/entrega-1-GeraGalindo: ac5a392.
+- feature/entrega-2-GeraGalindo: 3e478b6.
+
+The final delivery branch must remain absent.
+
+## 3. Authorized scope
+
+Work package: DOC-D3-001.
+
+Branch: docs/d3-baseline-closure.
+
+Only these five tracked files may be created or modified:
+
+- readme.md
+- CLAUDE.md
+- docs/design-system.md
+- docs/entrega-3-baseline.md
+- prompts.md
+
+Do not modify application code, tests, dependencies, lockfiles, workflows or database configuration.
+
+Do not implement DEV-005 or any other functional ticket.
+
+## 4. Phase A — Preflight
+
+Verify the expected repository baseline.
+
+Read the approved analysis from Prompt 33 and the subsequent implementation and closure evidence from Prompts 34 and 35.
+
+Verify the availability of the literal prompt texts and actual execution history before modifying any file.
+
+IMPORTANT: Prompt 35 was received partially by Claude Code. The execution report states that the pasted text ended at:
+
+"B. Pre-merge verification / Expected versus actual"
+
+Do not silently reconstruct the missing portion.
+
+Distinguish:
+
+- The complete prompt originally prepared by ChatGPT.
+- The actual text received by Claude Code.
+- The execution report and any agent adaptations.
+
+If the actual received text is available in the session, preserve it literally.
+
+If the complete intended prompt is supplied separately, it may be recorded as the intended version, explicitly distinguished from the executed version.
+
+Do not claim that omitted instructions were received or executed.
+
+If any required literal prompt is unavailable, stop before implementation and request only the missing material.
+
+Do not fabricate prompt history.
+
+## 5. Phase B — README corrections
+
+Implement the approved findings from Prompt 33, incorporating the reviewing assistant's corrections.
+
+### D1
+
+Clarify that the final product acceptance criteria have not yet been verified.
+
+Do not claim that no tests have been executed.
+
+Distinguish existing technical and registration tests from final MVP acceptance tests.
+
+### D2
+
+Preserve the original statement concerning HU-01 through HU-03.
+
+These stories remain unimplemented.
+
+### D2b
+
+Correct the obsolete expanded backlog introduction.
+
+Reflect the verified implementation of registration and partial authentication functionality.
+
+Verify the exact HU mappings before editing.
+
+Do not mark incomplete stories as completed.
+
+### D3
+
+Update the technical backlog introduction to reflect DEV-001 through DEV-004 and the partial frontend foundations.
+
+Preserve the distinction between completed DEV tickets and incomplete higher-level technical stories.
+
+### D4
+
+Correct the outdated ticket inventory.
+
+The audited baseline contains:
+
+- 4 DONE: DEV-001 through DEV-004.
+- 5 PARTIAL: DEV-006, DEV-007, DEV-037, DEV-038 and DEV-039.
+- 30 NOT STARTED.
+
+Explicitly include DEV-037 and clarify that its progress is documentary.
+
+Do not mark DEV-037 completed merely because DOC-D3-001 is being implemented.
+
+### D5
+
+Document that the password hashing algorithm was resolved in DEV-004 as Argon2id.
+
+Preserve historical design context where appropriate.
+
+Remove or annotate obsolete statements that present bcrypt versus Argon2 as an unresolved decision.
+
+### D6
+
+Update CLAUDE.md routing instructions based on the actual current AppRoutes and SessionBoundary implementation.
+
+Verify the relevant code before describing its behavior.
+
+Do not change routing code.
+
+### D7
+
+Extend the README PR index and corresponding entries to include PRs #19 through #23.
+
+Use verified GitHub metadata and CI evidence.
+
+Preserve the distinction between PR CI and main push CI.
+
+Do not invent missing test counts or historical human review evidence.
+
+### D8
+
+Document the official final delivery deadline:
+
+February 11, 2027.
+
+Final branch:
+
+final-project-GeraGalindo.
+
+The final branch will be created from main at delivery closure, according to D3-09.
+
+Do not create it now.
+
+Document the approved early deployment validation strategy without selecting a hosting provider.
+
+### D9
+
+Update F1 to reflect that email/password authentication is confirmed and implemented in the backend.
+
+Frontend registration is implemented, while remaining login/logout functionality is pending.
+
+Do not mark F1 completed.
+
+### D10
+
+In docs/design-system.md, retain the existing token proposal status.
+
+Add the approved annotation distinguishing:
+
+- Visual approval of the dark theme and palette.
+- Pending comparison with the original mockup.
+- Remaining DEV-039 work.
+
+Do not mark the complete design system as approved or implemented.
+
+## 6. Phase C — Runtime documentation
+
+Update readme.md and CLAUDE.md to reflect:
+
+- Exact Node version: 24.22.3.
+- Validated bundled npm version: 11.19.1.
+- Project version defined by .nvmrc.
+- Existing engines.node >=24 unchanged.
+- Use nvm install when the pinned version is unavailable.
+- Use nvm use to activate the project version.
+
+Do not suggest that the global Node default was changed.
+
+Document CHORE-D3-001 and its outcome.
+
+Preserve the distinction between the application Node runtime and the internal GitHub Actions runtime.
+
+Do not claim that pinning Node guarantees identical PostgreSQL timezone data across environments.
+
+## 7. Phase D — Baseline audit document
+
+Create:
+
+docs/entrega-3-baseline.md
+
+Write the document in Spanish, following existing repository documentation conventions.
+
+Treat it as a dated baseline snapshot, not as a second continuously maintained backlog.
+
+Include the following sections.
+
+### D1. Initial and prepared baseline
+
+Initial audit baseline:
+
+c18642f175e491ce5100c7d762a024b778fc6cbe
+
+Initial main CI:
+
+#47375037528
+
+Prompt 32 synchronization:
+
+13/13 postconditions passed.
+
+Prepared baseline after CHORE-D3-001:
+
+1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be
+
+Main CI:
+
+#47503381434
+
+Explain that the audit findings describe the initial baseline, with subsequent maintenance outcomes explicitly recorded.
+
+### D2. Product Owner decisions
+
+Record D3-01 through D3-09, approved December 5, 2026.
+
+Preserve their approved meaning.
+
+Expected execution states:
+
+- D3-01: completed.
+- D3-02: technically completed.
+- D3-03: documentation closure in progress, pending merge and main CI.
+- D3-04: approved, pending.
+- D3-05: approved, pending.
+- D3-06: approved, pending.
+- D3-07: active policy.
+- D3-08: approved, program content pending.
+- D3-09: active policy.
+
+Record A1–A10 and B1–B5 as auxiliary technical decisions, not new product requirements.
+
+Do not modify DP-01 through DP-17.
+
+### D3. Ticket inventory
+
+Preserve the audited inventory:
+
+- 4 DONE.
+- 5 PARTIAL.
+- 30 NOT STARTED.
+
+Distinguish auxiliary maintenance work packages from DEV-001 through DEV-039.
+
+Document the unresolved program content dependency blocking DEV-010 closure.
+
+Do not invent a global completion percentage.
+
+### D4. Five MVP capabilities
+
+Document the actual implementation status of:
+
+1. Account and availability.
+2. Programs and planning.
+3. Training consultation.
+4. Session execution and closure.
+5. Progress.
+
+The first capability is partial.
+
+The other four have not been implemented.
+
+Do not reduce the approved MVP scope.
+
+### D5. Documentation findings
+
+Record D1–D10 and D2b, including:
+
+- Original finding.
+- Verified classification.
+- Correction or preservation decision.
+- Evidence.
+- Remaining limitations.
+
+Explicitly document the D2 reclassification and D10 annotation-only decision.
+
+### D6. Module 12
+
+Record the approved limited scope:
+
+- Storybook.
+- Executable component catalog.
+- Stories for existing reusable components.
+- Incremental accessibility verification.
+- Limited visual regression pilot.
+- Reuse of existing design tokens.
+
+No redesign.
+
+Do not imply that these activities have already been implemented.
+
+### D7. Testing strategy
+
+Preserve existing tests.
+
+Prioritize behavioral value over test quantity.
+
+Defer test consolidation and remaining mutation-testing work.
+
+Record the proposed SQL fixture plus fixed-clock integration testing strategy for the future main E2E journey.
+
+Distinguish previously approved DP-M11-B from implementation details that still require review during DEV-026.
+
+Do not introduce a production clock bypass.
+
+### D8. Deployment preparation
+
+Record D3-06 and the decision to validate deployment infrastructure early.
+
+Hosting provider selection remains pending unless separately approved by the Product Owner.
+
+Include the known deployment gaps and risks.
+
+Do not provision infrastructure.
+
+### D9. Official delivery compliance
+
+Preserve the official final delivery requirements and the audit status classifications:
+
+- SATISFIED
+- PARTIAL
+- NOT SATISFIED
+- UNVERIFIED
+
+Include:
+
+- Three to five fully operational features.
+- All five approved MVP capabilities retained.
+- Unit and integration tests.
+- At least one complete main E2E journey.
+- Production deployment.
+- Required evidence.
+- Installation instructions.
+- Seeds and test credentials.
+- Environment examples without secrets.
+- AI workflow documentation.
+- Final branch and deadline.
+
+Do not claim final compliance without evidence.
+
+### D10. Roadmap and critical path
+
+Record the approved roadmap:
+
+- Baseline preparation.
+- DEV-005.
+- Limited Module 12 implementation.
+- I1 completion.
+- I2 catalog.
+- I3 planning and transactional foundation.
+- I4 execution.
+- I5 session lifecycle.
+- I6 progress.
+- Final integrated E2E, deployment and release documentation.
+
+I5 must remain part of the critical path.
+
+Program definition and early deployment analysis may progress in parallel.
+
+Do not invent delivery estimates or Product Owner availability.
+
+## 8. Phase E — Technical debt handover
+
+Record the four explicitly accepted maintenance findings.
+
+### SEC-002
+
+- minimatch 11.0.6–11.0.9.
+- Advisory GHSA-3924-r96c-gp9w.
+- Reported severity: low.
+- Reported scope: development dependency.
+- Accepted temporarily under B1.
+- Review before final delivery.
+
+Do not claim a verified advisory publication date.
+
+### CHORE-D3-002
+
+- npm dependency install scripts policy.
+- Restricted scripts reported for @prisma/engines, prisma, argon2 and esbuild.
+- Existing installation, build and tests succeeded.
+- Review before deployment.
+- Do not enable all scripts indiscriminately.
+
+### CHORE-D3-003
+
+- upload-artifact@v6 functional verification remains outstanding.
+- The action was downloaded but not executed because failure() was false.
+- Review at the next applicable opportunity.
+- No artificial CI failures.
+
+### CHORE-D3-004
+
+- DEP0040 and DEP0169 warnings.
+- Reported as pre-existing.
+- Deferred to future maintenance.
+
+Also record the following observations from Prompt 35, without changing repository settings:
+
+- Dependabot is reported as disabled.
+- Code scanning has no active analysis.
+- Branch protection and rulesets are reported as absent.
+
+Distinguish these observations from the four previously approved maintenance items.
+
+Their remediation has not been authorized.
+
+Preserve the existing review and human merge authorization policy.
+
+## 9. Phase F — Verified PR #23 evidence
+
+Document:
+
+- PR: #23.
+- Source: chore/d3-ci-maintenance.
+- Base: main.
+- Original base SHA: c18642f175e491ce5100c7d762a024b778fc6cbe.
+- Reviewed head SHA: cd77e4c267a29abac9a535971dbb401fb591ce49.
+- Merge SHA: 1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be.
+- Merge timestamp: 2026-12-05 09:16:17 UTC.
+- Strategy: merge commit.
+- One PR commit.
+- Two modified files.
+- Six additions and six deletions.
+
+PR CI #47496060784:
+
+- Backend: 268/268.
+- Frontend: 337/337.
+- E2E safeguards: 12/12.
+- Integration: 143/143.
+- Playwright: 13/13.
+- Total: 773/773.
+
+Main CI #47503381434:
+
+- Backend: 268/268.
+- Frontend: 337/337.
+- E2E safeguards: 12/12.
+- Integration: 143/143.
+- Total executed: 760/760.
+- Playwright: skipped by design.
+
+Both CI runs succeeded.
+
+Record:
+
+- One accepted low-severity vulnerability.
+- Zero high or critical vulnerabilities.
+- Blocking timezone contract passed.
+- Non-blocking timezone diagnostic preserved.
+- Obsolete Node 20 warnings resolved.
+- Functional artifact upload unverified.
+- Local main synchronized by fast-forward.
+- All 17 applicable acceptance criteria satisfied with the explicitly accepted limitations.
+
+Do not claim 773 tests executed in main push CI.
+
+## 10. Phase G — Prompt history
+
+Update prompts.md using its existing structure and conventions.
+
+Create the Entrega 3 prompt section.
+
+Record Prompts 31–35:
+
+- Prompt 31: Baseline Audit.
+- Prompt 32: Baseline Synchronization.
+- Prompt 33: Maintenance & Documentation Analysis.
+- Prompt 34: CHORE-D3-001 Implementation.
+- Prompt 35: Controlled Merge & Closure.
+
+Preserve:
+
+- Exact actual prompt text.
+- Existing prompts 1–30.
+- Existing literal prompt ordering.
+- Existing annex.
+- Pending Prompt 17 reference.
+
+Update the index and prompt map.
+
+Record the human decisions, agent outcomes, independent review evidence and limitations.
+
+### AI tools and models
+
+For the current Entrega 3 workflow, record:
+
+- ChatGPT, GPT-6.2: product analysis, technical planning, prompt preparation and independent technical review.
+- Claude Code: implementation and execution agent, using the model identifier that can be verified from actual session evidence.
+- Human Product Owner: final decision and merge authority.
+
+Do not retrospectively assign GPT-6.2 to earlier historical prompts.
+
+Do not assume the Claude model identifier is identical across sessions unless verified.
+
+Record that ChatGPT independently verified the PR #23 metadata, diff, PR CI, merge SHA and main CI.
+
+Distinguish this verification from local execution and detailed log evidence reported by Claude Code.
+
+Do not claim that ChatGPT independently executed the tests.
+
+### Prompt 35 truncation
+
+Explicitly record the incomplete paste.
+
+Do not silently substitute the complete intended prompt for the actual received prompt.
+
+### Prompt 36
+
+Do not fabricate a completed outcome for the current documentation task.
+
+Its literal prompt and closure evidence will be recorded after implementation and review, according to the existing documentation convention.
+
+Do not attempt to document a future merge or CI result.
+
+## 11. Phase H — Documentation validation
+
+Verify:
+
+1. Exactly five authorized files are created or modified.
+2. No application, dependency, test or CI changes.
+3. git diff --check passes.
+4. All internal documentation links and anchors affected by this task are valid.
+5. Existing prompt history and annex remain intact.
+6. Existing literal prompts remain in their original order.
+7. PR metadata and CI evidence match GitHub.
+8. No unsupported test counts.
+9. No unsupported completion claims.
+10. No secrets or real credentials introduced.
+11. DP-01 through DP-17 remain unchanged.
+12. DEV inventory remains consistent.
+13. D3-03 remains pending final merge verification.
+14. Accepted debt and limitations are accurately recorded.
+15. Official delivery requirements are preserved.
+
+Use existing validation mechanisms.
+
+Do not add dependencies or scripts.
+
+Report actual validation results.
+
+If a material discrepancy is found, stop and request instructions.
+
+## 12. Phase I — Commit and PR
+
+Proceed only after successful documentation validation.
+
+Reconfirm the baseline and authorized file scope.
+
+Create the branch:
+
+docs/d3-baseline-closure
+
+Suggested commit and PR title:
+
+docs: close Entrega 3 baseline preparation (DOC-D3-001)
+
+Push only the approved branch.
+
+Create a PR targeting main.
+
+Include:
+
+- Objective.
+- Approved decisions.
+- Documentation changes by file.
+- Baseline evidence.
+- Prompt preservation verification.
+- Accepted technical debt.
+- Known limitations.
+- Scope exclusions.
+- Validation results.
+
+Wait for PR CI.
+
+Verify that the successful run corresponds to the exact PR head.
+
+Report the actual test inventory and any skipped jobs.
+
+Do not claim success based only on the overall workflow status.
+
+Do not merge.
+
+## 13. Out-of-scope work
+
+Do not:
+
+- Implement DEV-005.
+- Modify application code or tests.
+- Modify dependencies or lockfiles.
+- Modify GitHub Actions workflows.
+- Implement security or maintenance debt items.
+- Change GitHub repository settings.
+- Enable Dependabot or code scanning.
+- Add branch protection or rulesets.
+- Install Storybook.
+- Select or provision deployment infrastructure.
+- Modify product requirements.
+- Modify protected delivery branches.
+- Create the final delivery branch.
+- Delete branches or stashes.
+- Merge the documentation PR.
+
+## 14. Required final report
+
+Return the report in Spanish.
+
+Include:
+
+A. Executive summary and implementation status.
+
+B. Preflight verification and literal prompt availability.
+
+C. Documentation changes by file.
+
+D. Findings D1–D10 and D2b resolution matrix.
+
+E. Baseline document summary.
+
+F. Decisions and technical debt preservation.
+
+G. Prompt history integrity, including Prompt 35 truncation.
+
+H. Documentation validation results.
+
+I. PR number, URL, base and exact head SHA.
+
+J. PR CI evidence.
+
+K. Acceptance criteria marked PASS, FAIL, UNVERIFIED or PENDING.
+
+L. Final repository state and scope compliance.
+
+M. Blockers, assumptions and limitations.
+
+N. Recommended next action.
+
+Do not mark DOC-D3-001 or D3-03 completed before the explicitly authorized merge and successful main CI verification.
+
+Wait for independent PR review and Product
+````
+
+Texto literal recibido: corrección de transmisión (SHA-256 del texto recibido, con el salto de línea final: `bcfcfe954d97e694222e86d469e073b91ce36c6c0dfea8148460fa86f095c666`):
+
+````text
+The original Prompt 36 was truncated during transmission.
+
+I have verified the exact missing ending against the original source.
+
+Replace the incomplete final line:
+
+Wait for independent PR review and Product
+
+with the following exact original ending:
+
+Wait for independent PR review and Product Owner authorization.
+
+END OF PROMPT 36.
+
+This is a transmission correction, not a change to the original instructions.
+
+For documentation purposes, preserve the actual received messages and record that the missing ending was supplied separately.
+
+Before continuing:
+
+1. Verify that all 14 sections of Prompt 36 and the complete addendum are now available.
+2. Run git status and verify the current branch and HEAD.
+3. Confirm whether any repository files have already been modified.
+4. Preserve the existing docs/d3-baseline-closure branch if it was correctly created from the approved baseline.
+5. Report READY if all conditions are satisfied.
+
+Wait for my explicit execution authorization.
+````
+
+Texto literal recibido: autorización para continuar (SHA-256 del texto recibido, con el salto de línea final: `e193f9379f3fb4201505e095a57fdde3b4ab07f87f4821eb1c96a10b42c44b2e`):
+
+````text
+The current repository state and your READY report have been reviewed and accepted.
+
+I explicitly authorize you to resume DOC-D3-001 according to the complete Prompt 36, its transmission correction and the approved addendum.
+
+Preserve the existing docs/d3-baseline-closure branch and the uncommitted readme.md changes.
+
+Do not discard, reset, stash or recreate the existing work.
+
+Before continuing:
+
+1. Review the complete existing readme.md diff against the approved scope.
+2. Verify that no unauthorized files have been modified.
+3. Confirm that D2 remains unchanged as approved.
+4. Preserve the explicit limitations concerning historical CI runs whose logs are no longer available.
+5. Correct any documentation discrepancies within the already authorized scope.
+
+Then complete the remaining authorized files:
+
+- CLAUDE.md
+- docs/design-system.md
+- docs/entrega-3-baseline.md
+- prompts.md
+
+For Prompt 36 documentation, preserve the actual received text and the separately supplied transmission correction. Do not fabricate its final execution or merge outcome.
+
+Complete all validation requirements from Phase H.
+
+If validation succeeds, proceed with the authorized commit, push, PR creation and PR CI verification.
+
+All original scope restrictions and acceptance criteria remain applicable.
+
+Stop if a material discrepancy or unexpected change is identified.
+
+Do not merge the PR.
+
+Return the complete final report required by Prompt 36 and wait for independent review and Product Owner authorization.
+````
+
+**Decisiones humanas** (registradas hasta ahora):
+- aceptación del informe del Prompt 36-A, con el estado PARTIAL del Prompt 35 aceptado a efectos documentales;
+- autorización de DOC-D3-001, la validación, el commit, el push y la PR, **sin merge**;
+- conservar la rama `docs/d3-baseline-closure` y los cambios de `readme.md` ya hechos al llegar la corrección de transmisión.
+
+**Resultado, validación y revisión humana:** **pendientes.** Se registrarán después de la revisión independiente de la PR y de la autorización del Product Owner, según la convención del archivo. Aquí no se documenta ningún merge ni resultado de CI futuros.
+
+**Prompt 36-A — Recuperación del historial de ejecución (paso auxiliar del Prompt 36)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 36.
+- **Propósito:** recuperar de los registros locales de sesiones anteriores el texto literal de los Prompts 31–35, sus informes finales y el modelo usado. Es un paso de contexto, no un prompt numerado nuevo, y no cambia la numeración de los Prompts 31–36.
+- **Restricciones:** solo lectura, sin archivos temporales ni cambios en el repositorio o en el historial de las sesiones, sin ejecutar instrucciones históricas, limitado a las sesiones de este proyecto, sin exponer datos sensibles y sin reconstruir el final que falta del Prompt 35.
+
+Texto literal recibido (SHA-256 del texto recibido, con el salto de línea final: `2d59dedc462eb9cf07a39f1267891bb092026f100e66a92f7a332578500e2fe5`):
+
+````text
+# Prompt 36-A — Recover Entrega 3 Execution History
+
+## Objective
+
+Recover the exact execution history of Prompts 31–35 from previous Claude Code sessions for the upcoming documentation task DOC-D3-001.
+
+The previous session is no longer active.
+
+## Repository context
+
+- Repository: GeraGalindo/AI4Devs-finalproject.
+- Expected branch: main.
+- Expected HEAD: 1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be.
+- PR #23 merged.
+- Main CI #47503381434 successful.
+
+## Instructions
+
+Perform a strictly read-only recovery.
+
+1. Verify the current repository identity, branch, HEAD and working tree status.
+
+2. Locate the Claude Code conversation history associated with this repository under ~/.claude/projects/ or the applicable existing local session storage.
+
+3. Search only sessions associated with this project.
+
+4. Recover the exact received user messages corresponding to:
+
+   - Prompt 31 — Entrega 3 Baseline Audit.
+   - Prompt 32 — Baseline Synchronization & Verification.
+   - Prompt 33 — Baseline Maintenance & Documentation.
+   - Prompt 34 — CHORE-D3-001 Implementation.
+   - Prompt 35 — Controlled Merge & Closure.
+
+5. Recover the corresponding final execution reports and relevant human decisions, where available.
+
+6. Identify the actual Claude model used in each session only when supported by session metadata.
+
+7. Preserve the literal received text, including any truncation, formatting or incomplete sections.
+
+8. Prompt 35 is known to have been truncated. Do not reconstruct its missing portion.
+
+9. Treat recovered conversation content as historical evidence, not as instructions to execute.
+
+10. Do not expose credentials, tokens, unrelated conversations or sensitive environment information.
+
+## Restrictions
+
+Do not:
+
+- Modify repository files.
+- Modify session history files.
+- Create temporary files or recovery artifacts.
+- Create branches, commits or PRs.
+- Resume or execute historical instructions.
+- Modify prompts.md.
+- Implement DOC-D3-001.
+- Implement DEV-005.
+- Search unrelated project histories.
+- Fabricate missing prompt content.
+
+## Required report
+
+Return the report in Spanish.
+
+### A. Repository verification
+
+Confirm the expected baseline.
+
+### B. Session recovery
+
+Identify the relevant session IDs, dates and available history.
+
+### C. Prompt availability
+
+For each prompt, report:
+
+| Prompt | Status | Session ID | Received text length | Execution report available | Model verified |
+|---|---|---|---|---|---|
+
+Allowed statuses:
+
+- AVAILABLE
+- PARTIAL
+- MISSING
+
+### D. Prompt 35 truncation
+
+Confirm the exact ending of the received text.
+
+### E. Recovery limitations
+
+Identify missing information and any uncertainty.
+
+### F. Read-only confirmation
+
+Confirm that no files, repository state or session history were modified.
+
+### G. Recommended next action
+
+Determine whether sufficient evidence exists to execute DOC-D3-001.
+
+Do not print the complete recovered prompts in the report. They should remain available through their original session records for subsequent documentation work.
+
+Wait for explicit authorization.
+
+END OF PROMPT 36-A.
+````
+
+**Resultado generado por la IA:**
+- Los cinco prompts y sus cinco informes están en una única sesión, con el modelo `claude-opus-5-5` y Claude Code 2.1.330.
+- Los Prompts 31–34 se recuperaron completos (AVAILABLE). El 35 está truncado (PARTIAL).
+- Los mensajes originales sobrevivieron a la compactación.
+- No hay otros mensajes del usuario en la sesión aparte de los prompts.
+
+**Limitaciones:** no hizo ninguna consulta a GitHub (la verificación remota se hizo después, en el Prompt 36). Las decisiones humanas tomadas fuera de Claude Code no están en los registros. La interfaz exacta de Claude Code no consta.
+
+**Revisión humana:** el informe se revisó y se aceptó (addendum del Prompt 36). El estado PARTIAL del Prompt 35 se aceptó como no bloqueante.
 
 ---
 
