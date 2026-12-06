@@ -53,12 +53,23 @@ test('GET /diagnostics runs in the browser with the strict CSP and no violations
 
 test('GET /today falls back to the SPA and ends at /signup with only the expected 401', async ({ page }) => {
   const problems = await watchPage(page, [ME_UNAUTHENTICATED]);
+  // QA-D3-001: peticiones *iniciadas*, no solo respuestas recibidas. Un GET /api/auth/me abortado
+  // antes de las cabeceras no deja respuesta, pero sí petición. Se registra antes de navegar.
+  const meRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.method() === 'GET' && new URL(request.url()).pathname === '/api/auth/me') meRequests.push(request.url());
+  });
   await page.goto('/today');
 
   await expect(page).toHaveURL(/\/signup$/);
   await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
   // Los estilos de los componentes (DEV-039) llegan en la hoja de estilos del build.
   await expect(page.getByRole('button', { name: 'Create account' })).toHaveCSS('min-height', '44px');
+  // La pantalla de registro solo aparece cuando la consulta de la sesión ha terminado con 401: las
+  // peticiones de la carga inicial (también la de más que lanzaría StrictMode con un bundle de
+  // desarrollo, que sale antes de esa respuesta) ya se han iniciado. Con el build de producción
+  // tiene que haber exactamente una.
+  expect(meRequests, 'initial GET /api/auth/me requests').toHaveLength(1);
   expect(problems.responses()).toEqual([ME_UNAUTHENTICATED]);
   await problems.expectNoUnexpectedProblems();
 });

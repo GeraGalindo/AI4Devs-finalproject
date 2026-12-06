@@ -62,9 +62,13 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      // Build real servido por Express (mismo origen). NODE_ENV=development: sin HSTS ni
-      // upgrade-insecure-requests, porque es http://localhost; la CSP es la misma que en producción.
-      command: 'npm run build && node --env-file-if-exists=backend/.env backend/dist/server.js',
+      // Build real servido por Express (mismo origen). Dos entornos separados (QA-D3-001):
+      // - el build se ejecuta con NODE_ENV=production, para que Vite genere el bundle de
+      //   producción de React (si hereda `development`, StrictMode repite los efectos y la SPA
+      //   lanza un GET /api/auth/me de más, abortado);
+      // - el servidor Express sigue con NODE_ENV=development (de `env`): sin HSTS ni
+      //   upgrade-insecure-requests, porque es http://localhost; la CSP es la misma que en producción.
+      command: 'NODE_ENV=production npm run build && node --env-file-if-exists=backend/.env backend/dist/server.js',
       cwd: '..',
       url: `${SPA_BUILD_URL}/api/health`,
       env: { NODE_ENV: 'development', PORT: '3100', APP_ORIGIN: SPA_BUILD_URL, DATABASE_URL: E2E_DATABASE_URL },
