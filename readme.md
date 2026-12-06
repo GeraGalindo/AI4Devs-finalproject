@@ -5106,6 +5106,7 @@ Los documentos existen en `main` (Pull Request #1, ya fusionada). **No se ha ver
 | [#21](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/21) | `fix(deps): update cross-spawn to 7.1.2 (SEC-001)` | Mantenimiento (SEC-001) | `chore/cross-spawn-audit` → `main` | 2026-12-04 | `57c0826` | En verde |
 | [#22](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/22) | `docs: close QA-M11-001 and document CI results (DOC-M11-001)` | Documentación (cierre del Módulo 11) | `docs/qa-m11-001-closure` → `main` | 2026-12-04 | `c18642f` | En verde |
 | [#23](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/23) | `chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)` | Mantenimiento (CHORE-D3-001, Entrega 3) | `chore/d3-ci-maintenance` → `main` | 2026-12-05 | `1f964e5` | En verde |
+| [#24](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/24) | `docs: close Entrega 3 baseline preparation (DOC-D3-001)` | Documentación (DOC-D3-001, Entrega 3) | `docs/d3-baseline-closure` → `main` | 2026-12-05 | `c459747` | En verde |
 
 Todas se fusionaron con *merge commit*, que es la estrategia habitual del repositorio. La PR #21 se fusionó **antes** que la #20, aunque tenga un número mayor.
 
@@ -5636,3 +5637,21 @@ Todas se fusionaron con *merge commit*, que es la estrategia habitual del reposi
 
 - **Revisión humana:** una revisión técnica independiente con ChatGPT (GPT-6.2) comprobó en GitHub los metadatos de la PR, el diff, los SHA de base y de cabeza, el resultado de la CI, el número de archivos y el alcance aprobado, sin defectos bloqueantes. Después, el Product Owner aprobó B1–B5 y autorizó el merge limitado a la cabeza revisada (Prompt 35). El merge se hizo desde la sesión de Claude Code con esa autorización (`merged_by`: el autor). GitHub no registra revisiones ni comentarios.
 - **Deuda aceptada:** SEC-002, CHORE-D3-002, CHORE-D3-003 y CHORE-D3-004 ([`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §11). La subida real de artefactos no se ha comprobado.
+
+**Pull Request 24**
+
+**#24 — `docs: close Entrega 3 baseline preparation (DOC-D3-001)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/24)
+
+- **Rama:** `docs/d3-baseline-closure` → `main`, desde la base `1f964e5` (`1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be`). Un commit (`7fd26c0`, `7fd26c02ab59edfcc13e63ca5fc035be3091a757`). Creada el 2026-12-05 a las 09:44:29 UTC y fusionada ese mismo día a las 11:59:41 UTC, con *merge commit* (`c459747`, `c45974720c2c65d8d9b4efad51abec1a4fcc4186`) y `--match-head-commit 7fd26c0`. Sus padres son `1f964e5` y `7fd26c0`, y su árbol es idéntico al de `7fd26c0`.
+- **Propósito:** DOC-D3-001 (decisión D3-03), el cierre documental de la auditoría de la Entrega 3: correcciones D1–D10 y D2b, documentación del runtime y de CHORE-D3-001, el documento de base [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) y el registro de los Prompts 31–36. Prompts 36 y 37.
+- **Tamaño:** 5 archivos (`readme.md`, `CLAUDE.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md` y `prompts.md`), +3436 y −19 líneas.
+- **Pruebas locales:** solo validación documental (alcance de 5 archivos, `git diff --check`, enlaces y anclajes, *hashes* de los textos literales, privacidad). Las suites de la aplicación no se ejecutaron en local, porque el cambio es solo documental; las cubrió la CI.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47505793767](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47505793767) | `pull_request` (`7fd26c0`) | Node v24.22.3 y npm 11.19.1. Backend 268/268, frontend 337/337, salvaguardas 12/12, integración 143/143 y Playwright 13/13: **773/773**. Auditoría: 1 baja (SEC-002), ninguna alta ni crítica. Contrato de zonas en verde y diagnóstico solo informativo. Sin avisos de Node 20. En verde |
+| [47517267501](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47517267501) | `push` a `main` tras el merge `c459747` | Backend 268/268, frontend 337/337, salvaguardas 12/12 e integración 143/143: **760/760 ejecutadas**. Playwright omitido por diseño. La misma auditoría y el mismo resultado de zonas; salvaguardas de bases en verde. En verde |
+
+- **Revisión humana:** una revisión técnica independiente con ChatGPT (GPT-6.2) comprobó los metadatos de la PR, el diff y el estado de la CI de la PR, con el veredicto «APPROVED — Non-blocking findings» (R24-01 y R24-02). Los recuentos detallados de pruebas y la verificación de los *hashes* de la sesión privada son evidencia aportada por Claude Code: ChatGPT no los ejecutó ni los recalculó. Después, el Product Owner aprobó C1–C5 y autorizó el merge limitado al head revisado (Prompt 37). El merge se hizo desde la sesión de Claude Code con esa autorización (`merged_by`: el autor). GitHub no registra revisiones ni comentarios.
+- **Hallazgos aplazados:** R24-01 y R24-02 se corrigieron después, en HARNESS-002 (`docs/entrega-3-baseline.md` §14). La deuda aceptada (SEC-002 y CHORE-D3-002 a CHORE-D3-004) sigue sin cambios.

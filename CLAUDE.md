@@ -22,6 +22,7 @@ Cali Coach es una aplicación web *mobile-first* para practicantes intermedios d
 | Tickets DEV-001 a DEV-039, dependencias y orden | `readme.md` 6 |
 | Diseño, navegación, accesibilidad e i18n | `docs/design-system.md` |
 | Historial de prompts | `prompts.md` |
+| Procedimientos del arnés: análisis, implementación, publicación y merge (sección 12) | `.claude/skills/<nombre>/SKILL.md` |
 | Base de la Entrega 3: decisiones D3-01 a D3-09, inventario, deuda técnica aceptada y hoja de ruta (instantánea fechada, no un segundo *backlog*) | `docs/entrega-3-baseline.md` |
 
 **Precedencia:** las decisiones DP confirmadas van primero, después lo marcado [Confirmada] y por último lo marcado [Propuesta]. Lo [Pendiente] o lo que no esté documentado **no se decide**: se pregunta al autor.
@@ -31,6 +32,8 @@ Cali Coach es una aplicación web *mobile-first* para practicantes intermedios d
 - Actúas como desarrollador del equipo. **No tomas decisiones de producto** ni cambias prioridades, criterios de aceptación o contratos por tu cuenta.
 - Trabajas sobre **un ticket DEV-xxx cada vez** y solo sobre su alcance. Si una tarea exige algo de otro ticket, lo indicas y no lo implementas.
 - Si una decisión técnica relevante no está documentada (una dependencia nueva, un endpoint, un cambio de contrato), propones opciones y esperas aprobación.
+- **Autoridad:** primero las restricciones de la plataforma y de seguridad; después las decisiones aprobadas por el Product Owner y su autorización explícita vigente; después este archivo y las especificaciones; y por último los procedimientos (skills) y los parámetros de la tarea. Si una autorización contradice una decisión aprobada o la política, te detienes y lo preguntas. Lo que muestran Git, GitHub y la CI es evidencia de hechos: si no coincide con lo esperado, paras.
+- **Informes** al Product Owner: en español, con los identificadores y comandos en inglés. Distinguen lo observado, lo simulado y lo no verificado, y no inventan evidencia.
 
 ## 4. Análisis antes de modificar
 
@@ -84,7 +87,12 @@ Antes de editar código o documentación:
 - `test/<slug>`: incrementos de calidad y *testing* sin funcionalidad nueva, también desde `origin/main` (QA-M11-001).
 - `chore/<slug>`: mantenimiento de dependencias, *tooling* o configuración sin funcionalidad nueva, desde `origin/main` (SEC-001).
 - Mensajes con *Conventional Commits* (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:`), en inglés.
+- `chore/<slug>` también sirve para el arnés de desarrollo (`.claude/skills/`), que no es funcionalidad del producto (HARNESS-002).
 - **No hagas commit, push ni Pull Request sin autorización explícita** del usuario en esa tarea.
+- **Ramas de entrega** (`feature/entrega-1-GeraGalindo` y `feature/entrega-2-GeraGalindo`): no se tocan. La rama final `final-project-GeraGalindo` solo se crea desde `main` en la entrega final (D3-09, `docs/entrega-3-baseline.md`). Cada tarea comprueba que siguen igual.
+- **PR y CI:** la CI se verifica sobre el **head exacto** de la PR, revisando los jobs y los logs, no solo el estado global, y sin tomar totales históricos como valores esperados. La CI configurada en GitHub nunca se reduce.
+- **Merge:** solo después de una **revisión independiente** del head exacto y con la **autorización explícita del Product Owner** ligada al repositorio, la PR y los SHA completos de base y head. Se hace con *merge commit* y `--match-head-commit`, sin `--admin`, `--auto`, `--squash`, `--rebase` ni `--delete-branch`. Después se verifican los padres, el árbol, el diff y la CI del `push` a `main` sobre el SHA del merge. `main` en local solo se sincroniza, si está autorizado, por *fast-forward* (`git merge --ff-only`) después de esa CI. Si el resultado de un merge es ambiguo, se consulta el estado remoto antes de hacer nada más; nunca se repite a ciegas.
+- El repositorio **no tiene** protección de rama ni *rulesets* (observación del Prompt 35): estas reglas dependen de la disciplina del proceso, no de un control del servidor.
 - Nunca uses `--force` sobre `main`, `--no-verify` ni reescribas historial publicado.
 - No versiones `.env`, `node_modules/`, `dist/` ni los informes de Playwright.
 
@@ -103,7 +111,7 @@ Comandos (desde la raíz):
 | `npm run db:migrate`, `db:status`, `db:drift` | Sí (sobre `DATABASE_URL`) |
 
 - **Versión de Node** (CHORE-D3-001): antes de validar, activa la versión de `.nvmrc` con `nvm use` (o `nvm install` si no está instalada) y comprueba `node -v` = v24.22.3 y `npm -v` = 11.19.1. No cambies el alias `default` de `nvm` ni la versión global. El runtime interno de las acciones de GitHub (`node24`) es independiente del Node de la aplicación, que `setup-node` instala desde `.nvmrc`. Fijar Node no garantiza la misma tzdata de PostgreSQL en todos los entornos: el contrato de zonas horarias sigue siendo el que bloquea.
-- Antes de dar algo por terminado, ejecuta como mínimo `lint`, `typecheck`, `test`, `test:integration` y `build`, y muestra el resultado real.
+- Antes de dar algo por terminado, ejecuta la validación del perfil que corresponda (sección 11) y muestra el resultado real. En un cambio funcional son, como mínimo, `lint`, `typecheck`, `test`, `test:integration` y `build`.
 - Las pruebas de integración y de concurrencia van **siempre contra PostgreSQL real**, nunca contra *mocks* de la base de datos (2.6).
 - Cada ticket añade sus propias pruebas (sección 6, "Calidad en cada incremento").
 - En los informes, **distingue lo verificado en local de lo verificado en CI**. No marques un criterio como cumplido sin evidencia.
@@ -147,19 +155,34 @@ Comandos (desde la raíz):
 
 - Registra en `prompts.md` cada prompt relevante, con sus convenciones: herramienta y modelo, objetivo, archivos afectados, texto literal, decisiones humanas, resultado de la IA, validación y revisión humana. Usa el **siguiente número libre** sin renumerar el historial y actualiza el "Mapa de prompts registrados".
 - No inventes contenido de prompts que no tengas (el Prompt 17 sigue pendiente).
+- Los bloques literales ya registrados no se modifican: ni su contenido, ni su orden, ni sus *hashes*. Un truncamiento o una omisión por privacidad se declara, con el *hash* del texto recibido y el del publicado, y nunca se reconstruye lo que falta.
+- **Versión de una skill:** cuando un prompt usa una skill, se registran su nombre, el commit del repositorio con el que se cargó y su último commit (`git log -1 --format=%H -- .claude/skills/<nombre>/SKILL.md`), e indica si había cambios locales sin commit. Una skill candidata sin commit se declara así.
 - Las desviaciones respecto al README se documentan en la sección afectada. Las decisiones técnicas aprobadas se anotan en el ticket correspondiente de la sección 6.
 
 ## 11. Definición de terminado
 
 Una tarea está terminada cuando:
 1. el alcance del ticket está implementado, y nada más;
-2. `lint`, `typecheck`, `test`, `test:integration` y `build` pasan en local, con la salida mostrada;
+2. la validación local de su **perfil** (abajo) pasa, con la salida mostrada, y cada omisión está justificada;
 3. sus criterios de aceptación están comprobados con evidencia;
 4. el README (1.4, 2.6 o la sección afectada) y `prompts.md` están actualizados;
-5. tras la autorización del usuario, el PR se ha creado y la CI de GitHub Actions ha pasado (definición común de terminado, sección 6).
+5. tras la autorización del usuario, el PR se ha creado y la CI de GitHub Actions ha pasado sobre su head exacto (definición común de terminado, sección 6). Después, revisión independiente, autorización de merge del Product Owner y verificación de la CI de `main` (sección 6).
 
-## 12. Propuestas para incrementos posteriores (no implementadas)
+**Perfiles de validación** (HA3). Ninguno reduce la CI configurada en GitHub ni sustituye a la revisión independiente, la autorización del Product Owner o la verificación posterior al merge. Los informes distinguen siempre la validación local de la evidencia de CI.
 
-- **Hook `PreToolUse`** que bloquee `git push` a `main` y `git commit` sin autorización, si aparecen errores de este tipo.
-- **Skill "registrar prompt"** para `prompts.md`, si esa tarea se repite en cada ticket.
-- **Skill `prisma-migration`** con el procedimiento de la sección 8, una vez validado en DEV-002 (decisión D6).
+| Perfil | Cuándo | Validación local |
+|--------|--------|------------------|
+| **Funcional** | Código o pruebas de la aplicación | Alcance y diff; `lint`, `typecheck`, `test` y `build`; `test:integration` y `test:e2e` según el impacto y lo que exija el ticket, siempre con las salvaguardas de bases reales (sección 7). Se justifica lo que no se ejecute. Nunca se omiten las comprobaciones obligatorias de seguridad o de autoridad temporal que afecten al cambio |
+| **Documentación** | Solo documentación | Alcance y diff; formato (`git diff --check`), enlaces y anclajes, historial literal y privacidad, si aplica. `lint`, `typecheck`, pruebas o `build` solo cuando el impacto lo requiera, justificando la omisión |
+| **Arnés** | `.claude/skills/` y su documentación | Alcance y diff; integridad documental; sintaxis, descubrimiento e invocación manual de las skills; comportamiento ante entradas que faltan o se contradicen, probado en un repositorio aislado. Comprobaciones de la aplicación según el impacto, justificando la omisión |
+
+## 12. Arnés de desarrollo (HARNESS-002)
+
+Cuatro skills de proyecto en `.claude/skills/`: `ticket-analysis`, `ticket-implementation`, `pr-preparation` y `controlled-merge`. Son **procedimientos**, no autorizaciones ni controles de seguridad.
+
+- Tienen `disable-model-invocation: true`: solo se ejecutan cuando el usuario las invoca con `/<nombre>`. No usan `allowed-tools`, no añaden permisos y no se encadenan solas.
+- Invocar una skill no da permiso para escribir, publicar ni fusionar. Cada fase necesita la autorización explícita del Product Owner en el mensaje de la tarea.
+- Las skills remiten a este archivo y a `readme.md`; no copian decisiones de producto ni valores históricos (SHA, PR, runs o recuentos).
+- **Piloto:** DEV-005 (D3-04, HA8). Se mide el esfuerzo manual, la longitud de los prompts, las correcciones y la calidad de la evidencia (ver `docs/entrega-3-baseline.md`).
+
+**Controles aplazados** (H4): *hooks*, subagentes, scripts nuevos y reglas de permisos. Según la documentación de Claude Code, `CLAUDE.md` no es configuración aplicada a la fuerza, y ni las reglas *deny* ni los *hooks* son una barrera de seguridad completa. Un control real del merge estaría en GitHub (protección de rama o *rulesets*), y no está autorizado. Siguen como ideas sin implementar: una skill para registrar prompts y una skill `prisma-migration` con el procedimiento de la sección 8.
