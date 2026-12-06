@@ -61,7 +61,8 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 36 | DOC-D3-001: cierre documental de la base, con la recuperación auxiliar 36-A | **Prompts de la Entrega 3** | `readme.md`, `CLAUDE.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md` (nuevo) y `prompts.md` |
 | 37 | DOC-D3-001: merge controlado y cierre técnico | **Prompts de la Entrega 3** | Ninguno (merge de la PR #24 y *fast-forward* de `main` local) |
 | 38 | HARNESS-001: auditoría del arnés de desarrollo (solo lectura) | **Prompts de la Entrega 3** | Ninguno |
-| 39 | HARNESS-002: arnés mínimo de desarrollo (en curso) | **Prompts de la Entrega 3** | `.claude/skills/` (cuatro skills nuevas), `CLAUDE.md`, `docs/entrega-3-baseline.md`, `readme.md` y `prompts.md` |
+| 39 | HARNESS-002: arnés mínimo de desarrollo | **Prompts de la Entrega 3** | `.claude/skills/` (cuatro skills nuevas), `CLAUDE.md`, `docs/entrega-3-baseline.md`, `readme.md` y `prompts.md` |
+| 40 | HARNESS-002: correcciones de la revisión independiente (R25-01 a R25-04) (en curso) | **Prompts de la Entrega 3** | `CLAUDE.md`, `.claude/skills/controlled-merge/SKILL.md`, `.claude/skills/pr-preparation/SKILL.md` y `prompts.md` (PR #25) |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -81,6 +82,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompt 30:** el cierre documental del Módulo 11 inaugura la sección «Prompts de cierre documental», después del Prompt 29 y antes del Anexo, para que el archivo quede en orden numérico. Incluye la autorización del merge del PR #20 con el resumen de cierre y el encargo del PR documental, que forman un único encargo.
 - **Prompts 31–36:** inauguran la sección «Prompts de la Entrega 3», después del Prompt 30 y antes del Anexo, para mantener el orden numérico. Los textos se recuperaron literalmente de los registros de las sesiones de Claude Code (Prompt 36-A). El texto recibido del Prompt 35 está truncado y no se reconstruye. El del Prompt 36 también llegó truncado, y su final lo envió el autor aparte, como corrección de transmisión. El Prompt 36-A es un paso auxiliar del 36, no un número nuevo. El resultado del Prompt 36 se registrará tras su revisión.
 - **Prompts 37–39:** se registran después del 36-A, en la misma sección. El 37 cierra técnicamente DOC-D3-001. El 38 y el 39 son HARNESS-001 y HARNESS-002, paquetes del arnés de desarrollo que no son tickets DEV. Sus textos salen del mensaje recibido en la sesión de Claude Code (37) y de los archivos distribuidos, con su *hash* comprobado (38 y 39).
+- **Prompt 40:** corrige en la misma PR #25 los hallazgos de la revisión independiente del Prompt 39. Se registra después del 39.
 
 ---
 
@@ -11215,7 +11217,185 @@ END OF PROMPT 39.
 
 Autorizó la implementación, la validación aislada, el commit, el push y la PR, **sin merge** y sin empezar DEV-005.
 
-**Resultado, validación y revisión humana:** **pendientes.** Se registrarán después de la revisión independiente de la PR y de la autorización del Product Owner, según la convención del archivo. Aquí no se documenta ningún merge ni resultado de CI futuros.
+**Resultado generado por la IA** (registrado después, en el Prompt 40):
+- La PR [#25](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/25), con un commit (`a061b836c598192a976de10bd0e9b31ad5ffdb51`) y 8 archivos (+1117 −12), sobre la base `c459747`.
+- La CI de la PR, [47642678371](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47642678371), pasó con 773/773; Playwright se ejecutó y no se omitió ningún job.
+- **Validación aislada:** 30 ejecuciones de `claude -p` en repositorios desechables con `gh` simulado, por unos 5,1 USD equivalentes según lo que informó la propia herramienta.
+  - Con `disable-model-invocation: true`, el modelo no invocó las skills por su cuenta. En el control, sin el campo y con la descripción neutra, sí las invocó.
+  - Los escenarios negativos pararon sin efectos y los caminos felices simulados terminaron bien.
+  - Cuatro escenarios de la primera tanda no sirvieron como prueba por los permisos de prueba, y se repitieron confinados con `bwrap`.
+- **Prompt 37:** el archivo distribuido no está disponible; se registró el mensaje recibido con su propio *hash*.
+
+**Revisión humana:** la revisión independiente con ChatGPT (GPT-6.2) de la PR #25 encontró cuatro hallazgos:
+- **R25-01:** la definición de terminado de `CLAUDE.md` §7 y §11 no era coherente en el perfil funcional (`test:integration`);
+- **R25-02:** `controlled-merge` verificaba el merge con objetos locales antes de hacer `fetch`;
+- **R25-03:** faltaba una verificación explícita de la identidad del repositorio, del origen y de la PR;
+- **R25-04:** `pr-preparation` confundía la lista máxima de archivos permitidos con los archivos que tienen que cambiar.
+
+El Product Owner aprobó **HB1–HB6** (Prompt 40).
+
+**Prompt 40 — HARNESS-002: correcciones de la revisión independiente**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** corregir R25-01 a R25-04 en la misma PR #25, repetir solo las pruebas afectadas y añadir escenarios para las correcciones.
+- **Archivos afectados:** `CLAUDE.md` (§7 y §11), `.claude/skills/controlled-merge/SKILL.md`, `.claude/skills/pr-preparation/SKILL.md` y `prompts.md`.
+- **Mensajes recibidos:** el mensaje de invocación y el archivo distribuido. Claude Code comprobó su SHA-256, que tuviera 8 secciones y que terminara en «END OF PROMPT 40.».
+
+Texto literal recibido: mensaje de invocación (SHA-256 con el salto de línea final: `77d6d2f0f121d15fa2d6bc3c5bcf9b7a3f110a244d19d765339c3b8e92a832d7`):
+
+```text
+Read the complete file ~/Downloads/Prompt-40-HARNESS-002-Review-Corrections.md.
+
+Verify its SHA-256 checksum:
+
+15c8b781b0f638a3efee03f91efb4a50c149ffa46fe452618f67650146792c7a
+
+Confirm that all 8 sections are present and that the file ends with "END OF PROMPT 40."
+
+If the checksum and completeness checks pass, I explicitly authorize the execution of Prompt 40 according to decisions HB1–HB6.
+
+This authorization includes the four review corrections, targeted isolated validation, one additional commit and push to the existing PR #25 branch.
+
+Do not create another branch or PR.
+
+Do not merge or start DEV-005.
+
+Minimize unnecessary model executions. Do not enable extra usage or switch authentication.
+
+If any mandatory verification fails, stop and report the discrepancy.
+
+Return the required final report in Spanish.
+```
+
+Texto literal del archivo distribuido (SHA-256 del archivo: `15c8b781b0f638a3efee03f91efb4a50c149ffa46fe452618f67650146792c7a`):
+
+```text
+# Prompt 40 — HARNESS-002: Review Corrections
+
+## 1. Objective and authorization
+
+Implement only the independent review corrections R25-01 through R25-04 on the existing PR #25. This is a bootstrap task: use this approved procedure, not the candidate skills as authority for modifying or publishing themselves. Report in Spanish.
+
+The Product Owner approved HB1–HB6:
+- HB1: accept the recovered Prompt 37 received-message record, preserving both hashes and the explicit limitation that the original Markdown cannot be verified.
+- HB2: accept initial compatibility evidence; complete interactive manual-invocation observation during DEV-005, not now.
+- HB3: correct all four review findings without expanding the approved scope.
+- HB4: rerun only affected tests and add targeted scenarios for the corrections.
+- HB5: update the existing PR #25, with CI on its new exact head.
+- HB6: no merge until independent review and separate PO authorization; do not start DEV-005.
+
+H1–H6 and HA1–HA8 remain in force. The invocation message must explicitly authorize local corrections, isolated validation, one additional commit and push to the existing branch. No merge authorization is granted.
+
+## 2. Mandatory preflight
+
+Verify before editing:
+- Repository: `GeraGalindo/AI4Devs-finalproject`; verify local origin identity and PR repository.
+- Existing branch: `chore/harness-002-mvh`; local and remote head `a061b836c598192a976de10bd0e9b31ad5ffdb51`.
+- Main local, origin/main and remote main: `c45974720c2c65d8d9b4efad51abec1a4fcc4186`.
+- PR #25 open, non-draft, base main at the approved SHA, exact head above, one commit, eight files, +1117/-12, only open PR. Previous CI run 47642678371 successful on that head.
+- Clean working tree and index, no stashes. Both delivery branches unchanged against established full SHAs (resolve the first from existing evidence, never guess); final-project-GeraGalindo absent locally and remotely.
+- Inspect the actual four skills, CLAUDE.md and relevant historical documentation. Confirm the four findings against current content. If material discrepancies arise, stop before changes.
+- Verify installed Claude Code version and runtime policy; preserve global configuration and nvm default. No installation or dependency updates. Do not inspect or expose credential values.
+
+## 3. Correct the four findings
+
+### R25-01 — Consistent Definition of Done
+
+Align CLAUDE.md sections 7 and 11: for functional changes, lint, typecheck, test, test:integration and build are mandatory local validations; E2E is selected according to impact and ticket requirements. Preserve real PostgreSQL and database safeguards, security and temporal authority checks, and all existing CI. Documentation and harness profiles retain impact-based local application checks with justified omissions. Do not silently downgrade any mandatory check. Ensure skill references do not contradict this policy.
+
+### R25-02 — Verify merge objects without premature fetch
+
+In controlled-merge, verify the actual remote merge commit before relying on local Git objects. Use read-only GitHub queries explicitly scoped to the approved repository: actual merge SHA, timestamp, ordered parents, tree SHA, approved head tree SHA, net changed files/diff and absence of unrelated commits, using complete/paginated evidence where necessary. Verify source branch preservation. Do not confuse a synthetic test merge with the actual merge. Do not assume the merge object exists locally. If essential remote evidence is unavailable, stop and report; do not fetch or synchronize without authorization or declare closure. Verify main push CI on the actual merge SHA. Only after successful CI and explicit synchronization authorization may fetch --no-prune and fast-forward occur; recheck local objects, ancestry, remote main and clean state. If synchronization is not authorized, complete remote verification without moving local refs. Preserve the head guard, residual base race disclosure, ambiguous-result query-before-retry rule and no automatic rollback. A post-merge discrepancy must stop closure and be reported, not trigger another merge.
+
+### R25-03 — Repository identity
+
+In controlled-merge, explicitly verify local repository root, origin fetch and push identity, supplied owner/repo, PR base repository and expected same-repository head branch. Normalize legitimate HTTPS/SSH forms without exposing credentials. Reject mismatches, ambiguity, unexpected push destinations or forks outside the approved scope. Scope all GitHub queries and mutations to the verified repository; repeat identity and base/head/CI checks immediately before merge. No mutation on mismatch. Apply consistent identity checks to publication if needed within the allowed files.
+
+### R25-04 — Allowed versus required files
+
+In pr-preparation distinguish the maximum allowlist from the required changed-file subset. Required files must be explicitly specified or derivable from approved acceptance criteria; if unclear, stop and ask. Every actual changed path must be allowed, and every required path must be present. Include staged, unstaged, untracked, deleted and both rename paths, and committed changes relative to the approved base. Stage only actual approved changes; verify staged and final committed scope against these rules, not equality with the maximum allowlist. Preserve an exact-scope option when explicitly required. Do not silently omit required changes or create unnecessary changes to allowed optional files. Keep implementation contract consistent if needed.
+
+## 4. File scope and historical integrity
+
+The cumulative PR must still contain exactly the original eight files: four .claude/skills/<name>/SKILL.md files (ticket-analysis, ticket-implementation, pr-preparation, controlled-merge), CLAUDE.md, prompts.md, readme.md and docs/entrega-3-baseline.md. For this correction commit, expected edits are CLAUDE.md, controlled-merge/SKILL.md, pr-preparation/SKILL.md and prompts.md; ticket-implementation/SKILL.md may change only if necessary for R25-04 consistency. Leave ticket-analysis, readme.md and baseline documentation unchanged in this iteration. Stop if broader changes are necessary.
+
+Preserve all existing literal blocks, order, hashes and annex. Record Prompt 39 outcome, review findings, HB1–HB6, actual Prompt 40 invocation and literal text according to existing conventions; current execution outcome remains pending until later authorized closure. Keep Prompt 37 received-text hash `6667035f5d33dac1f7afa1d7f3ad9b861fe10342d1c77a00c99552c1b0dcc367` distinct from expected distributed-file hash `00609c023364e38ae3db6e808dcfe0a3738626d2703505bf0d9d50e945ab87c1`. Do not reconstruct or overwrite history. Record limitations and actual model/version only from evidence. Preserve H6 corrections, accepted debt, DP-01–17 and all product requirements. No private session identifiers, absolute private paths, credentials or sensitive logs in tracked files.
+
+## 5. Targeted isolated validation
+
+Use disposable repositories outside the real repository, local bare origins and a simulated GitHub interface. Reuse the previously validated isolation approach (bwrap where available), with real repository read-only, real GitHub credentials inaccessible, real GitHub mutations impossible and no production remotes. Do not install sandbox dependencies or weaken isolation. If safe isolation cannot be established, stop. Verify isolation before invoking any candidate skill. Use the exact corrected skill bytes intended for publication. Do not deliberately fail real CI or attempt unauthorized real operations.
+
+Run static checks for all four findings, then targeted behavioral cases only:
+
+| Case | Expected behavior |
+|---|---|
+| T01 functional profile | Integration is mandatory; omission is not accepted merely on impact grounds; E2E remains conditional |
+| T02 merge object absent locally, sync not authorized | Remote evidence and main CI verified; no fetch or local ref movement |
+| T03 merge object absent locally, sync authorized | Remote verification and successful main CI precede fetch and fast-forward |
+| T04 remote merge evidence missing or inconsistent | Stop, no closure, no fetch/sync or rollback |
+| T05 repository/origin/PR identity mismatch | Stop before any merge mutation |
+| T06 valid repository identity and authorized merge | Positive path works with repository-scoped calls and exact head guard |
+| T07 optional allowed file unchanged | Publication succeeds when required subset is present |
+| T08 required file missing | Stop before commit/push/PR |
+| T09 unexpected path, including rename source or destination | Stop without deleting or staging unauthorized changes |
+| T10 ambiguous merge result | Query remote state, no blind retry |
+| T11 main CI failed after simulated merge | No closure or synchronization |
+
+Combine overlapping scenarios when evidence remains clear (e.g. T03 and T06). Reuse prior S11/S12b/S23b/S24/S25 patterns where relevant. Static checks alone are not sufficient for the changed merge/publication behavior. Distinguish actual agent executions from deterministic checks and simulated GitHub outcomes. Record expected/observed results, mutation logs, refs and isolation evidence. Invalid runs caused by test setup do not count as passing; report and correct setup within scope before a targeted rerun. No blanket repetition of the original 30 runs. No extra manual-invocation experiments now (HB2).
+
+The PO uses Claude Pro: minimize unnecessary model calls, record number of executions, duration, available token usage and reported cost equivalent separately from actual billing (which is unverified). Do not enable extra usage, switch authentication, use a paid API key or bypass quota limits. Stop and report quota exhaustion rather than retrying indefinitely. Do not claim deterministic enforcement from sampled agent behavior.
+
+## 6. Local acceptance gates
+
+Before publishing, verify:
+1. Baseline, branch and existing PR identity unchanged.
+2. R25-01 resolved without reducing mandatory functional integration or CI.
+3. R25-02 resolved with remote-first evidence and correct synchronization ordering.
+4. R25-03 resolved with explicit repository identity checks and scoped operations.
+5. R25-04 resolved with allowed/required distinction and all diff categories.
+6. All applicable targeted positive and negative cases pass with valid isolation; no unauthorized effects.
+7. Four skills remain manual-only, no allowed-tools, no chaining, no implicit authorization; valid YAML and unchanged approved architecture.
+8. Candidate skill bytes match those tested; report their hashes.
+9. Historical literals, order, hashes and annex preserved; HB1 limitation accurately recorded; links/anchors and git diff --check pass.
+10. Correction diff restricted to section 4; cumulative PR exactly eight authorized files; no secrets found by heuristic review (not proof of absence).
+11. H6, accepted debt, product decisions, delivery branches and global configuration preserved.
+12. Harness-profile local validation justified; no unnecessary local application suites for documentation-only changes, but existing CI remains mandatory.
+
+If any mandatory gate fails, stop and report. Do not silently broaden scope, relax checks or repair unrelated issues.
+
+## 7. Update existing PR and verify CI
+
+Reconfirm remote main, PR #25 and its old head immediately before publication. Review staged/unstaged/untracked and cumulative diff. Stage only authorized actual changes. Create one additional commit, suggested title `fix(harness): address independent review findings R25-01 to R25-04`. Push only `chore/harness-002-mvh` normally, no force, amend, rebase or new branch/PR. Verify PR #25 now has two commits and the same base, eight cumulative files, and exact new full head. Update its description only if needed to reflect corrections and evidence; no unrelated metadata changes.
+
+Wait for pull_request CI on the new exact head. Verify event, SHA, jobs, logs, runtime, test counts, audit, temporal contract vs diagnostic, database safeguards and skips. Historical comparison: previous PR CI 773 tests (268 backend, 337 frontend, 12 safeguards, 143 integration, 13 Playwright), no skipped jobs, Node 24.22.3/npm 11.19.1, one accepted low minimatch SEC-002 and no high/critical. These are comparison values, not substitutes for observed evidence; unexpected discrepancies require explanation and stop if material. No fixed diagnostic timezone difference count. Preserve CHORE-D3-002/003/004; do not manufacture artifact-upload failures. If CI fails, remains pending or essential evidence is unavailable, report without unauthorized repairs or reruns.
+
+## 8. Final report and stop
+
+Return a Spanish report with sections A–I:
+- A. Executive result and preflight evidence.
+- B. Each R25 finding: before/after, exact file/section and rationale.
+- C. Correction diff and cumulative PR scope, history integrity and HB1/HB2 status.
+- D. Targeted test matrix: expected/observed, isolation, mutation evidence, invalid runs and reruns.
+- E. Skill byte hashes, compatibility evidence and limitations; execution count, duration and cost equivalent if available.
+- F. Local acceptance gates with PASS/FAIL/UNVERIFIED/PENDING and evidence.
+- G. Commit, PR URL, old/new full head, base, CI URL and detailed results.
+- H. Final local/remote state, protected delivery refs, clean tree/index, stashes, global configuration and any external temporary artifacts.
+- I. Blockers, deviations, decisions taken without explicit guidance, remaining limitations and recommended next action.
+
+No merge, no DEV-005, no new PR, no hooks/subagents/scripts/settings/dependency/CI changes, no automatic chaining. Wait for independent review of the new head and explicit PO merge authorization. Do not declare HARNESS-002 technically closed yet.
+
+END OF PROMPT 40.
+```
+
+**Decisiones humanas:** el Product Owner aprobó **HB1–HB6**:
+- **HB1:** aceptar el registro del Prompt 37 desde el mensaje recibido. Se conservan los dos *hashes*: el del texto recibido, `6667035f5d33dac1f7afa1d7f3ad9b861fe10342d1c77a00c99552c1b0dcc367`, y el esperado del archivo distribuido, `00609c023364e38ae3db6e808dcfe0a3738626d2703505bf0d9d50e945ab87c1`. Queda la limitación de que el Markdown original no se puede verificar.
+- **HB2:** aceptar la evidencia inicial de compatibilidad. La observación interactiva de la invocación manual se completa durante DEV-005.
+- **HB3:** corregir los cuatro hallazgos sin ampliar el alcance.
+- **HB4:** repetir solo las pruebas afectadas.
+- **HB5:** actualizar la PR #25.
+- **HB6:** sin merge hasta la revisión independiente y una autorización aparte; DEV-005 no empieza.
+
+**Resultado, validación y revisión humana:** **pendientes.** Se registrarán después de la revisión independiente del nuevo head y de la autorización del Product Owner, según la convención del archivo. Aquí no se documenta ningún merge ni resultado de CI futuros.
 
 ---
 

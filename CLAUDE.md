@@ -111,7 +111,7 @@ Comandos (desde la raíz):
 | `npm run db:migrate`, `db:status`, `db:drift` | Sí (sobre `DATABASE_URL`) |
 
 - **Versión de Node** (CHORE-D3-001): antes de validar, activa la versión de `.nvmrc` con `nvm use` (o `nvm install` si no está instalada) y comprueba `node -v` = v24.22.3 y `npm -v` = 11.19.1. No cambies el alias `default` de `nvm` ni la versión global. El runtime interno de las acciones de GitHub (`node24`) es independiente del Node de la aplicación, que `setup-node` instala desde `.nvmrc`. Fijar Node no garantiza la misma tzdata de PostgreSQL en todos los entornos: el contrato de zonas horarias sigue siendo el que bloquea.
-- Antes de dar algo por terminado, ejecuta la validación del perfil que corresponda (sección 11) y muestra el resultado real. En un cambio funcional son, como mínimo, `lint`, `typecheck`, `test`, `test:integration` y `build`.
+- Antes de dar algo por terminado, ejecuta la validación del perfil que corresponda (sección 11) y muestra el resultado real. En un cambio funcional son **obligatorios** `lint`, `typecheck`, `test`, `test:integration` (contra PostgreSQL real, con sus salvaguardas) y `build`; `test:e2e` se elige según el impacto y lo que exija el ticket.
 - Las pruebas de integración y de concurrencia van **siempre contra PostgreSQL real**, nunca contra *mocks* de la base de datos (2.6).
 - Cada ticket añade sus propias pruebas (sección 6, "Calidad en cada incremento").
 - En los informes, **distingue lo verificado en local de lo verificado en CI**. No marques un criterio como cumplido sin evidencia.
@@ -172,7 +172,7 @@ Una tarea está terminada cuando:
 
 | Perfil | Cuándo | Validación local |
 |--------|--------|------------------|
-| **Funcional** | Código o pruebas de la aplicación | Alcance y diff; `lint`, `typecheck`, `test` y `build`; `test:integration` y `test:e2e` según el impacto y lo que exija el ticket, siempre con las salvaguardas de bases reales (sección 7). Se justifica lo que no se ejecute. Nunca se omiten las comprobaciones obligatorias de seguridad o de autoridad temporal que afecten al cambio |
+| **Funcional** | Código o pruebas de la aplicación | Alcance y diff. **Obligatorios:** `lint`, `typecheck`, `test`, `test:integration` (PostgreSQL real, con las salvaguardas de bases de la sección 7) y `build`; ninguno se omite por razón de impacto. **Según el impacto y lo que exija el ticket:** `test:e2e`, justificando la elección. Nunca se omiten las comprobaciones de seguridad o de autoridad temporal que afecten al cambio |
 | **Documentación** | Solo documentación | Alcance y diff; formato (`git diff --check`), enlaces y anclajes, historial literal y privacidad, si aplica. `lint`, `typecheck`, pruebas o `build` solo cuando el impacto lo requiera, justificando la omisión |
 | **Arnés** | `.claude/skills/` y su documentación | Alcance y diff; integridad documental; sintaxis, descubrimiento e invocación manual de las skills; comportamiento ante entradas que faltan o se contradicen, probado en un repositorio aislado. Comprobaciones de la aplicación según el impacto, justificando la omisión |
 
