@@ -1,10 +1,10 @@
 # Entrega 3: base auditada y preparación
 
-Registro de la auditoría de base de la Entrega 3 (Prompt 31) y de la preparación posterior (Prompts 32–35), cerrado en DOC-D3-001 (Prompt 36).
+Registro de la auditoría de base de la Entrega 3 (Prompt 31) y de la preparación posterior (Prompts 32–35), documentado en DOC-D3-001 (Prompt 36).
 
 - **Naturaleza:** es una **instantánea fechada** (2026-12-05), no un segundo *backlog*. El estado vivo de cada ticket sigue en `readme.md`, sección 6, y las reglas de producto en 1.2. Este documento no se actualiza con cada ticket; si hace falta, se añade una nota fechada.
 - **Alcance:** los hallazgos describen la **base inicial** (`c18642f`). Lo que cambió después, CHORE-D3-001 y esta documentación, se registra explícitamente como resultado posterior.
-- **Estado de DOC-D3-001:** en curso. D3-03 queda pendiente del merge de su PR y de la CI de `main`.
+- **Estado de DOC-D3-001:** en curso. D3-03 queda pendiente del merge de su PR y de la CI de `main`. *Actualización posterior: ver la nota fechada de §14.*
 - **Etiquetas de estado:** las del Prompt 31. Para los tickets: DONE, PARTIAL y NOT STARTED. Para los requisitos: SATISFIED, PARTIAL, NOT SATISFIED y UNVERIFIED.
 
 ## 1. Base inicial y base preparada
@@ -207,7 +207,7 @@ Cuatro elementos de mantenimiento aceptados de forma expresa por el Product Owne
 - *code scanning* no tiene ningún análisis activo;
 - no hay protección de rama ni *rulesets*.
 
-Por eso, la única fuente de hallazgos de seguridad en GitHub es `npm audit` en la CI. Se mantiene la política vigente: revisión independiente y merge solo con la autorización expresa del Product Owner.
+Por eso, en las comprobaciones de la auditoría y del Prompt 35, la única fuente de hallazgos de seguridad que se verificó fue `npm audit` en la CI. No se comprobaron otras fuentes, y esto no significa que no pueda haber otras. Se mantiene la política vigente: revisión independiente y merge solo con la autorización expresa del Product Owner.
 
 ## 12. Evidencia verificada de la PR #23 (CHORE-D3-001)
 
@@ -248,3 +248,39 @@ Por eso, la única fuente de hallazgos de seguridad en GitHub es `npm audit` en 
 | 36 | DOC-D3-001: cierre documental (con la recuperación auxiliar 36-A) | En curso |
 
 Los textos literales y las decisiones humanas están en `prompts.md`, sección «Prompts de la Entrega 3».
+
+## 14. Nota posterior (2026-12-06): cierre técnico de DOC-D3-001 y arnés mínimo
+
+Esta nota se añade después de la instantánea, sin reescribirla: las secciones anteriores reflejan lo que se sabía el 2026-12-05, antes del merge de la PR #24.
+
+**Cierre técnico de DOC-D3-001 y D3-03** (Prompt 37, autorizado por las decisiones C1–C5 del Product Owner):
+
+| Dato | Valor |
+|------|-------|
+| PR | [#24](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/24), `docs/d3-baseline-closure` → `main` |
+| Base y head revisados | `1f964e5127b2edab1ab57b7a8bb632fe7e0bb9be` y `7fd26c02ab59edfcc13e63ca5fc035be3091a757` |
+| *Merge commit* | `c45974720c2c65d8d9b4efad51abec1a4fcc4186`, 2026-12-05 11:59:41 UTC, con `--match-head-commit`. Padres `1f964e5` y `7fd26c0`; árbol idéntico al del head |
+| Alcance | 1 commit, 5 archivos, +3436 −19 |
+| CI de la PR | [#47505793767](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47505793767), `pull_request`: **773/773** (backend 268, frontend 337, salvaguardas 12, integración 143 y Playwright 13) |
+| CI de `main` | [#47517267501](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47517267501), `push`: **760/760 ejecutadas**; Playwright omitido por diseño |
+
+- **DOC-D3-001** y **D3-03** quedan **cerrados técnicamente**. La tabla de §2.1 y la de §13 conservan su estado de entonces.
+- **R24-01:** la introducción decía «cerrado en DOC-D3-001» antes del merge. Corregido a «documentado en».
+- **R24-02:** la frase sobre `npm audit` como única fuente de hallazgos de seguridad se limita ahora a las fuentes verificadas entonces (§11).
+- **Sin cambios:**
+  - la deuda aceptada (SEC-002 y CHORE-D3-002 a CHORE-D3-004), que sigue sin corregir;
+  - las limitaciones de las ejecuciones antiguas cuyos logs ya no están disponibles;
+  - las observaciones sobre Dependabot, *code scanning* y la protección de rama, que siguen siendo observaciones.
+
+**Arnés mínimo de desarrollo** (decisiones H1–H6 y HA1–HA8 del Product Owner, 2026-12-06):
+
+- **HARNESS-001** (Prompt 38): auditoría de solo lectura de 21 prompts (19–36, 36-A, 37 y 38), con 243 965 caracteres y 5 074 líneas no vacías. Según una heurística por patrones, el 18,9 % de los caracteres son texto de control repetido. Resultado: 11 criterios completos y 1 verificado en parte, la compatibilidad.
+- **HARNESS-002** (Prompt 39): cuatro skills de proyecto en `.claude/skills/` con invocación solo manual y los perfiles de validación de `CLAUDE.md` §11. No es funcionalidad del producto y no cambia el MVP.
+- **Piloto previsto: DEV-005** (D3-04, HA8). Todavía no ha empezado. Se medirá:
+  - los caracteres de los prompts escritos a mano, comparados con fases históricas equivalentes (análisis y ticket: Prompts 19–26; publicación: 34; merge: 35 y 37);
+  - el contexto que cargan las skills y el uso real de *tokens*, por separado y solo si se pueden observar;
+  - las correcciones que pida el Product Owner, los controles omitidos y las operaciones no autorizadas;
+  - la calidad de la evidencia en los informes.
+
+  **Criterio:** cero controles omitidos y cero operaciones no autorizadas. No hay un porcentaje mínimo de reducción.
+- **Marcha atrás:** si el piloto no compensa, se revertirían las skills en un cambio futuro autorizado, nunca de forma automática.
