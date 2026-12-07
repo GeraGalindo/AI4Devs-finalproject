@@ -23,7 +23,7 @@ Cali Coach
 
 ### **0.3. Descripción breve del proyecto:**
 
-Aplicación web *mobile-first* para practicantes intermedios de calistenia. Asigna un programa de entrenamiento preconfigurado, lo distribuye en los días que el atleta puede entrenar (de 2 a 6), le muestra la sesión de cada día, registra las series realizadas y le enseña su progreso (sección 1). **Estado:** la especificación del MVP está documentada (Entrega 1). DEV-001 añade el andamiaje técnico: frontend, backend, PostgreSQL local, CI y una comprobación técnica de salud (`GET /api/health`). DEV-002 añade Prisma y la primera migración (tabla `users`). DEV-003 añade la base común del backend: configuración segura, CSRF, reglas de cuerpo, validación, formato de errores, cabeceras de seguridad y el servicio del *build* de la SPA. DEV-004 añade la autenticación del backend (registro, inicio, sesión actual y cierre; HU-04 y HU-05), terminada con el PR #9. DEV-038 añade, **de forma parcial**, la base de internacionalización del frontend: `i18next` con inglés fijo y los catálogos `common`, `auth` y `errors`. DEV-039 añade, **también de forma parcial**, los tokens del tema oscuro, los estilos globales y los componentes base `Card`, `Button`, `TextField` e `InlineAlert`. DEV-006 añade, **también de forma parcial**, React Router, el cliente HTTP y la sesión. DEV-007 añade, **también de forma parcial**, el **registro de extremo a extremo** (S-01: React → `POST /api/auth/register` → PostgreSQL → sesión) y la restauración de la sesión al recargar (S-03), con un E2E real en la CI de cada PR. Todavía no hay inicio ni cierre de sesión en la interfaz ni otras funcionalidades de negocio.
+Aplicación web *mobile-first* para practicantes intermedios de calistenia. Asigna un programa de entrenamiento preconfigurado, lo distribuye en los días que el atleta puede entrenar (de 2 a 6), le muestra la sesión de cada día, registra las series realizadas y le enseña su progreso (sección 1). **Estado:** la especificación del MVP está documentada (Entrega 1). DEV-001 añade el andamiaje técnico: frontend, backend, PostgreSQL local, CI y una comprobación técnica de salud (`GET /api/health`). DEV-002 añade Prisma y la primera migración (tabla `users`). DEV-003 añade la base común del backend: configuración segura, CSRF, reglas de cuerpo, validación, formato de errores, cabeceras de seguridad y el servicio del *build* de la SPA. DEV-004 añade la autenticación del backend (registro, inicio, sesión actual y cierre; HU-04 y HU-05), terminada con el PR #9. DEV-038 añade, **de forma parcial**, la base de internacionalización del frontend: `i18next` con inglés fijo y los catálogos `common`, `auth` y `errors`. DEV-039 añade, **también de forma parcial**, los tokens del tema oscuro, los estilos globales y los componentes base `Card`, `Button`, `TextField` e `InlineAlert`. DEV-006 añade, **también de forma parcial**, React Router, el cliente HTTP y la sesión. DEV-007 añade, **también de forma parcial**, el **registro de extremo a extremo** (S-01: React → `POST /api/auth/register` → PostgreSQL → sesión) y la restauración de la sesión al recargar (S-03), con un E2E real en la CI de cada PR. Todavía no hay inicio ni cierre de sesión en la interfaz ni otras funcionalidades de negocio. **Entrega 3 (actualizado el 2026-12-06):** los paquetes auxiliares CHORE-D3-001, DOC-D3-001, HARNESS-001, HARNESS-002 (arnés de desarrollo) y QA-D3-001 (fidelidad del *build* de la SPA en el E2E) están cerrados técnicamente y **no añaden funcionalidad al MVP**. La base técnica actual es `c348c4d` y la siguiente actividad funcional es DEV-005 ([`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §15).
 
 ### **0.4. URL del proyecto:**
 
@@ -1148,6 +1148,15 @@ Detalle en [`docs/qa-m11-001.md`](docs/qa-m11-001.md) §6.1.
 - **CI de `main` tras el merge** ([47503381434](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47503381434), sobre `1f964e5`): 760/760 ejecutadas (backend 268, frontend 337, salvaguardas 12 e integración 143). Playwright se omite por diseño en los *push*.
 - **En las dos CI:** el contrato de zonas horarias (bloqueante) pasa y el diagnóstico (no bloqueante) solo informa. `npm audit` da 1 vulnerabilidad baja (`minimatch`, aceptada temporalmente como SEC-002) y ninguna alta ni crítica.
 - **Límites:** fijar Node reduce la variación del runtime, pero no garantiza la misma tzdata de PostgreSQL en todos los entornos. La subida real de artefactos con `upload-artifact@v6` no se ha comprobado, porque ese paso solo corre si falla el E2E (CHORE-D3-003). La deuda técnica aceptada está en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §11.
+- *Actualización (2026-12-06):* la subida real de artefactos se comprobó en el intento 1 de la run [47644513034](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47644513034), cuando falló el E2E: `upload-artifact@v6` subió `playwright-report` (ID 15985856155, 1 020 033 bytes). **CHORE-D3-003 queda cerrado** ([`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §15).
+
+**QA-D3-001: fidelidad del *build* de producción en el E2E** (Entrega 3; PR #26, *merge commit* `c348c4d`, 2026-12-06). Paquete de calidad auxiliar, no un ticket DEV. No cambia el código de la aplicación ni las dependencias.
+
+- **Incidente:** en el intento 1 de la run 47644513034 (PR #25), el escenario `spa-build.signup.spec.ts:40` vio dos `401` de `GET /api/auth/me` en lugar de uno, con el código de la aplicación sin cambios. El reintento autorizado pasó.
+- **Causa:** el proyecto `spa-build` compilaba la SPA con `NODE_ENV=development`, heredado del `env` de su servidor, y servía un *bundle* de desarrollo de React. Es un **defecto de fidelidad del *build*, confirmado**. Con ese *bundle*, `StrictMode` repite los efectos y `SessionProvider` lanza una segunda consulta de la sesión, abortando la primera: **mecanismo confirmado** de forma experimental (E1: 2 peticiones por carga en desarrollo y 1 en producción, 3 ejecuciones de cada tipo). **El fallo intermitente original no se reprodujo**; la explicación está muy respaldada, pero no demostrada.
+- **Solución (S1):** `e2e/playwright.config.ts` compila con `NODE_ENV=production` y mantiene `development` para el servidor Express, que sigue en `http://localhost` sin HSTS ni `upgrade-insecure-requests`. El escenario `/today` de `spa-build.csp.spec.ts` cuenta las peticiones **iniciadas** a `/api/auth/me` y exige exactamente una; una ejecución con el *bundle* de desarrollo comprobó que la salvaguarda detecta el duplicado. `StrictMode`, `SessionProvider` y las aserciones existentes no cambian, y no hay escenarios nuevos.
+- **Validación:** local, 773/773; CI de la PR ([47650047354](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650047354)), 773/773 con Playwright 13/13; CI de `main` ([47650856327](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650856327)), 760/760 ejecutadas, con Playwright omitido por diseño.
+- **Limitaciones aceptadas:** la sintaxis `VAR=valor cmd` es de POSIX; `spa-build` ya no detecta por la consola las claves de traducción inexistentes, que solo se avisan en desarrollo; el E2E final local se ejecutó sin trazas; la evidencia experimental se conserva fuera del repositorio y no se publica. Que la salvaguarda pase no garantiza que no vuelva a haber fallos intermitentes por otras causas.
 
 | Nivel | Herramienta | Qué se prueba | Casos clave |
 |-------|-------------|---------------|-------------|
@@ -3931,6 +3940,7 @@ Las decisiones del Product Owner que afectan a cada ticket figuran en su apartad
 
 > **Qué es este apartado.** Descompone los tickets de alto nivel T-01, T-02 y T-03, que se mantienen tal cual, en tickets pequeños y verificables. Están organizados por los incrementos I1–I6 de la sección 5.
 > - Es un **plan [Propuesta]**. ~~Solo DEV-001 está terminado (PR #3, fusionado). Los demás tickets no están empezados y las pruebas citadas son propuestas.~~ **Actualizado (2026-12-05, DOC-D3-001), según la auditoría de la Entrega 3:** de los 39 tickets, **4 están terminados** (DEV-001 a DEV-004), **5 son parciales** (DEV-006, DEV-007, DEV-037, DEV-038 y DEV-039) y **30 no están empezados**. El avance de DEV-037 es solo documental: el borrador de 1.4. Las pruebas de los tickets sin empezar son propuestas. Inventario completo en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §3.
+> - **Paquetes auxiliares de la Entrega 3** (no son tickets DEV y **no cambian el inventario**: siguen 4 terminados, 5 parciales y 30 sin empezar): CHORE-D3-001, DOC-D3-001, HARNESS-001, HARNESS-002, CHORE-D3-003 y QA-D3-001, **cerrados técnicamente**; **DOC-D3-002**, el cierre documental del arnés y de QA-D3-001, **implementado en local y pendiente** de publicación, CI, revisión independiente y merge; SEC-002, CHORE-D3-002 y CHORE-D3-004, deuda aceptada **abierta**. Detalle en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §15.
 > - No añade entidades, endpoints ni funcionalidades a lo documentado en las secciones 1–5.
 > - No incluye estimaciones de esfuerzo.
 >
@@ -5057,6 +5067,8 @@ Los documentos existen en `main` (Pull Request #1, ya fusionada). **No se ha ver
 
 **Requisitos oficiales de la entrega final (Entrega 3).** Estado según la auditoría de la base (2026-12-05, `c18642f`). Ninguno se marca como cumplido sin evidencia. La matriz completa, con lo que falta para cada uno, está en [`docs/entrega-3-baseline.md`](docs/entrega-3-baseline.md) §9.
 
+*Revisado el 2026-12-06 sobre `c348c4d`:* ningún estado cambia. HARNESS-002 y QA-D3-001 mejoran el proceso y la fidelidad del E2E, pero no añaden funcionalidad (§15 del mismo documento).
+
 | Requisito oficial | Estado |
 |-------------------|--------|
 | De 3 a 5 funcionalidades principales completamente operativas, **sin reducir** las cinco capacidades del MVP (1.2) | NOT SATISFIED: solo la capacidad 1 está, y en parte |
@@ -5107,6 +5119,8 @@ Los documentos existen en `main` (Pull Request #1, ya fusionada). **No se ha ver
 | [#22](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/22) | `docs: close QA-M11-001 and document CI results (DOC-M11-001)` | Documentación (cierre del Módulo 11) | `docs/qa-m11-001-closure` → `main` | 2026-12-04 | `c18642f` | En verde |
 | [#23](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/23) | `chore(ci): pin Node 24 and update action runtimes (CHORE-D3-001)` | Mantenimiento (CHORE-D3-001, Entrega 3) | `chore/d3-ci-maintenance` → `main` | 2026-12-05 | `1f964e5` | En verde |
 | [#24](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/24) | `docs: close Entrega 3 baseline preparation (DOC-D3-001)` | Documentación (DOC-D3-001, Entrega 3) | `docs/d3-baseline-closure` → `main` | 2026-12-05 | `c459747` | En verde |
+| [#25](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/25) | `chore: implement minimum viable development harness (HARNESS-002)` | Arnés de desarrollo (HARNESS-002, Entrega 3) | `chore/harness-002-mvh` → `main` | 2026-12-06 | `816ea56` | En verde (el E2E del primer intento falló; QA-D3-001) |
+| [#26](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/26) | `fix(e2e): ensure production SPA build fidelity (QA-D3-001)` | Calidad (QA-D3-001, Entrega 3) | `test/qa-d3-001-spa-build-production` → `main` | 2026-12-06 | `c348c4d` | En verde |
 
 Todas se fusionaron con *merge commit*, que es la estrategia habitual del repositorio. La PR #21 se fusionó **antes** que la #20, aunque tenga un número mayor.
 
@@ -5655,3 +5669,40 @@ Todas se fusionaron con *merge commit*, que es la estrategia habitual del reposi
 
 - **Revisión humana:** una revisión técnica independiente con ChatGPT (GPT-6.2) comprobó los metadatos de la PR, el diff y el estado de la CI de la PR, con el veredicto «APPROVED — Non-blocking findings» (R24-01 y R24-02). Los recuentos detallados de pruebas y la verificación de los *hashes* de la sesión privada son evidencia aportada por Claude Code: ChatGPT no los ejecutó ni los recalculó. Después, el Product Owner aprobó C1–C5 y autorizó el merge limitado al head revisado (Prompt 37). El merge se hizo desde la sesión de Claude Code con esa autorización (`merged_by`: el autor). GitHub no registra revisiones ni comentarios.
 - **Hallazgos aplazados:** R24-01 y R24-02 se corrigieron después, en HARNESS-002 (`docs/entrega-3-baseline.md` §14). La deuda aceptada (SEC-002 y CHORE-D3-002 a CHORE-D3-004) sigue sin cambios.
+
+**Pull Request 25**
+
+**#25 — `chore: implement minimum viable development harness (HARNESS-002)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/25)
+
+- **Rama:** `chore/harness-002-mvh` → `main`, desde la base `c459747` (`c45974720c2c65d8d9b4efad51abec1a4fcc4186`). Dos commits: `a061b83` (implementación) y `41274fc` (`41274fca590f05f33d0537b24345ab048620a9b4`, correcciones R25-01 a R25-04). Creada el 2026-12-06 a las 11:13:44 UTC y fusionada ese mismo día a las 12:03:31 UTC, con *merge commit* (`816ea56`, `816ea5653bf0e219616a43294912093a01f97725`) y `--match-head-commit 41274fc`. Sus padres son `c459747` y `41274fc`, y su árbol es idéntico al de `41274fc`.
+- **Propósito:** HARNESS-002, el arnés mínimo de desarrollo: cuatro skills de proyecto de invocación solo manual (`ticket-analysis`, `ticket-implementation`, `pr-preparation` y `controlled-merge`), los perfiles de validación de `CLAUDE.md` §11 y el cierre documental de DOC-D3-001. No es funcionalidad del producto. Prompts 39, 40, 40-A, 41 y 41-A.
+- **Tamaño:** 8 archivos (las cuatro skills nuevas, `CLAUDE.md`, `prompts.md`, `readme.md` y `docs/entrega-3-baseline.md`), +1343 y −12 líneas.
+- **Pruebas locales:** validación del arnés en repositorios desechables, con `gh` simulado: 39 ejecuciones aisladas de Claude Code (30 en el Prompt 39 y 9 en el 40), por unos 6,99 USD equivalentes según la herramienta, que no son un cargo confirmado. Las suites de la aplicación no se ejecutaron en local porque no cambia código; las cubrió la CI.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47642678371](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47642678371) | `pull_request` (`a061b83`) | 773/773, con Playwright 13/13. En verde |
+| [47644513034](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47644513034), intento 1 | `pull_request` (`41274fc`) | Comprobaciones en verde; E2E **en rojo**: 772/773, con dos `401` de `/api/auth/me` en `spa-build.signup.spec.ts:40`. `upload-artifact@v6` subió el informe (CHORE-D3-003) |
+| [47644513034](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47644513034), intento 2 | Reintento único autorizado del job fallido (HC3) | E2E en verde. Resultado combinado de la run: **773/773**. En verde |
+| [47647117390](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47647117390) | `push` a `main` tras el merge `816ea56` | **760/760 ejecutadas**; Playwright omitido por diseño. En verde |
+
+- **Revisión humana:** la revisión independiente con ChatGPT (GPT-6.2) encontró R25-01 a R25-04, corregidos en `41274fc` (decisiones HB1–HB6), y aprobó el head final con hallazgos no bloqueantes. El Product Owner aprobó HC1–HC6 (investigación y reintento único) y HD1–HD6, con el merge limitado al head revisado. El Prompt 41 paró sin fusionar porque la skill no se invocó de forma manual; el merge se hizo en el 41-A con la invocación correcta. GitHub no registra revisiones ni comentarios.
+
+**Pull Request 26**
+
+**#26 — `fix(e2e): ensure production SPA build fidelity (QA-D3-001)`** (https://github.com/GeraGalindo/AI4Devs-finalproject/pull/26)
+
+- **Rama:** `test/qa-d3-001-spa-build-production` → `main`, desde la base `816ea56` (`816ea5653bf0e219616a43294912093a01f97725`). Un commit (`47bd4d7`, `47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c`). Creada el 2026-12-06 a las 12:34:34 UTC y fusionada ese mismo día a las 12:43:14 UTC, con *merge commit* (`c348c4d`, `c348c4deb2a2f246197cdf711b49298e3085cc63`) y `--match-head-commit 47bd4d7`. Sus padres son `816ea56` y `47bd4d7`, y su árbol es idéntico al de `47bd4d7`. La rama de origen se conserva.
+- **Propósito:** QA-D3-001, la fidelidad del *build* de producción en el E2E `spa-build` y una salvaguarda contra las consultas de sesión duplicadas (2.6). Prompts 42–45.
+- **Tamaño:** 2 archivos (`e2e/playwright.config.ts` y `e2e/tests/spa-build.csp.spec.ts`), +18 y −3 líneas.
+- **Pruebas locales** (Prompt 43, Node 24.22.3): experimento E1 (4 ejecuciones en desarrollo, incluida la validación negativa, y 3 en producción) y 773/773 en la validación funcional completa; base de desarrollo intacta.
+- **GitHub Actions:**
+
+| Ejecución | Evento | Resultado |
+|-----------|--------|-----------|
+| [47650047354](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650047354) | `pull_request` (`47bd4d7`) | Node v24.22.3 y npm 11.19.1. Backend 268/268, frontend 337/337, salvaguardas 12/12, integración 143/143 y Playwright 13/13: **773/773**. Auditoría: 1 baja (SEC-002). Contrato de zonas en verde y diagnóstico solo informativo. En verde, sin reintentos |
+| [47650856327](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650856327) | `push` a `main` tras el merge `c348c4d` | **760/760 ejecutadas**; Playwright omitido por diseño. Migraciones sin deriva y salvaguardas de bases en verde. En verde |
+
+- **Revisión humana:** la revisión independiente con ChatGPT (GPT-6.2) dio «APPROVED — NON-BLOCKING FINDINGS». El Product Owner aceptó las observaciones como no bloqueantes y autorizó el merge limitado al head revisado (HH1–HH7). GitHub no registra revisiones ni comentarios.
+- **Observaciones resueltas en la documentación** (el cuerpo de la PR no se ha editado): **R26-01**, la introducción de la PR presenta con demasiada certeza la causa del incidente original: el mecanismo se confirmó, pero el fallo intermitente no se reprodujo; **R26-02**, el cuerpo de la PR dice que AC10 estaba pendiente porque se escribió antes de la CI; AC10 se cumplió con la run 47650047354 sobre el head exacto.

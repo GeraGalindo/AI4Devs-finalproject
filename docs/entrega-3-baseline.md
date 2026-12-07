@@ -4,7 +4,7 @@ Registro de la auditoría de base de la Entrega 3 (Prompt 31) y de la preparaci�
 
 - **Naturaleza:** es una **instantánea fechada** (2026-12-05), no un segundo *backlog*. El estado vivo de cada ticket sigue en `readme.md`, sección 6, y las reglas de producto en 1.2. Este documento no se actualiza con cada ticket; si hace falta, se añade una nota fechada.
 - **Alcance:** los hallazgos describen la **base inicial** (`c18642f`). Lo que cambió después, CHORE-D3-001 y esta documentación, se registra explícitamente como resultado posterior.
-- **Estado de DOC-D3-001:** en curso. D3-03 queda pendiente del merge de su PR y de la CI de `main`. *Actualización posterior: ver la nota fechada de §14.*
+- **Estado de DOC-D3-001:** en curso. D3-03 queda pendiente del merge de su PR y de la CI de `main`. *Actualización posterior: ver las notas fechadas de §14 y §15.*
 - **Etiquetas de estado:** las del Prompt 31. Para los tickets: DONE, PARTIAL y NOT STARTED. Para los requisitos: SATISFIED, PARTIAL, NOT SATISFIED y UNVERIFIED.
 
 ## 1. Base inicial y base preparada
@@ -284,3 +284,155 @@ Esta nota se añade después de la instantánea, sin reescribirla: las secciones
 
   **Criterio:** cero controles omitidos y cero operaciones no autorizadas. No hay un porcentaje mínimo de reducción.
 - **Marcha atrás:** si el piloto no compensa, se revertirían las skills en un cambio futuro autorizado, nunca de forma automática.
+
+## 15. Nota posterior (2026-12-06): cierre de HARNESS-002, QA-D3-001 y CHORE-D3-003
+
+Nota añadida en DOC-D3-002 (Prompt 46), sin reescribir las secciones anteriores. Los textos literales, las decisiones completas y los resultados de cada prompt están en `prompts.md` (Prompts 40 a 46); las fichas de las PR, en `readme.md` §7.
+
+### 15.1. Base técnica actual
+
+| Momento | Commit | CI de `main` |
+|---------|--------|--------------|
+| Cierre de HARNESS-002 (Prompt 41-A) | `816ea5653bf0e219616a43294912093a01f97725` (merge de la PR #25) | [#47647117390](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47647117390), `success`, 760/760 ejecutadas |
+| **Base actual**, cierre de QA-D3-001 (Prompt 45) | **`c348c4deb2a2f246197cdf711b49298e3085cc63`** (merge de la PR #26) | [#47650856327](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650856327), `success`, 760/760 ejecutadas |
+
+En las dos, Playwright se omite por diseño en los *push*. Las ramas de entrega no han cambiado y la rama final sigue sin existir (D3-09).
+
+### 15.2. Decisiones del Product Owner (2026-12-06)
+
+Decisiones de proceso y de calidad, **no requisitos de producto**: no modifican DP-01 a DP-17 ni D3-01 a D3-09.
+
+| Grupo | Prompt | Contenido |
+|-------|--------|-----------|
+| HB1–HB6 | 40 | Registro del Prompt 37 desde el mensaje recibido; evidencia inicial de compatibilidad; corregir R25-01 a R25-04 en la PR #25, repitiendo solo las pruebas afectadas; sin merge |
+| HC1–HC6 | 40-A | Aceptar R25; investigación de solo lectura del fallo del E2E; **un único** reintento del job fallido; abrir QA-D3-001; aceptar la evidencia de CHORE-D3-003; merge bloqueado |
+| HD1–HD6 | 41 y 41-A | Aceptar el 40-A; causa probable, no confirmada; cierre técnico de CHORE-D3-003; QA-D3-001 antes de DEV-005; merge de la PR #25 limitado a base y head; sincronización tras la CI |
+| HE1–HE6 | 42 | Cierre técnico de HARNESS-002; validación interactiva de `controlled-merge`; análisis de QA-D3-001; conservar `StrictMode` y las aserciones; documentación aplazada; DEV-005 espera a QA-D3-001 |
+| HF1–HF10 | 43 | Aceptar el análisis; implementar S1; experimento E1 progresivo (3 a 10 ejecuciones por entorno); salvaguarda del número de peticiones; aceptar la pérdida del diagnóstico de i18n en `spa-build`; solo dos archivos; implementación local sin commit |
+| HG1–HG8 | 44 | Aceptar E1, S1 y la validación local; alcance exacto de dos archivos; un commit y una PR; CI sobre el head exacto, sin reintentos |
+| HH1–HH7 | 45 | Aceptar la revisión y los criterios; R26-01 y R26-02 no bloqueantes; validación real de las cuatro skills; merge de la PR #26 limitado a base y head |
+| HI1–HI10 | 46 | Cierre técnico de QA-D3-001; primer ciclo completo del arnés; DOC-D3-002 solo documental en tres archivos; integridad histórica; cerrar CHORE-D3-003 y mantener abierta el resto de la deuda; arnés sin cambios hasta después de DEV-005; DEV-005 como prioridad |
+
+### 15.3. HARNESS-001 y HARNESS-002: cierre técnico
+
+- **HARNESS-001** (Prompt 38, H1–H6): la auditoría de §14 propuso cuatro skills y un modelo de autoridad. La revisión independiente añadió R38-01 a R38-04 (autoridad, alcance del diff, historial literal y compatibilidad).
+- **HARNESS-002** (Prompts 39–41-A, HA1–HA8 y HB–HD): cuatro skills de proyecto en `.claude/skills/`, todas con `disable-model-invocation: true`, sin `allowed-tools` ni permisos nuevos:
+
+  | Skill | Efectos que permite | Uso real |
+  |-------|---------------------|----------|
+  | `ticket-analysis` | Ninguno: solo lectura | Prompt 42 |
+  | `ticket-implementation` | Crear la rama autorizada y editar los archivos permitidos; sin commit | Prompts 43 y 46 |
+  | `pr-preparation` | Un commit, el push de la rama aprobada y una PR; nunca el merge | Prompt 44 |
+  | `controlled-merge` | Un merge fijado al head y, si se autoriza, el *fast-forward* de `main` local tras la CI | Prompts 41-A y 45 |
+
+  Invocar una skill no da permiso: cada fase necesita la autorización expresa del Product Owner en el mensaje. Cada informe registra el commit que carga la skill y su último commit (versiones en `prompts.md`).
+- **Revisión independiente de la PR #25:** R25-01 (`test:integration` obligatorio en el perfil funcional), R25-02 (verificar el merge en GitHub antes del `fetch`), R25-03 (identidad del repositorio, del origen y de la PR) y R25-04 (archivos permitidos frente a requeridos), corregidos en `41274fc`.
+- **Evidencia de la PR #25:**
+
+  | Dato | Valor |
+  |------|-------|
+  | Head final aprobado | `41274fca590f05f33d0537b24345ab048620a9b4` |
+  | *Merge commit* | `816ea5653bf0e219616a43294912093a01f97725`, 2026-12-06 12:03:31 UTC; padres `c459747` y `41274fc` |
+  | Alcance | 2 commits, 8 archivos, +1343 −12 |
+  | CI de la PR | [#47644513034](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47644513034): intento 1 con el E2E en rojo (772/773); intento 2, reintento único autorizado del job fallido, en verde. Evidencia combinada aceptada: 773/773 |
+  | CI de `main` | [#47647117390](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47647117390): 760/760 ejecutadas; Playwright omitido por diseño |
+
+- **Límite de la invocación manual:** en el Prompt 41, el comando llegó dentro de un texto pegado, la skill no se cargó y Claude Code paró antes del merge sin sustituir el procedimiento. Es evidencia de que la invocación solo manual funciona como se espera en ese caso, no una barrera de seguridad.
+
+### 15.4. Evaluación del arnés
+
+**Validación aislada de compatibilidad** (no son operaciones reales):
+
+| Prompt | Ejecuciones aisladas de Claude Code | Consumo equivalente informado por la herramienta |
+|--------|------------------------------------:|---------------------------------------------:|
+| 39 | 30 | ~5,10 USD |
+| 40 | 9 | ~1,89 USD |
+| **Total** | **39** | **~6,99 USD** |
+
+El consumo es un equivalente que informa la herramienta, **no un cargo confirmado** ni un coste añadido a la suscripción de Claude. **Limitaciones:** GitHub estaba simulado con un `gh` falso; cada escenario se ejecutó una sola vez y el modelo no es determinista; con `claude -p`, no en una sesión interactiva. Las simulaciones no demuestran que las reglas se apliquen a la fuerza.
+
+**Validación en operaciones reales:** el primer ciclo completo de un solo ticket fue **QA-D3-001**, con las cuatro skills (Prompts 42–45). Además, `controlled-merge` fusionó la PR #25 (41-A).
+
+| Prompt | Skill | Duración informada | Longitud aproximada de la instrucción manual (estimación del PO) | Caracteres medidos en el texto publicado |
+|--------|-------|-------------------:|----------------------------------------:|-----------------------------------------:|
+| 42 | `ticket-analysis` | 2 min 29 s | ~6 000 | 6 406 |
+| 43 | `ticket-implementation` | 5 min 56 s | ~8 500 | 9 260 |
+| 44 | `pr-preparation` | 3 min 10 s | ~9 000 | 9 696 |
+| 45 | `controlled-merge` | 2 min 52 s | ~9 500 | 9 234 |
+| **Total** | | **14 min 27 s** | **~33 000 (~8 300 *tokens* estimados)** | **34 596** |
+
+- **Duración:** la que informó la terminal; los registros de la sesión dan los mismos valores con ±1 s de diferencia. No incluye las decisiones del Product Owner ni las revisiones independientes.
+- **Tokens:** es una estimación de la instrucción escrita a mano. No incluye la expansión de las skills, las llamadas a herramientas, el contexto recuperado, la salida del modelo ni el resto del procesamiento.
+- **No se afirma un ahorro medido** de *tokens* ni ninguna reducción concreta (tampoco el 70–90 %).
+- **Resultado observado:** las cuatro skills se usaron en operaciones reales; no se informó de ninguna mutación no autorizada del repositorio durante el ciclo de QA-D3-001, que no necesitó reintentos de CI.
+- **DEV-005 sigue siendo el piloto funcional oficial** (§14). La optimización del arnés se evaluará después de DEV-005 (HI9). El arnés es un mecanismo de control operativo: no sustituye a los permisos de la plataforma ni a la revisión independiente.
+
+### 15.5. QA-D3-001: cierre técnico
+
+- **Incidente original:** run 47644513034 de la PR #25, intento 1. El escenario de registro de `spa-build` vio dos respuestas `401` de `GET /api/auth/me` en lugar de una. El código de la aplicación no había cambiado respecto al head anterior, que pasó. El E2E compilaba el frontend con `NODE_ENV=development`.
+- **Experimento E1** (Prompt 43):
+
+  | Entorno | Ejecuciones | Peticiones `GET /api/auth/me` por ejecución |
+  |---------|------------:|---------------------------------------------|
+  | *Bundle* de desarrollo | 3 | 2 iniciadas: 1 abortada y 1 terminada con `401` |
+  | *Bundle* de producción | 3 | 1 iniciada y terminada con `401` |
+  | Validación negativa (desarrollo con la salvaguarda) | 1 | 2: la salvaguarda falla como se espera |
+
+  En total, 4 ejecuciones en desarrollo y 3 en producción. *Bundles*: 544 902 bytes en desarrollo y 329 247 en producción. El runtime de desarrollo de Express y las salvaguardas de bases se conservan.
+- **Conclusiones** (resuelve R26-01):
+  - **defecto de fidelidad del *build*: confirmado**;
+  - **mecanismo de las peticiones duplicadas con React en desarrollo: confirmado** experimentalmente;
+  - **fallo intermitente original de dos respuestas: no reproducido**;
+  - **explicación del incidente original:** muy respaldada, pero no demostrada de forma concluyente. No se afirma que los fallos intermitentes queden eliminados para siempre.
+- **Solución S1:** `NODE_ENV=production` explícito en el comando de compilación de `spa-build` y `development` para el servidor Express; el escenario `/today` cuenta las peticiones iniciadas. Sin escenarios nuevos; `StrictMode`, las comprobaciones de seguridad, las aserciones existentes y el código de la aplicación no cambian.
+- **Evidencia de la PR #26:**
+
+  | Dato | Valor |
+  |------|-------|
+  | Rama | `test/qa-d3-001-spa-build-production`, conservada |
+  | Base y head | `816ea5653bf0e219616a43294912093a01f97725` y `47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c` |
+  | *Merge commit* | `c348c4deb2a2f246197cdf711b49298e3085cc63`, 2026-12-06 12:43:14 UTC |
+  | Alcance | 1 commit, 2 archivos, +18 −3 |
+  | CI de la PR | [#47650047354](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650047354), intento 1: backend 268, frontend 337, salvaguardas 12, integración 143 y Playwright 13: **773/773** |
+  | CI de `main` | [#47650856327](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650856327), intento 1: **760/760 ejecutadas**; Playwright omitido por diseño |
+  | Sincronización | `main` local por *fast-forward*, después de la CI de `main` |
+
+- **Criterios AC01–AC11:** los once se cumplen según la evidencia aceptada. **AC10** (CI de la PR sobre el head exacto, sin reintentos) se cumplió con la run 47650047354, aunque el cuerpo de la PR, escrito antes, lo marque como pendiente (resuelve R26-02).
+- **Limitaciones aceptadas:** sintaxis de POSIX; pérdida del diagnóstico de i18n, que solo existe en desarrollo, en `spa-build`; E2E final local sin trazas; fallo original sin reproducir; artefactos experimentales fuera del repositorio, que no se publican.
+
+### 15.6. Deuda técnica
+
+| ID | Estado | Evidencia o revisión |
+|----|--------|----------------------|
+| CHORE-D3-003 | **Cerrado** (HD3 y HI6) | `upload-artifact@v6` se ejecutó de verdad en la run 47644513034, intento 1, cuando falló el E2E: artefacto `playwright-report`, ID 15985856155, 1 020 033 bytes, *digest* SHA-256 `8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e`. Se verificó el 2026-12-06; el artefacto caduca el 2026-12-13 y después no se podrá volver a consultar |
+| SEC-002 | **Abierto**, aceptado temporalmente | Vulnerabilidad baja de `minimatch`; revisar antes de la entrega final |
+| CHORE-D3-002 | **Abierto** | Revisión de los *install scripts*; antes del despliegue |
+| CHORE-D3-004 | **Abierto** | Avisos `DEP0040` y `DEP0169`, observados en las runs 47650047354 y 47650856327 (PR #26) |
+
+Las observaciones de §11 (Dependabot, *code scanning* y protección de rama) siguen siendo observaciones, sin cambios autorizados.
+
+### 15.7. Estado funcional, cumplimiento y hoja de ruta
+
+- **HARNESS-002 y QA-D3-001 no son funcionalidad nueva del MVP.** El inventario de §3 no cambia: **4** terminados, **5** parciales y **30** sin empezar. Las cinco capacidades de §4 siguen igual: la 1 en parte y las otras cuatro sin empezar.
+- **Cumplimiento de la entrega oficial (§9):** ningún estado cambia. Siguen pendientes el despliegue, las *seeds*, las credenciales de demostración, la evidencia final y la rama final. La calidad del E2E existente mejora, pero sigue sin haber un E2E del recorrido principal.
+- **DP-01 a DP-17 y D3-01 a D3-09:** sin cambios. D3-04 (DEV-005) sigue aprobada y pendiente.
+- **Siguiente actividad funcional aprobada: DEV-005** (D3-04), que es también el piloto del arnés. No se abren otros incrementos de infraestructura sin aprobación (HI10).
+- **Hoja de ruta (§10), sin cambios:** DEV-005, Módulo 12 limitado, completar I1, I2 catálogo, I3 planificación, I4 ejecución, I5 ciclo de vida de las sesiones (camino crítico), I6 progreso, y el E2E integrado final, el despliegue y la documentación de la entrega. La definición de los programas (D3-08) y el análisis del despliegue (D3-06) siguen en paralelo.
+- **DOC-D3-002** (esta nota): implementado en local, **pendiente** de publicación, CI, revisión independiente y merge.
+
+### 15.8. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 37 | DOC-D3-001: merge controlado | Merge `c459747` (§14) |
+| 38 | HARNESS-001: auditoría | §14 |
+| 39 | HARNESS-002: implementación | PR #25, primer commit |
+| 40 | HARNESS-002: correcciones R25 | `41274fc`; E2E en rojo en el intento 1 |
+| 40-A | Investigación y reintento único | Intento 2 en verde; QA-D3-001 abierto; CHORE-D3-003 verificado |
+| 41 | Merge sin invocación manual | Parada segura, sin merge |
+| 41-A | Merge con `/controlled-merge` | Merge `816ea56` |
+| 42 | QA-D3-001: análisis | Causa probable y S1 propuesta |
+| 43 | QA-D3-001: implementación | E1 y S1, 773/773 en local |
+| 44 | QA-D3-001: PR | PR #26, CI 773/773 |
+| 45 | QA-D3-001: merge | Merge `c348c4d` |
+| 46 | DOC-D3-002 | En curso |
