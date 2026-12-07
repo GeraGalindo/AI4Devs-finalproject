@@ -62,7 +62,13 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 37 | DOC-D3-001: merge controlado y cierre técnico | **Prompts de la Entrega 3** | Ninguno (merge de la PR #24 y *fast-forward* de `main` local) |
 | 38 | HARNESS-001: auditoría del arnés de desarrollo (solo lectura) | **Prompts de la Entrega 3** | Ninguno |
 | 39 | HARNESS-002: arnés mínimo de desarrollo | **Prompts de la Entrega 3** | `.claude/skills/` (cuatro skills nuevas), `CLAUDE.md`, `docs/entrega-3-baseline.md`, `readme.md` y `prompts.md` |
-| 40 | HARNESS-002: correcciones de la revisión independiente (R25-01 a R25-04) (en curso) | **Prompts de la Entrega 3** | `CLAUDE.md`, `.claude/skills/controlled-merge/SKILL.md`, `.claude/skills/pr-preparation/SKILL.md` y `prompts.md` (PR #25) |
+| 40 | HARNESS-002: correcciones de la revisión independiente (R25-01 a R25-04) | **Prompts de la Entrega 3** | `CLAUDE.md`, `.claude/skills/controlled-merge/SKILL.md`, `.claude/skills/pr-preparation/SKILL.md` y `prompts.md` (PR #25) |
+| 41 | HARNESS-002: merge controlado (parada segura en el 41 y merge con la invocación manual en el 41-A) | **Prompts de la Entrega 3** | Ninguno (merge de la PR #25 y *fast-forward* de `main` local) |
+| 42 | QA-D3-001: análisis de solo lectura | **Prompts de la Entrega 3** | Ninguno |
+| 43 | QA-D3-001: implementación controlada | **Prompts de la Entrega 3** | `e2e/playwright.config.ts` y `e2e/tests/spa-build.csp.spec.ts` |
+| 44 | QA-D3-001: preparación controlada de la PR | **Prompts de la Entrega 3** | Los mismos dos archivos (PR #26) |
+| 45 | QA-D3-001: merge controlado | **Prompts de la Entrega 3** | Ninguno (merge de la PR #26 y *fast-forward* de `main` local) |
+| 46 | DOC-D3-002: cierre documental del arnés y de QA-D3-001 (en curso) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -83,6 +89,7 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 - **Prompts 31–36:** inauguran la sección «Prompts de la Entrega 3», después del Prompt 30 y antes del Anexo, para mantener el orden numérico. Los textos se recuperaron literalmente de los registros de las sesiones de Claude Code (Prompt 36-A). El texto recibido del Prompt 35 está truncado y no se reconstruye. El del Prompt 36 también llegó truncado, y su final lo envió el autor aparte, como corrección de transmisión. El Prompt 36-A es un paso auxiliar del 36, no un número nuevo. El resultado del Prompt 36 se registrará tras su revisión.
 - **Prompts 37–39:** se registran después del 36-A, en la misma sección. El 37 cierra técnicamente DOC-D3-001. El 38 y el 39 son HARNESS-001 y HARNESS-002, paquetes del arnés de desarrollo que no son tickets DEV. Sus textos salen del mensaje recibido en la sesión de Claude Code (37) y de los archivos distribuidos, con su *hash* comprobado (38 y 39).
 - **Prompt 40:** corrige en la misma PR #25 los hallazgos de la revisión independiente del Prompt 39. Se registra después del 39.
+- **Prompts 40-A a 46:** se registran después del 40, en orden. El 40-A y el 41-A son pasos auxiliares del 40 y del 41, como el 36-A, y no números nuevos. Los textos salen de los mensajes recibidos en la sesión de Claude Code, con su *hash*; los de las skills invocadas se forman con el nombre del comando y sus argumentos (convención descrita en el 41-A).
 
 ---
 
@@ -11396,6 +11403,1767 @@ END OF PROMPT 40.
 - **HB6:** sin merge hasta la revisión independiente y una autorización aparte; DEV-005 no empieza.
 
 **Resultado, validación y revisión humana:** **pendientes.** Se registrarán después de la revisión independiente del nuevo head y de la autorización del Product Owner, según la convención del archivo. Aquí no se documenta ningún merge ni resultado de CI futuros.
+
+**Actualización (2026-12-06, registrada en el Prompt 46).** Resultado del Prompt 40:
+
+- **Correcciones** (commit `41274fca590f05f33d0537b24345ab048620a9b4`, en la misma PR #25):
+  - **R25-01:** `CLAUDE.md` §7 y §11 hacen obligatorio `test:integration` en el perfil funcional;
+  - **R25-02:** `controlled-merge` verifica el merge primero en GitHub, sin `fetch` y sin suponer que el objeto existe en local;
+  - **R25-03:** `controlled-merge` y `pr-preparation` comprueban la identidad del repositorio, del origen (*fetch* y *push*) y de la PR;
+  - **R25-04:** `pr-preparation` distingue `permitidos` (lista máxima) de `requeridos` (lo que tiene que cambiar) y cubre todas las categorías del diff, con los dos lados de los renombrados.
+  - `ticket-implementation` quedó sin cambios, porque ya remitía al perfil de validación.
+- **Alcance acumulado de la PR #25:** 2 commits, 8 archivos, +1343 −12.
+- **Validación aislada:** 9 ejecuciones más de `claude -p` en repositorios desechables, con `gh` simulado y confinadas con `bwrap`, por unos **1,89 USD equivalentes** según la propia herramienta. Se combinaron T02 con T10 y T03 con T06. Con el Prompt 39, el arnés suma **39 ejecuciones aisladas y unos 6,99 USD equivalentes**. Es el consumo equivalente que informó la herramienta, **no un cargo confirmado** ni un coste añadido a la suscripción.
+- **CI de la PR** ([47644513034](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47644513034), intento 1): el job de comprobaciones pasó, pero el E2E **falló** (772/773). El escenario `spa-build.signup.spec.ts:40` vio dos respuestas `401` de `GET /api/auth/me` en lugar de una (aserción de la línea 91). El código de la aplicación era idéntico al de `a061b83`, cuya CI ([47642678371](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47642678371)) había pasado 13/13.
+- Claude Code no relanzó la CI ni diagnosticó más: paró y pidió una decisión.
+
+**Revisión humana:** el Product Owner aprobó HC1–HC6 (Prompt 40-A).
+
+**Prompt 40-A — HARNESS-002: investigación del fallo de la CI y reintento único (paso auxiliar del Prompt 40)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión. El modelo y la versión salen de los metadatos de la sesión, y son los mismos en los Prompts 40-A a 46.
+- **Objetivo:** investigar en solo lectura el fallo del E2E del intento 1 y ejecutar **un único** reintento del job fallido.
+- **Archivos afectados:** ninguno.
+- **Fuente del texto:** el mensaje pegado en la sesión. Se omiten las etiquetas de transporte que la interfaz pone alrededor de un texto pegado, porque no forman parte de él.
+- **Convención de los *hashes*** de esta entrada y de las siguientes: SHA-256 del texto en UTF-8, sin espacios ni saltos de línea al principio o al final, más un salto de línea final. Es la misma convención de los mensajes de los Prompts 38–40.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `c35889de958d824fb9fe991a9f4fd5dfc6247fb362e30391a8b3cb68656cade3`):
+
+````text
+# Prompt 40-A — Targeted CI Failure Investigation and Rerun
+
+## 1. Approved decisions and authorization
+
+The Product Owner has approved HC1–HC6:
+
+- HC1: Accept corrections R25-01 through R25-04.
+- HC2: Authorize read-only investigation of the Playwright failure.
+- HC3: Authorize exactly one rerun of the failed CI job.
+- HC4: Register QA-D3-001 as a suspected intermittent E2E failure, with root cause pending confirmation.
+- HC5: Accept CHORE-D3-003 evidence, subject to artifact verification.
+- HC6: Keep the merge blocked until independent review and explicit authorization.
+
+## 2. Expected baseline
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- PR: #25
+- Branch: `chore/harness-002-mvh`
+- Base: `c45974720c2c65d8d9b4efad51abec1a4fcc4186`
+- HEAD: `41274fca590f05f33d0537b24345ab048620a9b4`
+- Failed CI run: `47644513034`
+- Previous successful run: `47642678371`
+
+Verify repository identity, PR state, exact SHAs, workflow attempt, clean working tree and unchanged delivery branches before proceeding. Stop on any unexpected discrepancy.
+
+## 3. Read-only investigation
+
+Before rerunning CI:
+
+- Inspect the failed job logs and download the original Playwright artifact to a temporary directory outside the repository.
+- Verify artifact availability and integrity where possible, preserving the original failure evidence.
+- Inspect `spa-build.signup.spec.ts`, particularly the scenario at line 40 and the assertion at line 91.
+- Inspect the relevant frontend session restoration code and available Playwright trace.
+- Determine the sequence and context of the two `GET /api/auth/me` responses with status 401.
+- Assess whether the evidence suggests duplicate requests, a race condition, an overly restrictive assertion or an application defect.
+- Verify whether `upload-artifact@v6` successfully produced a usable artifact, as evidence for CHORE-D3-003.
+
+Distinguish confirmed facts from hypotheses. Do not modify the application or its tests.
+
+If the investigation identifies a material functional or security defect, stop and report it before rerunning.
+
+## 4. Single authorized rerun
+
+After preserving the original evidence and confirming the baseline remains unchanged, execute exactly once:
+
+```bash
+gh run rerun 47644513034 --failed \
+  --repo GeraGalindo/AI4Devs-finalproject
+```
+
+Verify the new attempt number, unchanged HEAD, event, jobs and final conclusion.
+
+Inspect the actual test results, including the previously failing scenario and the development database safeguard.
+
+If the rerun succeeds, report the original failure and subsequent success as evidence of intermittent behavior, not proof of root cause resolution.
+
+If it fails again, stop. Do not perform additional reruns.
+
+## 5. Scope restrictions
+
+- No tracked file modifications.
+- No commits, pushes, new branches or PRs.
+- No test changes, skipped assertions or CI configuration changes.
+- No additional isolated Claude executions unless separately authorized.
+- No merge.
+- No DEV-005 work.
+- No authentication changes or extra paid usage.
+
+Record QA-D3-001 and the CHORE-D3-003 evidence in the report for the next authorized documentation update. Do not edit documentation now.
+
+## 6. Final report
+
+Return the report in Spanish:
+
+A. Baseline verification.
+
+B. Original failure and Playwright evidence.
+
+C. Confirmed findings, hypotheses and root cause status.
+
+D. CHORE-D3-003 artifact verification.
+
+E. Rerun attempt, exact HEAD, CI results and test counts.
+
+F. QA-D3-001 proposed debt record, risks and recommended next action.
+
+G. Final repository state, limitations and deviations.
+
+H. Recommendation for PR #25: ready for independent review or still blocked.
+
+Stop and wait for independent review and Product Owner authorization.
+
+**END OF PROMPT 40-A.**
+````
+
+**Decisiones humanas:** HC1–HC6 están en el propio texto.
+
+**Resultado generado por la IA:**
+- **Base:** verificada, con el head `41274fc` y el árbol limpio.
+- **Evidencia original:** el artefacto `playwright-report` del intento 1 se descargó fuera del repositorio con su traza y sus logs.
+- **Hechos confirmados:**
+  - el *webServer* `spa-build` fijaba `NODE_ENV=development` en su `env`, y `npm run build` lo heredaba: Vite generaba un *bundle* de **desarrollo** de React (en la consola aparecía el aviso de React DevTools);
+  - antes del registro hubo dos `GET /api/auth/me` con `401`;
+  - el estado final de la aplicación era correcto. **No se encontró ningún defecto funcional ni de seguridad.**
+- **Hipótesis, sin confirmar:** el doble montaje de `StrictMode` en desarrollo lanza dos consultas de la sesión. `SessionProvider` aborta la primera al limpiar el efecto, y si sus cabeceras llegan antes que el aborto, la prueba registra dos `401`.
+- **Reintento único** (`gh run rerun 47644513034 --failed`): el intento 2 pasó. Los resultados combinados de la run son **773/773**, con Playwright 13/13. Se presentó como evidencia de un comportamiento intermitente, no como prueba de que la causa estuviera resuelta.
+- **CHORE-D3-003:** `upload-artifact@v6` subió de verdad el artefacto en el intento 1 (ID 15985856155, 1 020 033 bytes, *digest* `sha256:8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e`).
+- **Desviación declarada:** dos `vite build` locales, con la salida fuera del repositorio, para contrastar la hipótesis.
+
+**Revisión humana:** la revisión independiente con ChatGPT (GPT-6.2) aprobó el head exacto con hallazgos no bloqueantes. El Product Owner aprobó **HD1–HD6** (Prompts 41 y 41-A).
+
+**Prompt 41 — HARNESS-002: merge controlado (parada segura, sin invocación manual de la skill)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** fusionar la PR #25 con la skill `controlled-merge`.
+- **Archivos afectados:** ninguno. No hubo merge.
+- **Fuente del texto:** el mensaje pegado en la sesión, con la misma convención que el 40-A. La línea `/controlled-merge` iba **dentro del texto pegado**, así que la interfaz no la trató como un comando y la skill no se cargó.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `560495cb62fcb237962cbe44dc071db3a62cfb4c48ff528ef3b7ffae95895ccd`):
+
+```text
+/controlled-merge
+
+# Prompt 41 — HARNESS-002 Controlled Merge
+
+## Task parameters
+
+- Ticket: HARNESS-002
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- PR: #25
+- Branch: `chore/harness-002-mvh`
+- Approved base: `c45974720c2c65d8d9b4efad51abec1a4fcc4186`
+- Approved head: `41274fca590f05f33d0537b24345ab048620a9b4`
+- Synchronize local main: yes, fast-forward only after successful main CI.
+
+## Reviewed scope
+
+Exactly 2 commits, 8 files, +1343 / −12:
+
+- `.claude/skills/ticket-analysis/SKILL.md`
+- `.claude/skills/ticket-implementation/SKILL.md`
+- `.claude/skills/pr-preparation/SKILL.md`
+- `.claude/skills/controlled-merge/SKILL.md`
+- `CLAUDE.md`
+- `prompts.md`
+- `readme.md`
+- `docs/entrega-3-baseline.md`
+
+## Independent review evidence
+
+ChatGPT (GPT-6.2) independently reviewed the exact head, verified corrections R25-01 through R25-04, PR metadata, CI conclusion, individual job conclusions and artifact metadata.
+
+Verdict: APPROVED — Non-blocking findings.
+
+PR CI: run `47644513034`, attempt 2, success on the approved head. The original failed attempt remains part of the evidence. Combined results: 773/773 tests, including 13/13 Playwright tests.
+
+## Product Owner decisions and authorization
+
+HD1–HD6 are approved:
+
+- HD1: Accept Prompt 40-A results and the single authorized rerun.
+- HD2: Accept the probable explanation without declaring the root cause confirmed. QA-D3-001 remains open.
+- HD3: Accept technical closure of CHORE-D3-003. Artifact ID `15985856155`, SHA-256 `8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e`. Documentation remains pending.
+- HD4: Prioritize QA-D3-001 after HARNESS-002 and before DEV-005, as a separate ticket.
+- HD5: I explicitly authorize merging PR #25 in `GeraGalindo/AI4Devs-finalproject`, exclusively at head `41274fca590f05f33d0537b24345ab048620a9b4` and base `c45974720c2c65d8d9b4efad51abec1a4fcc4186`.
+- HD6: I authorize post-merge verification and local main synchronization by fast-forward only, after successful main CI.
+
+## CI policy and accepted exceptions
+
+Apply the existing repository CI policy without modifications.
+
+- PR CI: both mandatory jobs successful on the exact approved head.
+- Main CI: mandatory checks successful; Playwright may be skipped only as specified by the existing workflow.
+- Preserve the original E2E failure and subsequent successful rerun as evidence.
+- SEC-002 remains temporarily accepted.
+- CHORE-D3-002 and CHORE-D3-004 remain open.
+- CHORE-D3-003 is technically verified.
+- QA-D3-001 remains open; no test changes are authorized.
+
+No additional reruns are authorized.
+
+## Execution and acceptance
+
+Follow the complete `controlled-merge` skill from the approved head.
+
+Confirm that the skill was actually loaded and manually invoked. Report its repository commit and last modifying commit. If skill loading cannot be established, stop before merging; do not silently substitute another procedure.
+
+All skill preconditions and postconditions are mandatory, including exact repository identity, base and head, reviewed scope, CI evidence, actual merge parents and tree, protected branches, source branch preservation and main CI.
+
+No documentation edits, additional commits, branch deletion, configuration changes, QA-D3-001 implementation or DEV-005 work are authorized.
+
+Return the skill's required report in Spanish, including the interactive invocation evidence, any deviations, and the documentation items pending for Prompts 39–41 and 40-A.
+
+Stop and wait for independent closure verification.
+
+**END OF PROMPT 41.**
+```
+
+**Decisiones humanas:** HD1–HD6 están en el propio texto.
+
+**Resultado generado por la IA:** **parada segura antes del merge.**
+- El mensaje no traía la expansión de la skill: ni el bloque del comando ni el contenido con los argumentos sustituidos.
+- La skill tiene `disable-model-invocation: true` y el modelo no puede cargarla por su cuenta. Leer el `SKILL.md` y seguirlo habría sido la sustitución que el propio prompt prohibía.
+- Solo hizo comprobaciones locales de solo lectura: el head era `41274fc` y la skill no tenía cambios locales. No hubo ninguna mutación.
+- Explicó cómo invocar la skill escribiendo el comando fuera del texto pegado.
+
+**Revisión humana:** el Product Owner repitió la invocación como Prompt 41-A, sin ampliar la autorización.
+
+**Prompt 41-A — HARNESS-002: merge controlado con la invocación manual de la skill**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** el del Prompt 41, con la invocación corregida.
+- **Archivos afectados:** ninguno. Hubo un merge de la PR #25 y un *fast-forward* de `main` local.
+- **Fuente del texto:** la invocación real del comando `/controlled-merge`.
+  - El registro de la sesión guarda el nombre del comando y sus argumentos en campos separados, no la línea tecleada. El literal se forma con el nombre del comando, un espacio y los argumentos tal cual. Se da también el *hash* de los argumentos solos.
+  - La **expansión de la skill** consta en el registro, en un mensaje con «Argumentos recibidos: …». No se publica: es el `SKILL.md` versionado con los argumentos sustituidos.
+  - **Versión de la skill:** cargada desde el commit `41274fca590f05f33d0537b24345ab048620a9b4`, que es también su último commit, sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `7f007f420af7af44a5ca9795a6fe2c06a6a424dc61fd0e223b6ffc157002b0a3`; SHA-256 de los argumentos solos, sin salto de línea final: `3d1c76d7d14d969568f8e44160fbf738f52a9de46d0c9014118748effd9f904d`):
+
+```text
+/controlled-merge repo=GeraGalindo/AI4Devs-finalproject pr=25 rama=chore/harness-002-mvh base=c45974720c2c65d8d9b4efad51abec1a4fcc4186 head=41274fca590f05f33d0537b24345ab048620a9b4 sincronizar=sí
+
+Ticket: HARNESS-002.
+
+Reviewed scope: exactly 2 commits, 8 files, +1343 / −12.
+
+- .claude/skills/ticket-analysis/SKILL.md
+- .claude/skills/ticket-implementation/SKILL.md
+- .claude/skills/pr-preparation/SKILL.md
+- .claude/skills/controlled-merge/SKILL.md
+- CLAUDE.md
+- prompts.md
+- readme.md
+- docs/entrega-3-baseline.md
+
+Independent review: ChatGPT (GPT-6.2) verified the exact head, corrections R25-01 through R25-04, PR metadata, CI conclusion, individual job conclusions and artifact metadata.
+
+Verdict: APPROVED — Non-blocking findings.
+
+PR CI: run 47644513034, attempt 2, success on the approved head. Combined results: 773/773, including 13/13 Playwright tests. Preserve the original failed attempt.
+
+Product Owner decisions HD1–HD6:
+
+- HD1: Accept Prompt 40-A and the single authorized rerun.
+- HD2: Accept the probable explanation without declaring the root cause confirmed. QA-D3-001 remains open.
+- HD3: Accept technical closure of CHORE-D3-003. Artifact 15985856155, SHA-256 8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e. Documentation remains pending.
+- HD4: Prioritize QA-D3-001 after HARNESS-002 and before DEV-005.
+- HD5: I explicitly authorize merging PR #25 in GeraGalindo/AI4Devs-finalproject, exclusively at head 41274fca590f05f33d0537b24345ab048620a9b4 and base c45974720c2c65d8d9b4efad51abec1a4fcc4186.
+- HD6: I authorize post-merge verification and local main synchronization by fast-forward only after successful main CI.
+
+CI policy: both mandatory PR jobs successful on the exact head. Main CI must pass all mandatory checks; Playwright may be skipped only as specified by the existing workflow.
+
+Accepted exceptions: SEC-002 temporarily accepted; CHORE-D3-002 and CHORE-D3-004 remain open; CHORE-D3-003 technically verified; QA-D3-001 remains open.
+
+Acceptance criteria: all controlled-merge skill preconditions and postconditions, including repository identity, exact base and head, reviewed scope, CI evidence, actual merge parents and tree, source branch preservation, unchanged delivery branches and successful main CI.
+
+Confirm actual manual skill invocation and report the loaded repository commit and last modifying commit. If invocation cannot be established, stop before merging.
+
+No additional reruns, documentation edits, commits, branch deletion, configuration changes, QA-D3-001 implementation or DEV-005 work are authorized.
+
+Record this invocation as Prompt 41-A, correcting the invocation method of Prompt 41 without expanding its authorization.
+
+Return the required report in Spanish. Stop and wait for independent closure verification.
+
+END OF PROMPT 41-A.
+```
+
+**Decisiones humanas:** HD1–HD6, repetidas en el propio texto.
+
+**Resultado generado por la IA:**
+- **Comprobaciones previas:** todas en PASS (identidad, base `c459747`, head `41274fc`, alcance de 2 commits y 8 archivos con +1343 −12, CI de la PR en verde en el intento 2, ramas de entrega y ajustes).
+- **Merge:** `gh pr merge 25 --merge --match-head-commit 41274fca…`, ejecutado una vez. No imprimió nada, así que consultó el estado remoto antes de seguir.
+  - *Merge commit* `816ea5653bf0e219616a43294912093a01f97725`, el 2026-12-06 a las 12:03:31 UTC.
+  - Padres `c459747` y `41274fc`, en ese orden; árbol idéntico al del head; los 2 commits de la PR más el merge; rama de origen conservada.
+- **CI de `main`** ([47647117390](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47647117390)): 760/760 ejecutadas; Playwright omitido por diseño.
+- **Sincronización:** `main` local avanzó a `816ea56` por *fast-forward*.
+- **HARNESS-002 queda cerrado técnicamente.**
+- **Limitación:** `--match-head-commit` fija el head, no la base de forma atómica; los padres verificados confirman que la base no cambió.
+
+**Revisión humana:** la verificación independiente del cierre fue favorable. El Product Owner aprobó **HE1–HE6** (Prompt 42).
+
+**Prompt 42 — QA-D3-001: análisis de solo lectura**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** analizar el fallo intermitente del E2E y la fidelidad del *build* de producción, sin ejecutar nada.
+- **Archivos afectados:** ninguno.
+- **Fuente del texto:** la invocación real de `/ticket-analysis`, con la misma convención que el 41-A. La expansión de la skill consta en el registro y no se publica.
+- **Versión de la skill:** cargada desde `816ea5653bf0e219616a43294912093a01f97725`; último commit de la skill `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `977fed0ef6d7059f66b692424b16b20d768c0f9896bc63ed5eccf6476393ca53`; de los argumentos solos: `6a6e23a0d400645d3aa89b2907a00df142cf8fb4b0573262f15ecaf2398075cc`):
+
+```text
+/ticket-analysis ticket=QA-D3-001 repo=GeraGalindo/AI4Devs-finalproject base=816ea5653bf0e219616a43294912093a01f97725 alcance=read-only investigation of intermittent E2E failure and production-build fidelity
+
+# Prompt 42 — QA-D3-001 Read-Only Analysis
+
+## 1. Product Owner authorization
+
+HE1–HE6 are approved:
+
+- HE1: Accept technical closure of HARNESS-002.
+- HE2: Accept interactive validation of controlled-merge.
+- HE3: Authorize read-only analysis of QA-D3-001 using ticket-analysis.
+- HE4: Preserve StrictMode and existing assertions. Prioritize root cause confirmation.
+- HE5: Defer pending documentation updates to the next authorized increment.
+- HE6: Keep DEV-005 pending until QA-D3-001 is resolved. DEV-005 remains the official functional harness pilot.
+
+Confirm actual manual invocation and expansion of the ticket-analysis skill. Report its version according to the skill. Stop if invocation cannot be established.
+
+Expected baseline: clean main at the approved SHA, synchronized with origin/main, zero stashes, no open PRs, unchanged delivery branches and no final delivery branch.
+
+## 2. Ticket context and evidence
+
+QA-D3-001 is an approved maintenance ticket originating from Prompts 40 and 40-A and decisions HC4, HD2 and HD4. Its formal documentation is pending.
+
+Use those specific reports and decisions as the ticket specification where readme.md does not yet contain a dedicated entry. Do not invent missing requirements or edit documentation.
+
+Known evidence:
+
+- PR #25, CI run 47644513034, attempt 1: 772/773 tests passed.
+- Failing scenario: spa-build.signup.spec.ts:40, assertion at line 91.
+- Two GET /api/auth/me responses returned HTTP 401 before successful registration.
+- Attempt 2: 773/773 combined results after one authorized rerun.
+- Application code was unchanged between the successful and failed revisions.
+- Playwright artifact: 15985856155.
+- Artifact SHA-256: 8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e.
+- Original evidence and temporary comparison builds were preserved during Prompt 40-A.
+
+Previous investigation identified a probable interaction between NODE_ENV=development, React StrictMode, SessionProvider effect cleanup and request cancellation timing.
+
+Root cause remains unconfirmed.
+
+## 3. Analysis objectives
+
+Inspect the relevant code, configuration, existing tests and preserved evidence.
+
+Answer the following questions:
+
+### A. Build fidelity
+
+- Does the spa-build Playwright project actually compile a development React bundle?
+- How does NODE_ENV propagate through the Playwright webServer, npm scripts, Vite build and Express server?
+- Is the current spa-build project representative of the intended production deployment?
+- Why does the E2E server require its current runtime environment?
+
+### B. Session behavior
+
+- Trace the SessionProvider lifecycle, effect cleanup, AbortController and generation counter.
+- Determine whether StrictMode explains the observed duplicate 401 responses.
+- Distinguish duplicate network activity from incorrect application state.
+- Assess whether the evidence indicates a functional or security defect.
+- Identify what additional evidence would be necessary to confirm the root cause.
+
+### C. Proposed correction
+
+Evaluate separating the frontend build environment from the backend runtime environment.
+
+Determine whether this can:
+
+- Produce a genuine production frontend bundle.
+- Preserve the existing E2E database safeguards.
+- Preserve authentication, cookies, CSRF, routing and session restoration behavior.
+- Keep StrictMode enabled.
+- Preserve the current assertions and test coverage.
+- Avoid introducing production-only behavior into the test server unintentionally.
+
+Compare this approach with other justified alternatives, including changing the assertion. Do not recommend weakening an assertion merely to obtain a green CI.
+
+### D. Validation strategy
+
+Propose a minimal, risk-based validation plan that establishes:
+
+- Whether the root cause can be reproduced.
+- Whether spa-build serves a production React bundle.
+- Whether registration and session restoration remain correct.
+- Whether the duplicate 401 failure is eliminated under the proposed conditions.
+- Whether database isolation and security safeguards remain intact.
+
+Distinguish deterministic checks from repeated executions intended to detect intermittent behavior.
+
+Identify the minimum number of useful executions and explain their limitations. Do not propose excessive test repetition or new tests without a clear purpose.
+
+## 4. Scope and restrictions
+
+Follow the read-only restrictions of ticket-analysis.
+
+- No file edits, including temporary source files.
+- No new builds, test executions, browser reproductions or server processes in this phase.
+- No database mutations or migrations.
+- No dependency installations.
+- No fetch that moves references.
+- No branches, commits, pushes, PRs or merges.
+- No CI reruns.
+- No changes to StrictMode, assertions or configuration.
+- No DEV-005 work.
+- No additional isolated Claude executions or extra paid usage.
+
+You may inspect previously generated artifacts and temporary builds if they remain available.
+
+If confirming the root cause requires a new execution or write operation, describe the exact experiment, expected evidence, risks and required authorization. Do not execute it.
+
+If the preserved evidence is unavailable, report the limitation without reconstructing or inventing it.
+
+## 5. Required report
+
+Follow the ticket-analysis reporting format in Spanish.
+
+Additionally include:
+
+- Root cause status: CONFIRMED, PROBABLE or UNDETERMINED, with supporting evidence.
+- Build environment versus runtime environment analysis.
+- Proposed solution and alternatives.
+- Maximum allowed file list and mandatory changed-file subset proposed for implementation.
+- Risk-based validation plan and estimated execution effort.
+- Proposed acceptance criteria, all marked PENDING until implementation.
+- Explicit decisions required from the Product Owner.
+- Skill invocation evidence and approximate manual prompt length or token usage, if observable.
+- Pending documentation items from HARNESS-002, without modifying them.
+
+Separate confirmed facts, hypotheses and recommendations.
+
+Confirm the repository remains unchanged.
+
+Stop and wait for independent review and Product Owner approval. Do not invoke ticket-implementation or any other skill.
+
+END OF PROMPT 42.
+```
+
+**Decisiones humanas:** HE1–HE6 están en el propio texto. QA-D3-001 nace de HC4, HD2 y HD4.
+
+**Resultado generado por la IA:**
+- **Defecto de fidelidad del *build*: confirmado** por la lectura del código. El `env` del *webServer* `spa-build` llega a `npm run build` y Vite compila React en modo desarrollo.
+- **El backend tiene que seguir en `development`:** en producción exige un `APP_ORIGIN` con `https` y un `JWT_SECRET` real, usa la *cookie* `__Host-session` (que necesita `Secure`) y añade HSTS y `upgrade-insecure-requests`, incompatibles con `http://localhost`.
+- **Causa del incidente: PROBABLE**, con confianza alta. El mecanismo de `StrictMode` y del aborto en `SessionProvider` explica las dos peticiones; el fallo intermitente no se había reproducido.
+- **Solución propuesta (S1):** separar los dos entornos en la configuración del E2E: `NODE_ENV=production` solo para el *build* y `development` para el servidor Express. Se descartó relajar la aserción para conseguir una CI en verde.
+- **Experimento E1 propuesto,** con repeticiones progresivas, y una lista de dos archivos.
+- Criterios propuestos, todos en PENDING. El repositorio no cambió.
+
+**Revisión humana:** la revisión independiente aceptó el análisis. El Product Owner aprobó **HF1–HF10** (Prompt 43).
+
+**Prompt 43 — QA-D3-001: implementación controlada**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** ejecutar E1, implementar S1 y añadir la salvaguarda del número de peticiones, sin commit.
+- **Archivos afectados:** `e2e/playwright.config.ts` y `e2e/tests/spa-build.csp.spec.ts`.
+- **Fuente del texto:** la invocación real de `/ticket-implementation`, con la misma convención que el 41-A. La expansión consta en el registro y no se publica.
+- **Versión de la skill:** cargada desde `816ea5653bf0e219616a43294912093a01f97725`; último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `aab9600738fc169864d43a5cdef8015b4851560646a55c31411c9c302bc4a7b9`; de los argumentos solos: `fe55650153532f63bd223df1c9e1271e868559b2037fa5dd11dc3fa2b90680e9`):
+
+```text
+/ticket-implementation ticket=QA-D3-001 repo=GeraGalindo/AI4Devs-finalproject base=816ea5653bf0e219616a43294912093a01f97725 rama=test/qa-d3-001-spa-build-production decisiones=HF1-HF10 archivos=e2e/playwright.config.ts,e2e/tests/spa-build.csp.spec.ts criterios=AC01-AC11 perfil=funcional
+
+# Prompt 43 — QA-D3-001 Controlled Implementation
+
+## 1. Product Owner authorization
+
+I explicitly authorize the local implementation and validation of QA-D3-001 under the following approved decisions:
+
+- HF1: Accept Prompt 42 analysis. Build fidelity defect confirmed; root cause probable with high confidence.
+- HF2: Implement S1. Separate build and server runtime environments exclusively in the E2E configuration.
+- HF3: Execute progressive experiment E1. Start with three executions per environment, increasing only when justified, up to ten per environment. Local builds, test servers and test database preparation are authorized under existing safeguards.
+- HF4: Add an initial GET /api/auth/me request-count safeguard to the existing test, without removing assertions or adding another E2E scenario.
+- HF5: Accept the loss of development-only i18n console diagnostics in spa-build. Preserve existing coverage elsewhere.
+- HF6: Restrict implementation to the two authorized files.
+- HF7: Apply the eleven acceptance criteria below and complete functional validation, including E2E.
+- HF8: Create only test/qa-d3-001-spa-build-production from the approved base.
+- HF9: Defer all documentation changes to a separate authorized closure after the technical merge.
+- HF10: Authorize local implementation only. No commit, push, PR or merge.
+
+Confirm actual manual invocation and expansion of ticket-implementation. Follow its complete procedure and report its version.
+
+Expected initial state: clean main at the approved SHA, synchronized with origin/main, zero stashes, no open PRs, unchanged delivery branches and no final delivery branch.
+
+## 2. Authorized scope
+
+Maximum allowed files and mandatory changed-file subset:
+
+- e2e/playwright.config.ts
+- e2e/tests/spa-build.csp.spec.ts
+
+Both files must change.
+
+No changes to application code, dependencies, package scripts, CI workflows, CLAUDE.md, readme.md, prompts.md or other documentation.
+
+Use Node v24.22.3 without changing global defaults.
+
+## 3. Experiment E1 and implementation
+
+Use Prompt 42 findings and the preserved Prompt 40-A evidence.
+
+### A. Baseline experiment
+
+Before applying S1, establish the development-build baseline using the existing /today scenario in spa-build.csp.spec.ts.
+
+- Execute three repetitions initially.
+- Capture traces and count initiated GET /api/auth/me requests, received responses and aborted requests separately.
+- Use isolated browser contexts.
+- Verify that the served bundle contains development React.
+- Preserve the original assertions and report every result, including expected diagnostic failures.
+
+Do not require reproduction of the exact intermittent assertion failure if the request lifecycle provides sufficient causal evidence.
+
+Use only the existing test infrastructure and authorized test databases.
+
+### B. Implement S1
+
+In e2e/playwright.config.ts, explicitly set NODE_ENV=production for the build command while preserving NODE_ENV=development for the subsequent Express server.
+
+Expected approach:
+
+NODE_ENV=production npm run build && node --env-file-if-exists=backend/.env backend/dist/server.js
+
+Preserve the existing webServer environment, ports, database URL, timeouts, server isolation and security configuration.
+
+Update the adjacent comment if needed to explain the separation.
+
+Do not change global build scripts or introduce dependencies.
+
+### C. Production-build experiment
+
+Repeat the same /today scenario three times with the corrected build configuration, before adding the permanent request-count assertion.
+
+Verify:
+
+- Production React bundle is served.
+- Exactly one initial GET /api/auth/me request is initiated in the validated scenario.
+- The existing expected 401 assertion passes.
+- Express retains its development runtime behavior.
+- Existing database safeguards remain effective.
+
+Compare development and production observations.
+
+If evidence is insufficient, justify additional repetitions before executing them. Maximum ten executions per environment for E1, including the initial three.
+
+Do not repeat builds unnecessarily.
+
+Classify the root cause as CONFIRMED, PROBABLE or UNDETERMINED according to the actual evidence. Distinguish confirmation of the duplicate-request mechanism from reproduction of the original intermittent failure.
+
+### D. Permanent regression safeguard
+
+Extend the existing /today test in e2e/tests/spa-build.csp.spec.ts.
+
+Count initiated GET /api/auth/me requests, not only received 401 responses.
+
+Register the observer before navigation. Evaluate the count at a justified synchronization point after session restoration and navigation have settled.
+
+Preserve all existing assertions, CSP checks and page-problem checks.
+
+Do not add arbitrary sleeps, polling that can pass prematurely, retries, broad error allowances or another E2E scenario.
+
+If a reliable assertion cannot be implemented within the two authorized files, stop and request a decision.
+
+## 4. Validation
+
+Apply the functional Definition of Done in CLAUDE.md.
+
+Mandatory local validation:
+
+- npm run lint
+- npm run typecheck
+- npm run test
+- npm run test:integration
+- npm run build
+- npm run test:e2e
+
+Use the existing test database safeguards and preparation commands.
+
+Verify database targets before any database preparation or migration. Do not write to the development database. Preserve existing development database contents and verify the relevant isolation evidence.
+
+Verify production bundle fidelity using meaningful build and runtime evidence. Historical asset filenames and the absence of the React DevTools message are supporting evidence, not sufficient standalone acceptance criteria.
+
+Verify the permanent request-count safeguard through the final E2E execution.
+
+If feasible within the authorized experiment budget, demonstrate that the safeguard detects the development-mode duplicate-request behavior without permanently reverting the correction. Otherwise report that negative validation as UNVERIFIED.
+
+Expected E2E scenario count remains 13. Do not change tests merely to achieve a green result.
+
+No CI execution or rerun is authorized.
+
+## 5. Acceptance criteria
+
+AC01 — spa-build serves a production React bundle, supported by verifiable evidence.
+
+AC02 — E2E backend retains NODE_ENV=development and existing safeguards.
+
+AC03 — Root cause mechanism is experimentally confirmed, or remaining uncertainty is explicitly documented.
+
+AC04 — Exactly one initial GET /api/auth/me request in the validated production-build scenario.
+
+AC05 — StrictMode and all existing assertions remain unchanged.
+
+AC06 — Permanent safeguard detects duplicate initial session requests; report the evidence and any unverified negative validation.
+
+AC07 — Registration, session restoration, cookies, CSRF and CSP remain correct.
+
+AC08 — Development database remains intact.
+
+AC09 — Mandatory functional validation and complete E2E pass locally.
+
+AC10 — PR CI passes on the exact published head without unauthorized reruns. PENDING in this phase.
+
+AC11 — Only the two authorized technical files are modified.
+
+## 6. Restrictions and stopping conditions
+
+Follow all ticket-implementation restrictions.
+
+- No commit, staging for publication, push, PR or merge.
+- No changes to main, delivery branches or repository settings.
+- No documentation edits.
+- No dependency installation or updates.
+- No StrictMode or SessionProvider changes.
+- No weakening of existing assertions or security safeguards.
+- No additional isolated Claude executions, extra paid usage or authentication changes.
+- No DEV-005 work.
+
+Expected diagnostic failures during the development baseline are evidence, not authorization to repair unrelated tests.
+
+Stop on unexpected changes, unsafe database targets, material functional or security defects, scope expansion, or mandatory validation failures that cannot be corrected within the authorized scope.
+
+Preserve unexpected files and evidence. Do not delete them to obtain a clean scope check.
+
+## 7. Required report
+
+Follow the ticket-implementation reporting format in Spanish.
+
+Additionally report:
+
+- Manual skill invocation evidence and version.
+- E1 results by environment and execution, including initiated, completed and aborted requests.
+- Actual number of builds and repetitions.
+- Root cause classification and remaining uncertainty.
+- Exact technical diff and explanation of the permanent safeguard.
+- Local validation commands, results and test counts.
+- Database isolation evidence.
+- AC01–AC11 status, separating PASS, FAIL, UNVERIFIED and PENDING.
+- Final branch, HEAD, staged, unstaged and untracked changes.
+- Relevant generated artifacts and any limitations.
+- Execution duration and approximate prompt length or token usage, if observable.
+- Documentation pending for HARNESS-002 and QA-D3-001, including this prompt and HF1–HF10.
+
+Stop with the authorized local changes uncommitted.
+
+Wait for independent review and Product Owner authorization before invoking pr-preparation.
+
+END OF PROMPT 43.
+```
+
+**Decisiones humanas:** HF1–HF10 están en el propio texto.
+
+**Resultado generado por la IA:**
+- **Experimento E1** (escenario `/today` de `spa-build.csp.spec.ts`, en contextos de navegador aislados):
+
+  | Entorno | Ejecuciones | `GET /api/auth/me` por ejecución | Resultado |
+  |---------|------------:|----------------------------------|-----------|
+  | *Bundle* de desarrollo | 3 | 2 iniciadas: 1 abortada antes de las cabeceras y 1 con `401` | La prueba pasó |
+  | *Bundle* de producción (S1) | 3 | 1 iniciada y terminada con `401` | La prueba pasó |
+  | Validación negativa: *bundle* de desarrollo con la salvaguarda nueva | 1 | 2 | Falló como se esperaba: «Expected length: 1, Received length: 2» |
+
+  En total, 4 ejecuciones en desarrollo y 3 en producción. *Bundles*: 544 902 bytes en desarrollo y 329 247 en producción. Las cabeceras de Express fueron idénticas en los dos casos (sin HSTS ni `upgrade-insecure-requests`).
+- **Mecanismo de las peticiones duplicadas: confirmado** de forma experimental. **El fallo intermitente original no se reprodujo.**
+- **S1:** el comando del *webServer* `spa-build` pasa a `NODE_ENV=production npm run build && node … backend/dist/server.js`, y el `env` sigue en `development` para Express.
+- **Salvaguarda permanente:** el escenario `/today` cuenta las peticiones `GET /api/auth/me` **iniciadas**, con el observador registrado antes de navegar, y exige exactamente una después del punto de sincronización existente. Sin pausas fijas ni escenarios nuevos; `StrictMode`, `SessionProvider` y las aserciones existentes, sin cambios.
+- **Validación local:** *lint* y *typecheck* en verde; backend 268, frontend 337, salvaguardas 12, integración 143, *build* y Playwright 13: **773/773**. La base de desarrollo quedó idéntica antes y después (instantáneas comparadas).
+- AC01–AC09 y AC11 en PASS; AC10 (CI de la PR) en PENDING. Sin commit.
+- **Desviaciones declaradas:** la validación negativa usó una configuración temporal fuera del repositorio; el primer intento de E1 tenía mal la opción `--project` y no llegó a compilar ni a ejecutar nada; el E2E final local no generó trazas, porque npm consumió las opciones.
+
+**Revisión humana:** la revisión independiente aceptó la implementación. El Product Owner aprobó **HG1–HG8** (Prompt 44).
+
+**Prompt 44 — QA-D3-001: preparación controlada de la PR**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** un commit, el push de la rama aprobada, una PR y la verificación de su CI.
+- **Archivos afectados:** los dos del Prompt 43, confirmados en un commit.
+- **Fuente del texto:** la invocación real de `/pr-preparation`, con la misma convención que el 41-A. La expansión consta en el registro y no se publica.
+- **Versión de la skill:** cargada desde `816ea5653bf0e219616a43294912093a01f97725`; último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `6f1c2c1c197a2f5daf19e8cb0cf973778e88c683857852d8481385e0d5518e0b`; de los argumentos solos: `74613270b39bb0712ec27f56ecdead95ef6acabb10ba2659c3e98a31ae2d0415`):
+
+```text
+/pr-preparation repo=GeraGalindo/AI4Devs-finalproject ticket=QA-D3-001 rama=test/qa-d3-001-spa-build-production base=816ea5653bf0e219616a43294912093a01f97725 permitidos=e2e/playwright.config.ts,e2e/tests/spa-build.csp.spec.ts requeridos=e2e/playwright.config.ts,e2e/tests/spa-build.csp.spec.ts alcance=exacto criterios=AC01-AC11 evidencia=Prompt43 perfil=funcional titulo="fix(e2e): ensure production SPA build fidelity (QA-D3-001)"
+
+# Prompt 44 — QA-D3-001 Controlled PR Preparation
+
+## 1. Product Owner authorization
+
+I explicitly authorize staging the two approved files, creating one commit, pushing only the approved branch and opening one PR against main in GeraGalindo/AI4Devs-finalproject.
+
+The following decisions are approved:
+
+- HG1: Accept E1 results. Duplicate-request mechanism experimentally confirmed; original intermittent failure not reproduced.
+- HG2: Accept S1 and the permanent request-count safeguard, including positive and negative validation.
+- HG3: Accept reported deviations and limitations. Do not repeat tests solely to obtain final E2E traces.
+- HG4: Accept Prompt 43 local validation: 773/773 tests and ten satisfied acceptance criteria. AC10 remains pending.
+- HG5: Exact technical scope of two files. Both permitted and required.
+- HG6: Authorize pr-preparation, including diff verification, one commit, branch publication and one PR.
+- HG7: Require successful CI on the exact published head. No unauthorized reruns, repairs or merge.
+- HG8: Preserve E1 evidence and defer documentation to a separate authorized closure after the technical merge.
+
+Confirm actual manual invocation and expansion of pr-preparation. Follow its complete procedure and report its version.
+
+## 2. Expected baseline and local implementation
+
+Expected state:
+
+- Repository: GeraGalindo/AI4Devs-finalproject.
+- Branch: test/qa-d3-001-spa-build-production.
+- HEAD: 816ea5653bf0e219616a43294912093a01f97725.
+- Local main, origin/main and remote main at the approved base.
+- Approved branch does not yet exist remotely.
+- Exactly two unstaged modified files, +18 / -3.
+- No staged, untracked, deleted or renamed files.
+- Zero stashes and no open PRs.
+- Delivery branches unchanged and final delivery branch absent.
+
+Verify the actual state before any mutation.
+
+The expected implementation is:
+
+- e2e/playwright.config.ts: explicitly set NODE_ENV=production for the build command, preserving NODE_ENV=development for the subsequent Express server.
+- e2e/tests/spa-build.csp.spec.ts: register a request observer before navigation and assert exactly one initial GET /api/auth/me after the existing session-restoration synchronization point.
+
+Review the literal diff and verify that it matches the implementation validated in Prompt 43.
+
+Preserve StrictMode, all existing assertions, database safeguards, server isolation, ports, timeouts and security configuration.
+
+If the actual implementation differs materially from the approved report, stop before staging. Do not repair it under this authorization.
+
+## 3. Accepted implementation evidence
+
+Prompt 43 reported:
+
+- Development baseline: three executions, each with two initiated GET /api/auth/me requests, one completed 401 and one aborted request.
+- Production build: three executions, each with one initiated and completed GET /api/auth/me request.
+- Negative validation: one development-mode execution with the new safeguard, failing specifically because two requests were observed instead of one.
+- Total E1 executions: four development and three production.
+- Development bundle: 544,902 bytes.
+- Production bundle: 329,247 bytes.
+- Express runtime behavior unchanged.
+- Development database snapshots identical before and after validation.
+- Original intermittent CI failure not reproduced.
+
+Local functional validation:
+
+- Lint: PASS.
+- Typecheck: PASS.
+- Backend: 268/268.
+- Frontend: 337/337.
+- E2E safeguards: 12/12.
+- Integration: 143/143.
+- Build: PASS.
+- Playwright E2E: 13/13.
+- Total: 773/773.
+
+Verify available local evidence and its correspondence to the current diff.
+
+Reuse accepted Prompt 43 validation rather than repeating the full local suite. If the evidence is missing, inconsistent or cannot be associated with the current implementation, stop and request authorization for any necessary additional validation.
+
+Preserve existing E1 traces, logs, database snapshot comparisons and negative-validation configuration. Record available hashes and a sanitized evidence inventory for future documentation.
+
+Do not publish raw traces, database snapshots, private paths, credentials or session identifiers.
+
+## 4. Scope and publication
+
+Maximum permitted files and mandatory required files are identical:
+
+- e2e/playwright.config.ts
+- e2e/tests/spa-build.csp.spec.ts
+
+Apply exact-scope validation across unstaged, staged, untracked and committed changes, including deletions and both sides of renames.
+
+Perform the skill's heuristic secret check.
+
+Historical integrity checks: verify that prompts.md and other documentation remain unchanged. No historical text modifications are authorized.
+
+Stage only the two approved paths.
+
+Create exactly one commit:
+
+fix(e2e): ensure production SPA build fidelity (QA-D3-001)
+
+Verify the resulting commit, clean working tree and exact diff against the approved base.
+
+Recheck repository identity, fetch and push destinations, remote base and branch state before publication.
+
+Push only test/qa-d3-001-spa-build-production to origin.
+
+Create one PR against main using the approved title.
+
+The PR body must include:
+
+- QA-D3-001 objective and approved solution S1.
+- Relevant decisions HF1-HF10 and HG1-HG8.
+- Changes by file.
+- E1 comparative results and negative validation.
+- Accepted local validation results.
+- Acceptance criteria AC01-AC11.
+- Root cause mechanism confirmed, original intermittent failure not reproduced.
+- POSIX portability limitation and accepted i18n diagnostic difference.
+- Final local E2E execution without traces.
+- Explicit exclusions and deferred documentation.
+
+Do not assume the next PR number.
+
+## 5. CI verification
+
+Wait for the PR workflow on the exact published head.
+
+Inspect the actual job conclusions and logs, including:
+
+- Lint, typecheck, tests and build.
+- Backend, frontend, safeguards and integration test counts.
+- Chromium E2E, including the existing /today scenario with the new safeguard and spa-build registration scenario.
+- Actual E2E scenario count.
+- Node and npm versions.
+- Database migrations, schema drift and database isolation safeguards.
+- Blocking timezone contract versus informational timezone diagnostics.
+- npm audit and accepted SEC-002 status.
+- Existing CHORE-D3-002 and CHORE-D3-004 observations.
+- Skipped jobs or steps and unavailable evidence.
+
+Expected runtime: Node v24.22.3 and npm 11.19.1.
+
+The expected test inventory remains 773 tests, including 13 E2E scenarios. Report actual observed counts rather than copying historical results.
+
+Require successful mandatory PR jobs on the exact head.
+
+Do not rerun CI. If CI fails, remains pending, is unavailable or corresponds to another head, stop and report the evidence. No repair, additional commit or merge is authorized.
+
+## 6. Acceptance criteria
+
+AC01 — spa-build serves a production React bundle.
+
+AC02 — E2E backend retains development runtime and existing safeguards.
+
+AC03 — Root cause mechanism experimentally confirmed, with remaining uncertainty documented.
+
+AC04 — Exactly one initial GET /api/auth/me request in the validated production scenario.
+
+AC05 — StrictMode and existing assertions remain unchanged.
+
+AC06 — Permanent safeguard detects duplicate initial session requests.
+
+AC07 — Registration, session restoration, cookies, CSRF and CSP remain correct.
+
+AC08 — Development database remains intact.
+
+AC09 — Mandatory functional validation and complete E2E pass locally.
+
+AC10 — PR CI passes on the exact published head without unauthorized reruns.
+
+AC11 — Exactly the two authorized technical files are modified.
+
+Reassess each criterion using accepted local evidence and newly observed CI evidence. Distinguish reported local evidence from independently observed remote results.
+
+## 7. Restrictions
+
+- One commit, one branch push and one PR only.
+- No merge, auto-merge or invocation of controlled-merge.
+- No force push, amend or bypassing verification.
+- No additional source changes or scope expansion.
+- No changes to main, delivery branches or repository settings.
+- No documentation edits.
+- No dependency installation or updates.
+- No unauthorized local test repetitions or CI reruns.
+- No additional isolated Claude executions, extra paid usage or authentication changes.
+- No DEV-005 work.
+
+Follow all pr-preparation stopping conditions.
+
+## 8. Required report
+
+Return the pr-preparation report in Spanish, including:
+
+- Manual skill invocation evidence and version.
+- Preflight results and repository identity.
+- Literal technical diff and scope verification.
+- Accepted local evidence and its limitations.
+- Heuristic secret-check results.
+- Commit SHA, parent, message and diff statistics.
+- PR number, URL, exact base and head.
+- CI run ID, attempt, event, job conclusions and actual test counts.
+- AC01-AC11 status.
+- Final local and remote branch state.
+- Preserved E1 evidence inventory.
+- Deviations, limitations and decisions requiring Product Owner approval.
+- Execution duration and approximate manual prompt length or token usage, if observable.
+- Pending documentation for HARNESS-002 and QA-D3-001, including Prompt 44 and HG1-HG8.
+
+Stop after PR publication and CI verification.
+
+Wait for independent PR review and explicit Product Owner merge authorization.
+
+Do not invoke controlled-merge.
+
+END OF PROMPT 44.
+```
+
+**Decisiones humanas:** HG1–HG8 están en el propio texto.
+
+**Resultado generado por la IA:**
+- Comprobaciones previas, alcance exacto (2 archivos, +18 −3) y búsqueda heurística de secretos sin coincidencias. El diff confirmado es byte a byte el validado en el Prompt 43.
+- Commit `47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c` y PR [#26](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/26), con base `816ea56`.
+- **CI de la PR** ([47650047354](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650047354), intento 1, sobre el head exacto): **773/773** (backend 268, frontend 337, salvaguardas 12, integración 143 y Playwright 13), con el escenario `/today` y la salvaguarda en verde. Node v24.22.3 y npm 11.19.1; 1 vulnerabilidad baja (SEC-002). Solo se omitió `upload-artifact`, porque no hubo fallo.
+- AC01–AC11 en PASS; **AC10 observado en la CI**. El cuerpo de la PR, escrito antes de la CI, sigue diciendo que AC10 estaba pendiente (R26-02).
+
+**Revisión humana:** la revisión independiente con ChatGPT (GPT-6.2) dio «APPROVED — NON-BLOCKING FINDINGS», con dos observaciones:
+- **R26-01:** la introducción de la PR presenta con demasiada certeza la causa del incidente original: el mecanismo se confirmó, pero el fallo intermitente no se reprodujo;
+- **R26-02:** AC10 consta como pendiente en el cuerpo de la PR, aunque la CI pasó después.
+
+El Product Owner las aceptó como no bloqueantes y aprobó **HH1–HH7** (Prompt 45). El cuerpo de la PR no se edita: las dos se resuelven en la documentación (Prompt 46).
+
+**Prompt 45 — QA-D3-001: merge controlado**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** fusionar la PR #26 fijada al head revisado, verificar la CI de `main` y sincronizar `main` en local.
+- **Archivos afectados:** ninguno. Hubo un merge de la PR #26 y un *fast-forward* de `main` local.
+- **Fuente del texto:** la invocación real de `/controlled-merge`, con la misma convención que el 41-A. La expansión consta en el registro y no se publica.
+- **Versión de la skill:** cargada desde `47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c`; último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `458651bde2536882cdab8b92ce30423f88d9cb59709ad7a086235084d6d4d787`; de los argumentos solos: `6419367dbe369a09adc1751d7c033ed5f6b45999038b40bf719a743a096657b8`):
+
+```text
+/controlled-merge repo=GeraGalindo/AI4Devs-finalproject pr=26 rama=test/qa-d3-001-spa-build-production base=816ea5653bf0e219616a43294912093a01f97725 head=47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c sincronizar=sí
+
+# Prompt 45 — QA-D3-001 Controlled Merge
+
+## 1. Product Owner authorization
+
+I explicitly authorize the controlled merge of PR #26 in GeraGalindo/AI4Devs-finalproject, exclusively with:
+
+- Base: 816ea5653bf0e219616a43294912093a01f97725
+- Head: 47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c
+- Source branch: test/qa-d3-001-spa-build-production
+- Target branch: main
+- Merge strategy: merge commit
+- Preserve the source branch.
+- Synchronize local main by fast-forward only after successful remote merge verification and main CI.
+
+The following decisions are approved:
+
+- HH1: Accept independent review of PR #26. Complete diff reviewed, exact scope and no blocking defects.
+- HH2: Accept PR CI and all eleven acceptance criteria.
+- HH3: Accept R26-01 and R26-02 as non-blocking observations. Clarify causality and AC10 during documentation closure.
+- HH4: Accept real-world validation of all four harness skills. DEV-005 remains the official functional pilot.
+- HH5: Authorize controlled merge exclusively for the repository, PR, base and head specified above.
+- HH6: Authorize post-merge verification and local fast-forward synchronization only after successful main CI.
+- HH7: Preserve evidence and defer documentation to the separate Prompt 46 increment.
+
+Confirm actual manual invocation and expansion of controlled-merge. Follow its complete procedure and report its version.
+
+Stop if invocation or authorization cannot be established.
+
+## 2. Independent review and approved scope
+
+Independent reviewer: ChatGPT GPT-6.2.
+
+Verdict: APPROVED — NON-BLOCKING FINDINGS.
+
+The reviewer independently inspected:
+
+- PR metadata and repository identity.
+- Exact approved base and head.
+- Complete literal diff.
+- PR CI run and both job conclusions.
+- Security, migration, database isolation and Playwright step conclusions.
+
+Approved scope:
+
+- Exactly one commit.
+- Exactly two modified files.
+- 18 additions and 3 deletions.
+- Commit message: fix(e2e): ensure production SPA build fidelity (QA-D3-001)
+
+Reviewed files:
+
+- e2e/playwright.config.ts
+- e2e/tests/spa-build.csp.spec.ts
+
+No application code, dependencies, workflows, StrictMode, SessionProvider, existing assertions or documentation changes.
+
+Accepted non-blocking observations:
+
+- R26-01: The PR introduction overstates certainty about the original incident. The duplicate-request mechanism was experimentally confirmed, but the original intermittent failure was not reproduced.
+- R26-02: AC10 remains pending in the PR body, although CI subsequently passed.
+
+Do not modify the PR body or create another commit to address these observations. Record them for Prompt 46.
+
+## 3. Accepted CI and acceptance criteria
+
+PR CI:
+
+- Run: 47650047354
+- Event: pull_request
+- Attempt: 1
+- Head: 47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c
+- Conclusion: success
+- Lint, typecheck, tests and build: success
+- E2E Chromium: success
+
+Reported test results:
+
+- Backend: 268/268
+- Frontend: 337/337
+- E2E safeguards: 12/12
+- Integration: 143/143
+- Playwright: 13/13
+- Total: 773/773
+
+All AC01-AC11 are accepted:
+
+AC01 — Production frontend bundle.
+
+AC02 — Development backend runtime and preserved safeguards.
+
+AC03 — Experimentally confirmed duplicate-request mechanism, with remaining uncertainty documented.
+
+AC04 — One initial GET /api/auth/me in the validated production scenario.
+
+AC05 — StrictMode and existing assertions preserved.
+
+AC06 — Negative validation demonstrates duplicate-request detection.
+
+AC07 — Registration, session restoration, cookies, CSRF and CSP preserved.
+
+AC08 — Development database intact.
+
+AC09 — Complete local functional validation.
+
+AC10 — Successful PR CI on the exact head.
+
+AC11 — Exact two-file technical scope.
+
+Verify the current remote evidence before merging. Distinguish accepted local evidence from directly observed GitHub evidence.
+
+## 4. Controlled merge and verification
+
+Follow controlled-merge in full.
+
+Expected preflight:
+
+- Correct repository identity and fetch/push destinations.
+- PR #26 OPEN, non-draft and mergeable.
+- Same repository for base and head.
+- Exact approved base, head, branch, commit and diff.
+- Successful mandatory PR CI.
+- Clean local working tree and zero stashes.
+- Local source branch at the approved head.
+- Local main at the approved base.
+- Delivery branches unchanged.
+- Final delivery branch absent.
+- Merge commits allowed and automatic source branch deletion disabled.
+
+Immediately before merging, repeat the mandatory identity, base, head and CI checks.
+
+Authorized command:
+
+gh pr merge 26 --repo GeraGalindo/AI4Devs-finalproject --merge --match-head-commit 47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c
+
+Execute only once.
+
+If the command returns an ambiguous result, query the remote PR state before any further action. Never retry blindly.
+
+Verify the actual merge remotely before fetching:
+
+- PR state MERGED.
+- Actual merge SHA and timestamp.
+- Ordered parents equal to the approved base and head.
+- Merge tree identical to the approved head tree.
+- Net diff exactly the two approved files, +18 / -3.
+- Exactly the approved implementation commit plus the merge commit.
+- Remote main equals the actual merge SHA.
+- Source branch preserved at the approved head.
+- Delivery branches unchanged and final delivery branch absent.
+
+Acknowledge the residual base race: match-head-commit pins the head, not the base atomically.
+
+If any essential evidence is missing or inconsistent, stop without fetching, synchronizing, reverting or attempting another merge.
+
+## 5. Main CI and local synchronization
+
+Verify the main push workflow on the exact actual merge SHA.
+
+Expected CI policy:
+
+- Lint, typecheck, tests and build must pass.
+- Backend, frontend, E2E safeguards and integration suites must pass.
+- Playwright E2E is skipped on main pushes by existing workflow design.
+- No workflow modifications or additional CI runs.
+
+Report actual observed test counts, runtime, migration status, schema drift, database isolation, blocking timezone contract and informational timezone diagnostics.
+
+Accepted existing exceptions:
+
+- SEC-002: low-severity minimatch vulnerability, temporarily accepted.
+- CHORE-D3-002: installation-script review remains open.
+- CHORE-D3-003: upload-artifact v6 technically verified; documentation pending.
+- CHORE-D3-004: existing deprecation warnings remain open.
+- R26-01 and R26-02: non-blocking documentation observations.
+- Original intermittent failure not reproduced.
+- POSIX portability limitation.
+- Accepted development-only i18n diagnostic difference.
+- Final local E2E run without traces.
+
+Do not interpret these exceptions as authorization to accept new failures or vulnerabilities.
+
+Only after successful remote merge verification and main CI:
+
+- Verify the local working tree is clean.
+- Fetch origin without pruning.
+- Verify the actual merge object, parents and tree locally.
+- Verify origin/main equals the remotely verified merge SHA.
+- Verify main is an ancestor of origin/main.
+- Switch to main and synchronize using fast-forward only.
+- Verify final clean state and preserved branch references.
+
+If main CI fails, remains pending or is unavailable, stop without synchronization or rollback.
+
+## 6. Restrictions
+
+- No second merge attempt.
+- No admin override, auto-merge, squash, rebase or force.
+- No branch deletion.
+- No additional commits or source modifications.
+- No CI reruns.
+- No repository configuration changes.
+- No documentation edits.
+- No additional isolated Claude executions or extra paid usage.
+- No DEV-005 work.
+- No Module 12 implementation.
+
+Preserve existing E1 evidence and hashes without publishing private paths, raw traces, credentials, database snapshots or session identifiers.
+
+## 7. Required report
+
+Return the controlled-merge report in Spanish.
+
+Include:
+
+- Manual skill invocation evidence and version.
+- Preflight expected versus actual.
+- Exact merge command and its result.
+- Remote merge SHA, timestamp, ordered parents, tree equality and net diff.
+- Main CI run, event, SHA, job conclusions and actual test counts.
+- Expected versus unexpected skipped jobs.
+- Accepted exceptions and any new observations.
+- Post-merge verification and local synchronization results.
+- AC01-AC11 status and merge verification status.
+- Final local and remote branch state.
+- Execution duration and approximate manual prompt length or token usage, if observable.
+- Any deviations, limitations or decisions requiring Product Owner approval.
+
+List the pending Prompt 46 documentation work:
+
+- HARNESS-002 technical closure and PR #25.
+- QA-D3-001 technical closure and PR #26.
+- Prompt history and approved decisions through Prompt 45.
+- Prompt 41 safe stop and Prompt 41-A successful manual invocation.
+- Four-skill real-world validation evidence.
+- E1 results and negative validation.
+- CHORE-D3-003 closure evidence.
+- R26-01 and R26-02.
+- Remaining technical debt and updated delivery baseline.
+
+Do not perform those documentation changes.
+
+Stop and wait for independent closure verification and Product Owner authorization.
+
+END OF PROMPT 45.
+```
+
+**Decisiones humanas:** HH1–HH7 están en el propio texto.
+
+**Resultado generado por la IA:**
+- Comprobaciones previas en PASS y repetidas justo antes del merge.
+- **Merge:** `gh pr merge 26 --merge --match-head-commit 47bd4d7…`, ejecutado una vez y sin salida visible; se consultó el estado remoto.
+  - *Merge commit* `c348c4deb2a2f246197cdf711b49298e3085cc63`, el 2026-12-06 a las 12:43:14 UTC.
+  - Padres `816ea56` y `47bd4d7`; árbol `d4eb0924…`, idéntico al del head; el commit de la PR más el merge; 2 archivos, +18 −3; rama de origen conservada.
+- **CI de `main`** ([47650856327](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47650856327), intento 1): **760/760 ejecutadas**; Playwright omitido por diseño. Migraciones al día, sin deriva; salvaguardas de bases en verde; contrato de zonas en verde y diagnóstico solo informativo; 1 vulnerabilidad baja (SEC-002); avisos `DEP0040` y `DEP0169` (CHORE-D3-004); sin avisos de Node 20.
+- **Sincronización:** `main` local avanzó a `c348c4d` por *fast-forward*.
+- **QA-D3-001 queda cerrado técnicamente.**
+
+**Revisión humana:** la verificación independiente del cierre fue favorable. El Product Owner aprobó **HI1–HI10** (Prompt 46).
+
+**Prompt 46 — DOC-D3-002: cierre documental del arnés y de QA-D3-001**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`, Claude Code 2.1.337), en la misma sesión.
+- **Objetivo:** documentar el cierre de HARNESS-001, HARNESS-002, QA-D3-001 y CHORE-D3-003, recuperar los textos literales que faltaban y actualizar la base de la Entrega 3.
+- **Archivos afectados:** `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md`.
+- **Fuente del texto:** la invocación real de `/ticket-implementation`, con la misma convención que el 41-A. La expansión consta en el registro y no se publica.
+- **Versión de la skill:** cargada desde `c348c4deb2a2f246197cdf711b49298e3085cc63`; último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+
+Texto literal recibido (SHA-256 con el salto de línea final: `6eb0334ff6fd43f45b11015639312df7182d0dc53e325e779444af7f3144170b`; de los argumentos solos: `6266b09f4f36d23a7b704591baa4597b0c11164a52f4e29941c366b340f8191e`):
+
+```text
+/ticket-implementation ticket=DOC-D3-002 repo=GeraGalindo/AI4Devs-finalproject base=c348c4deb2a2f246197cdf711b49298e3085cc63 rama=docs/d3-harness-qa-closure decisiones=HI1-HI10 archivos=readme.md,prompts.md,docs/entrega-3-baseline.md criterios=AC01-AC14 perfil=documentación autorización="Product Owner explicitly authorizes local documentation implementation and validation only"
+
+# Prompt 46 — DOC-D3-002 Harness and QA Closure
+
+## 1. Product Owner authorization
+
+I explicitly authorize the local documentation implementation and validation of DOC-D3-002 under the following approved decisions:
+
+- HI1: Accept technical closure of QA-D3-001. PR #26 merged, successful main CI and favorable independent verification.
+- HI2: Accept the first complete harness cycle. All four skills validated in real operations. DEV-005 remains the official functional pilot.
+- HI3: Approve DOC-D3-002 — Harness and QA Closure as a documentation-only increment.
+- HI4: Restrict the implementation to readme.md, prompts.md and docs/entrega-3-baseline.md.
+- HI5: Preserve historical integrity. Recover original texts, verify hashes and disclose omissions or limitations.
+- HI6: Document CHORE-D3-003 closure. Keep SEC-002, CHORE-D3-002 and CHORE-D3-004 open.
+- HI7: Create only docs/d3-harness-qa-closure from main at c348c4deb2a2f246197cdf711b49298e3085cc63.
+- HI8: Authorize local documentation implementation through ticket-implementation. No commit, push, PR or merge.
+- HI9: Preserve the harness unchanged. Evaluate optimization after the DEV-005 pilot.
+- HI10: Prioritize DEV-005 after documentation closure. No additional infrastructure increments without approval.
+
+Confirm actual manual invocation and expansion of ticket-implementation.
+
+Follow its complete procedure and report its version.
+
+This prompt constitutes the approved specification and authorization for DOC-D3-002. Its formal repository documentation is part of the authorized implementation.
+
+## 2. Preflight and authorized scope
+
+Expected initial state:
+
+- Repository: GeraGalindo/AI4Devs-finalproject.
+- Current branch: main.
+- HEAD: c348c4deb2a2f246197cdf711b49298e3085cc63.
+- Local main, origin/main and remote main synchronized.
+- Clean working tree, no staged or untracked changes, zero stashes.
+- No open PRs.
+- PR #25 and PR #26 merged.
+- Approved documentation branch absent locally and remotely.
+- Delivery branches unchanged.
+- Final delivery branch absent.
+
+Protected delivery references:
+
+- feature/entrega-1-GeraGalindo: ac5a392e0021172a02a86f9fa6a302d076886add
+- feature/entrega-2-GeraGalindo: 3e478b60885a6f6aabb3621281e48057f97284c4
+
+Verify the current facts before creating the authorized branch.
+
+Maximum permitted files and mandatory changed-file subset:
+
+- readme.md
+- prompts.md
+- docs/entrega-3-baseline.md
+
+All three files must change.
+
+No changes to CLAUDE.md, skills, application code, tests, dependencies, workflows, scripts or repository settings.
+
+Documentation language: Spanish, preserving original prompt languages and existing terminology.
+
+## 3. Recover and preserve historical evidence
+
+Before editing prompts.md, establish a historical integrity baseline.
+
+Inspect its existing index, literal blocks, recorded hashes, annexes and coverage through the latest documented prompt.
+
+Recover original evidence from available authorized sources:
+
+- Original distributed Markdown prompt files.
+- Actual user messages received in the relevant Claude Code project sessions.
+- Explicit skill invocation arguments.
+- Expanded skill content when actually available.
+- Original execution reports.
+- Git and GitHub metadata.
+- Existing E1 evidence and recorded hashes.
+
+Limit session-log inspection to the relevant Cali Coach project and prompt sequence. Do not inspect unrelated conversations, credentials or private account data.
+
+Reconcile existing documentation with the following sequence:
+
+- Prompt 38 — HARNESS-001 read-only audit.
+- Prompt 39 — Minimum Viable Harness implementation.
+- Prompt 40 — Independent review corrections.
+- Prompt 40-A — CI incident investigation and authorized rerun.
+- Prompt 41 — Safe stop because the skill was not manually invoked.
+- Prompt 41-A — Successful manual controlled-merge invocation.
+- Prompt 42 — QA-D3-001 read-only analysis.
+- Prompt 43 — QA-D3-001 controlled implementation.
+- Prompt 44 — QA-D3-001 controlled PR preparation.
+- Prompt 45 — QA-D3-001 controlled merge.
+- Prompt 46 — Current documentation implementation instruction.
+
+Do not duplicate literal blocks already present.
+
+For each missing historical entry:
+
+1. Identify the original source and provenance.
+2. Recover the exact available text.
+3. Distinguish distributed files, received messages, invocation arguments and expanded skill content.
+4. Calculate and record SHA-256 hashes with an explicit encoding and newline convention.
+5. Record the actual outcome separately from the instruction.
+6. Identify the model and tool only when supported by evidence.
+7. Document any missing source, truncation, transport difference or privacy omission.
+
+Never reconstruct an unavailable literal prompt from summaries, expected behavior or subsequent reports.
+
+Never present a reconstructed instruction as an original.
+
+Preserve all existing literal blocks byte-for-byte and in their original relative order. Preserve existing hashes, annexes and previously documented limitations.
+
+In particular, preserve:
+
+- Prompt 17 historical availability limitation.
+- Prompt 35 truncation.
+- Prompt 36 correction and accepted privacy omission.
+- Prompt 37 distributed-versus-received text distinction and both recorded hashes.
+- All existing historical hash and annex integrity evidence.
+
+Do not publish raw session logs, private session identifiers, credentials, personal filesystem paths, raw database snapshots or sensitive trace contents.
+
+If privacy requires an omission, document it explicitly and distinguish original and published hashes where available.
+
+If a material omission requires new Product Owner approval, stop before publication of that content.
+
+Do not fabricate missing decisions or review text. Distinguish literal records from explicitly labeled summaries.
+
+## 4. Document HARNESS-001 and HARNESS-002 closure
+
+Reconcile and complete the existing records rather than rewriting the historical sequence.
+
+Document:
+
+- HARNESS-001 audit findings and approved H decisions.
+- HARNESS-002 implementation and approved HA decisions.
+- Independent review findings R25-01 through R25-04.
+- Approved HB decisions and Prompt 40 corrections.
+- Initial CI failure and approved HC decisions.
+- Prompt 40-A investigation and single authorized failed-job rerun.
+- Approved HD decisions.
+- Prompt 41 safe stop and Prompt 41-A successful manual invocation.
+- Independent technical closure and subsequent HE decisions.
+
+PR #25 reference evidence:
+
+- PR: 25.
+- Final approved head: 41274fca590f05f33d0537b24345ab048620a9b4.
+- Merge: 816ea5653bf0e219616a43294912093a01f97725.
+- Merge date: 2026-12-06, 12:03:31 UTC.
+- Scope: eight files, +1343 / -12.
+- PR CI: run 47644513034.
+- Attempt 1: failure, 772/773 reported tests.
+- Attempt 2: authorized failed-job rerun, successful E2E.
+- Combined accepted evidence: 773/773.
+- Main CI: run 47647117390, success, 760/760 reported tests.
+- Playwright skipped on main by existing workflow design.
+
+Verify these facts against available evidence. Stop and report material discrepancies.
+
+Describe the four implemented manual skills:
+
+- ticket-analysis
+- ticket-implementation
+- pr-preparation
+- controlled-merge
+
+Record their authorization boundaries, versioning and observed real-world use.
+
+Distinguish isolated compatibility validation from actual operations.
+
+Isolated validation evidence:
+
+- Prompt 39: 30 Claude Code executions, approximately USD 5.10 equivalent model consumption.
+- Prompt 40: nine additional executions, approximately USD 1.89 equivalent.
+- Total: 39 executions and approximately USD 6.99 equivalent.
+
+Do not describe equivalent model consumption as confirmed billing or additional charges to the Claude Pro subscription.
+
+Document the limitations of isolated tests, including simulated GitHub operations, sample sizes and the absence of a deterministic security boundary.
+
+Record that the harness is an operational control mechanism, not a substitute for platform permissions or independent review.
+
+## 5. Document QA-D3-001 closure
+
+Document the complete ticket lifecycle:
+
+- Prompt 42: read-only analysis.
+- Prompt 43: local implementation and validation.
+- Prompt 44: controlled PR preparation and CI.
+- Prompt 45: controlled merge and synchronization.
+
+Record approved decisions HE, HF, HG, HH and HI, avoiding duplication of decisions already recorded.
+
+### A. Original incident and causal evidence
+
+Original incident:
+
+- PR #25 CI run 47644513034, attempt 1.
+- spa-build registration scenario failed because two initial GET /api/auth/me 401 responses were observed instead of one.
+- Application code was unchanged from the previous successful head.
+- The E2E configuration compiled the frontend with NODE_ENV=development.
+- React development StrictMode behavior was a probable explanation for duplicate initial session requests.
+
+Experiment E1:
+
+- Development baseline: three executions, each with two initiated requests, one completed 401 and one aborted request.
+- Production build: three executions, each with one initiated and completed request.
+- Negative validation: one additional development-mode execution, where the permanent safeguard detected two requests instead of one.
+- Total: four development and three production experimental executions.
+- Development bundle: 544,902 bytes.
+- Production bundle: 329,247 bytes.
+- Existing Express development runtime and database safeguards preserved.
+
+Verify available original reports and evidence hashes.
+
+Distinguish these conclusions:
+
+- Build fidelity defect: confirmed.
+- Duplicate-request mechanism under development React: experimentally confirmed.
+- Original intermittent two-response failure: not reproduced.
+- Explanation of the original incident: strongly supported, but not conclusively reproduced.
+
+Do not claim the original race was reproduced or that intermittent failures have been eliminated permanently.
+
+### B. Implemented solution
+
+Record S1:
+
+- Explicit production NODE_ENV for the spa-build compilation command.
+- Existing development NODE_ENV retained for the Express server.
+- Existing /today scenario extended to count initiated GET /api/auth/me requests.
+- Existing assertions, StrictMode, security checks and application code preserved.
+- No additional E2E scenarios.
+
+Record positive and negative validation.
+
+Document the accepted limitations:
+
+- POSIX command syntax.
+- Loss of development-only i18n diagnostics in spa-build.
+- Final local E2E execution without traces.
+- Original intermittent failure not reproduced.
+- Temporary experimental artifacts outside the repository.
+
+Do not publish raw experimental artifacts.
+
+### C. PR and CI evidence
+
+PR #26:
+
+- Source: test/qa-d3-001-spa-build-production.
+- Base: 816ea5653bf0e219616a43294912093a01f97725.
+- Head: 47bd4d7b1e0b4ea9f13d6edfa52cb8421622bf9c.
+- Merge: c348c4deb2a2f246197cdf711b49298e3085cc63.
+- Merge date: 2026-12-06, 12:43:14 UTC.
+- One implementation commit.
+- Two modified files, +18 / -3.
+- PR CI: run 47650047354, attempt 1, success.
+- Main CI: run 47650856327, attempt 1, success.
+- Source branch preserved.
+- Local main synchronized by fast-forward after successful main CI.
+
+Reported validation inventory:
+
+- Backend: 268/268.
+- Frontend: 337/337.
+- E2E safeguards: 12/12.
+- Integration: 143/143.
+- Playwright: 13/13 on PR CI.
+- Total PR CI: 773/773.
+- Total main CI: 760/760.
+- Playwright skipped on main by design.
+
+Record all eleven QA-D3-001 acceptance criteria as satisfied according to the accepted evidence.
+
+Resolve the documentation implications of:
+
+- R26-01: distinguish confirmed duplicate-request mechanism from the unreproduced original incident.
+- R26-02: record AC10 as satisfied after successful exact-head PR CI.
+
+Do not edit the historical PR body or GitHub metadata.
+
+## 6. Update baseline, debt and delivery status
+
+Update readme.md and docs/entrega-3-baseline.md consistently.
+
+### A. Technical debt
+
+Document CHORE-D3-003 as closed based on actual upload-artifact v6 execution.
+
+Evidence:
+
+- CI run: 47644513034, attempt 1.
+- Artifact ID: 15985856155.
+- Name: playwright-report.
+- Size: 1,020,033 bytes.
+- SHA-256 digest: 8199ac71140529a3e604266c2a8216f69c881e23a221affa4bffdfc11773910e.
+- Successful upload during the original failed E2E job.
+
+Record artifact retention limitations and historical verification status. Do not assume the artifact remains available indefinitely.
+
+Keep open:
+
+- SEC-002: accepted low-severity minimatch vulnerability, pending review before final delivery.
+- CHORE-D3-002: installation-script review, pending before deployment.
+- CHORE-D3-004: DEP0040 and DEP0169 deprecation warnings.
+
+Do not close debt merely because a warning is absent from one execution.
+
+### B. Harness evaluation
+
+Record actual real-world validation:
+
+- ticket-analysis: Prompt 42.
+- ticket-implementation: Prompt 43.
+- pr-preparation: Prompt 44.
+- controlled-merge: Prompt 41-A and Prompt 45.
+
+First complete single-ticket cycle: QA-D3-001.
+
+Reported execution durations:
+
+- Prompt 42: 2m 29s.
+- Prompt 43: 5m 56s.
+- Prompt 44: 3m 10s.
+- Prompt 45: 2m 52s.
+- Total: 14m 27s.
+
+Approximate manual instruction lengths:
+
+- Prompt 42: 6,000 characters.
+- Prompt 43: 8,500 characters.
+- Prompt 44: 9,000 characters.
+- Prompt 45: 9,500 characters.
+- Total: approximately 33,000 characters and 8,300 estimated manual tokens.
+
+Label these as reported or estimated metrics.
+
+The execution duration excludes Product Owner decisions and independent reviews.
+
+Manual token estimates exclude skill expansion, tool calls, retrieved context, model output and other processing.
+
+Do not claim measured total token savings or a demonstrated 70–90% reduction.
+
+Record:
+
+- Four skills validated in real operations.
+- No unauthorized repository mutations reported during the QA-D3-001 cycle.
+- No QA-D3-001 CI reruns.
+- Prompt 41 safe stop as evidence of the manual invocation boundary.
+- DEV-005 remains the official functional pilot.
+- Harness optimization deferred until after DEV-005.
+
+### C. Delivery 3 baseline
+
+Update the current baseline to the verified technical merge:
+
+c348c4deb2a2f246197cdf711b49298e3085cc63
+
+Preserve the original historical baseline and add dated closure entries instead of retroactively replacing historical facts.
+
+Reconcile:
+
+- PR index and relevant ticket records.
+- Current technical and documentation status.
+- Approved D3 decisions.
+- Existing product decisions DP-01 through DP-17.
+- Functional ticket inventory.
+- Five grouped MVP capabilities.
+- Delivery 3 compliance matrix.
+- Testing and deployment status.
+- Remaining roadmap and dependencies.
+
+HARNESS-002 and QA-D3-001 do not constitute newly completed MVP functionality.
+
+Do not inflate functional completion percentages or mark DEV tickets complete without supporting evidence.
+
+Preserve the distinction between existing technical infrastructure, partial functionality and fully operational MVP capabilities.
+
+Keep deployment, demo credentials, seed completion, final evidence and final delivery branch pending unless independently supported by current repository evidence.
+
+Next approved functional activity: DEV-005.
+
+Preserve the existing roadmap for Module 12, catalog, planning, execution, session lifecycle, progress and deployment.
+
+DOC-D3-002 itself remains locally implemented and pending publication, CI, independent review and merge. Do not document it as merged or fully closed.
+
+## 7. File-specific implementation requirements
+
+### readme.md
+
+- Update current project status and technical baseline references.
+- Add or reconcile PR #25 and PR #26 index entries.
+- Add or reconcile HARNESS-001, HARNESS-002, QA-D3-001 and CHORE-D3-003 records.
+- Register DOC-D3-002 with its actual current status.
+- Update remaining debt and next approved activity.
+- Preserve functional specifications and approved product decisions.
+
+### prompts.md
+
+- Preserve all historical literal blocks and their relative order.
+- Append only missing original prompts and relevant traceability records.
+- Reconcile existing pending outcomes without altering literal instructions.
+- Record approved decisions and independent review outcomes with accurate provenance.
+- Include Prompt 46 as the current instruction when its exact received text is available.
+- Distinguish its pending outcome from completed historical executions.
+- Maintain valid index entries, anchors and cross-references.
+- Preserve historical annexes and recorded hashes.
+
+### docs/entrega-3-baseline.md
+
+- Add dated closure entries for HARNESS-002 and QA-D3-001.
+- Document CHORE-D3-003 closure evidence.
+- Update the current technical baseline, remaining debt and roadmap.
+- Record harness validation metrics and limitations.
+- Reconcile delivery compliance without changing historical facts.
+
+Avoid unnecessary duplication across the three files. Use cross-references where appropriate.
+
+## 8. Documentation validation
+
+Apply the documentation Definition of Done in CLAUDE.md §11.
+
+Mandatory validation:
+
+1. Verify the exact three-file scope across staged, unstaged, untracked, deleted and renamed paths.
+2. Compare all existing literal prompt blocks against the approved base.
+3. Verify their byte-level equality and original relative order.
+4. Verify existing recorded hashes and annex integrity.
+5. Verify newly recovered literal blocks against their original available sources.
+6. Validate index entries, anchors and relevant internal cross-references.
+7. Check PR numbers, SHAs, CI run IDs, dates and ticket statuses against evidence.
+8. Check consistency between readme.md, prompts.md and docs/entrega-3-baseline.md.
+9. Verify approved product decisions and functional ticket statuses remain unchanged unless an explicitly approved factual correction is required.
+10. Perform git diff --check.
+11. Perform a heuristic secret and privacy review of added content.
+12. Verify no application, test, workflow, dependency or harness changes.
+
+Use existing tools and read-only GitHub queries as necessary.
+
+Temporary validation artifacts must remain outside the repository and must not expose sensitive information.
+
+Do not execute the full functional test suite merely for documentation changes.
+
+Justify omitted lint, typecheck, unit, integration, build and E2E commands based on the documentation profile and verified absence of functional impact.
+
+If a repository policy requires additional validation, follow it or stop and request a decision if it conflicts with this authorization.
+
+Existing mandatory CI remains unchanged and will run after separately authorized publication.
+
+## 9. Acceptance criteria
+
+AC01 — Correct repository, approved base, branch and manual skill invocation verified.
+
+AC02 — Exactly the three authorized documentation files modified.
+
+AC03 — Existing literal prompt blocks preserved byte-for-byte and in their original relative order.
+
+AC04 — Existing hashes, annexes and historical limitations preserved.
+
+AC05 — Missing historical instructions recovered from original sources where available, with provenance and hashes.
+
+AC06 — Unavailable, truncated, transported or redacted content explicitly identified without fabricated literal instructions.
+
+AC07 — HARNESS-001 and HARNESS-002 closure records accurate and complete within available evidence.
+
+AC08 — QA-D3-001 closure, E1 evidence, negative validation and causal uncertainty accurately documented.
+
+AC09 — PR #25, PR #26 and associated CI evidence accurately recorded.
+
+AC10 — CHORE-D3-003 closure documented; remaining debt preserved.
+
+AC11 — Harness validation metrics and limitations accurately documented without unsupported savings or billing claims.
+
+AC12 — Delivery 3 baseline, functional status, roadmap and next approved activity consistent across documents.
+
+AC13 — Documentation validation, cross-reference checks, diff checks and privacy review pass.
+
+AC14 — PR CI and independent review successful. PENDING in this local implementation phase.
+
+Do not mark unavailable evidence as verified.
+
+If a criterion is partially satisfied because an original source is unavailable, report the exact limitation and request acceptance rather than silently marking PASS.
+
+## 10. Restrictions and stopping conditions
+
+- No commit, staging for publication, push, PR or merge.
+- No changes to main or delivery branches.
+- No edits outside the three authorized files.
+- No application, test, dependency, workflow or harness modifications.
+- No dependency installation.
+- No repository configuration changes.
+- No CI reruns.
+- No additional isolated Claude executions or extra paid usage.
+- No authentication changes.
+- No DEV-005 or Module 12 implementation.
+- No fabricated historical instructions or evidence.
+- No unnecessary functional test repetitions.
+
+Stop on material evidence discrepancies, conflicting requirements, unauthorized scope expansion, changed base, unexpected files or mandatory validation failures.
+
+Preserve unexpected files and evidence. Do not delete them merely to satisfy a scope check.
+
+## 11. Required report
+
+Return the ticket-implementation report in Spanish.
+
+Include:
+
+1. Manual skill invocation evidence and version.
+2. Preflight expected versus actual.
+3. Historical integrity baseline before editing.
+4. Prompt recovery inventory with source type, availability, provenance and hash status.
+5. Existing literal block count before and after, preserved block count and newly added block count.
+6. Existing and new hash validation results.
+7. Any missing, truncated, redacted or unavailable original content.
+8. Changes by documentation file and actual diff statistics.
+9. HARNESS-002 and QA-D3-001 closure summary.
+10. CHORE-D3-003 closure and remaining debt.
+11. Updated functional baseline and delivery compliance.
+12. Validation commands, actual results and justified omissions.
+13. AC01-AC14 status using PASS, FAIL, UNVERIFIED, PENDING or justified NOT APPLICABLE.
+14. Final branch, HEAD, staged, unstaged and untracked changes.
+15. Privacy and secret-review results.
+16. Deviations, limitations and decisions requiring Product Owner approval.
+17. Execution duration and approximate manual prompt length or token usage, if observable.
+
+Stop with the authorized documentation changes uncommitted.
+
+Wait for independent review and explicit Product Owner authorization before invoking pr-preparation.
+
+Do not start DEV-005.
+
+END OF PROMPT 46.
+```
+
+**Decisiones humanas:** HI1–HI10 están en el propio texto.
+
+**Resultado, validación y revisión humana:** **pendientes.** DOC-D3-002 está implementado en local y sin publicar. Su resultado se registrará después de la publicación autorizada, la CI, la revisión independiente y el merge. Aquí no se documenta ningún resultado futuro.
 
 ---
 
