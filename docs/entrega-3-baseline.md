@@ -586,3 +586,48 @@ No hay autorización de implementación.
 | 49 | DEV-005: merge controlado | Merge `605a996`; CI de `main` 815/815 ejecutadas |
 | 50 | DOC-DEV-005-HA8: cierre documental | Implementado en local; se publica en el 51 |
 | 51 | DOC-DEV-005-HA8: privacidad (D12) y PR documental | En curso. **Registro literal aplazado:** su texto contiene las rutas locales que D12 sustituye en los Prompts 48 y 49, y ni D12 ni el propio prompt autorizan publicarlas ni sustituirlas en él. Queda pendiente para el siguiente incremento documental, con una decisión del Product Owner |
+
+## 18. Nota posterior (2026-12-13): integración del cierre de DEV-005 y DEV-006 en local
+
+### 18.1. Punto de control
+
+| Dato | Valor |
+|------|-------|
+| PR #29 (cierre documental de DEV-005 y HA8) | Fusionada con el *merge commit* `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` (2026-12-13T11:59:14Z), padres `605a996` y `f5c9559` |
+| CI de la PR #29 | [49106060345](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49106060345), `pull_request`: 828/828 |
+| CI de `main` | [49106768529](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49106768529), `push`, intento 1: 815/815 ejecutadas, E2E omitido por diseño |
+| Base técnica actual | `2f414b5`: la funcional de DEV-005 (`605a996`) más el cierre documental, sin cambios funcionales |
+
+### 18.2. Decisiones del Product Owner
+
+| Id. | Decisión | Prompt |
+|-----|----------|--------|
+| D15 | Sustituir por privacidad las rutas personales en el registro del Prompt 51 y en los registros futuros, con rutas portables (`~/`) cuando proceda, conservando los originales y registrando los dos *hashes* y la naturaleza de la sustitución. No autoriza reescribir registros históricos | 52 |
+| D16 | Aplazar los registros de los Prompts 51 y 52 al siguiente incremento documental ordinario, sin PR propia. La ficha del PR #27 sigue aplazada (D13) | 52 |
+| D-1 a D-6, D-3b y decisiones menores | Secuencia DEV-006 → DEV-008 → DEV-007, navegación progresiva, destino sin sesión, presupuesto de registros E2E, formato de fechas a DEV-038, estado "programa activo" a DEV-017, Módulo 12 después de DEV-008. Detalle en `readme.md`, DEV-006 | 54 |
+| Rama nueva | `feature/dev-006-completion`, porque `feature/dev-006-frontend-foundation` es la rama histórica del PR #15 (`201ded5`), que se conserva intacta | 55 |
+| D-7 | CA5 de DEV-006 se acepta con RTL; el E2E de la caducidad durante el uso es un criterio obligatorio de DEV-008, con `GET /api/profile` | 56 |
+| D-8 | Se acepta el marcador `<HOME>` en las dos sustituciones del literal publicado del Prompt 51 | 56 |
+
+### 18.3. Registros
+
+- Los Prompts 51 a 55 quedan registrados en `prompts.md` con sus textos reales. El 51 se publica con la sustitución de D15: las dos rutas personales pasan al marcador `<HOME>` (con `~/` el texto se contradiría, porque describe precisamente esa sustitución), con el *hash* del original (`07f30dd5…`) y el del publicado. Los textos de los Prompts 52 a 55 no contienen rutas personales y se publican sin cambios.
+- El Prompt 54 se registra como **bloqueado antes de implementar**: la rama autorizada ya existía y la skill obliga a parar. El Prompt 55 es la ejecución real. El literal del 54 no se modifica.
+- **Invocación del Prompt 53:** 224 caracteres, comprobados en el registro de la sesión. El informe externo del Prompt 53 decía 258 por un error de copia (es la longitud del Prompt 52); manda la cifra comprobada.
+- **Recomendación para análisis futuros:** comprobar pronto que la rama propuesta no existe (en local y en remoto). No se ha cambiado ninguna skill.
+- Sigue aplazada la ficha del PR #27 en `readme.md` §7 (D13).
+
+### 18.4. DEV-006
+
+Implementado y validado **en local** en `feature/dev-006-completion` (Prompt 55), **sin commit, PR ni CI**. Detalle y criterios en `readme.md` (DEV-006 y 2.6). No se declara terminado: faltan la PR, la CI sobre su head, la revisión independiente y el merge.
+
+### 18.5. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 51 | DOC-DEV-005-HA8: PR documental | PR #29; CI 828/828 |
+| 52 | DOC-DEV-005-HA8: merge controlado | Merge `2f414b5`; CI de `main` 815/815 ejecutadas |
+| 53 | Análisis conjunto de DEV-006, DEV-007 y DEV-008 | Propuesta D-1 a D-6; sin cambios |
+| 54 | DEV-006, primer intento | Bloqueado: la rama ya existía |
+| 55 | DEV-006, implementación | En local, sin commit; se publica en el 56 |
+| 56 | DEV-006, preparación de la PR (D-7 y D-8) | Commit, push, PR y CI de la rama `feature/dev-006-completion`; sin merge |

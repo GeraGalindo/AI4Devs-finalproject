@@ -86,6 +86,39 @@ test('a new user signs up, gets a session stored in PostgreSQL and keeps it afte
   expect((await me).status()).toBe(200);
   await expect(page.getByTestId('signed-in-as')).toHaveText(`You are signed in as ${email}.`);
 
+  // 10b. DEV-006 (sin registros nuevos): la estructura con sesión en el build real con la CSP.
+  // A 320 px, barra inferior con solo *Today* (D-2), activa; sin desplazamiento horizontal; 44 px.
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  const today = nav.getByRole('link', { name: 'Today' });
+  await expect(nav.getByRole('link')).toHaveCount(1);
+  await expect(today).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('banner')).toHaveText('Today');
+  await expect(page.getByRole('main')).toContainText(`You are signed in as ${email}.`);
+  const bottomBar = await nav.boundingBox();
+  expect(bottomBar, 'bottom navigation').not.toBeNull();
+  expect(Math.round((bottomBar?.y ?? 0) + (bottomBar?.height ?? 0)), 'bottom bar at the bottom edge').toBe(640);
+  expect(bottomBar?.width, 'bottom bar spans the viewport').toBe(320);
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  await today.focus();
+  await expect(today).toBeFocused();
+
+  // A 1023 px sigue la barra inferior; a 1024 px, rail lateral a la izquierda y contenido junto a él.
+  await page.setViewportSize({ width: 1023, height: 768 });
+  const at1023 = await nav.boundingBox();
+  expect(at1023?.width, 'bottom bar at 1023 px').toBe(1023);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  const rail = await nav.boundingBox();
+  const main = await page.getByRole('main').boundingBox();
+  expect(rail?.x, 'rail at the left edge').toBe(0);
+  expect(rail?.height, 'rail spans the viewport height').toBe(768);
+  expect(rail?.width ?? 0, 'rail is narrow').toBeLessThan(200);
+  expect(main?.x ?? 0, 'content next to the rail').toBeGreaterThanOrEqual((rail?.x ?? 0) + (rail?.width ?? 0));
+  await expect(today).toHaveAttribute('aria-current', 'page');
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+
   // 11. Solo el 401 inicial de /me; sin errores ni violaciones de la CSP. Un solo registro.
   expect(registrations()).toBe(1);
   expect(problems.responses()).toEqual([ME_UNAUTHENTICATED]);

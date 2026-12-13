@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ApiError } from '../../shared/api/client';
 import { getMe } from './api';
-import { SessionContext, type SessionState } from './session';
+import { SessionContext, SessionExpiryContext, type SessionState } from './session';
 import type { PublicUser } from './types';
 
 export type FetchCurrentUser = (signal: AbortSignal) => Promise<PublicUser>;
@@ -14,11 +14,18 @@ export type FetchCurrentUser = (signal: AbortSignal) => Promise<PublicUser>;
  * consulta anterior, o que llega después de `signedIn`/`signedOut`, se descarta. En StrictMode,
  * el primer montaje se aborta al desmontarse y solo cuenta la segunda consulta.
  * Se conecta a las rutas de la app en DEV-007.
+ *
+ * Caducidad durante el uso (DEV-006): la generación es también la *época* de la sesión.
+ * `expired(observed)` solo cierra la sesión si `observed` sigue siendo la generación actual y la
+ * sesión se confirmó en ella (`authenticatedAt`); así, una respuesta antigua no invalida una sesión más nueva, varias
+ * peticiones con `401` producen una sola transición y nada cambia tras desmontar el proveedor.
  */
 export function SessionProvider({ children, fetchUser = getMe }: { children: ReactNode; fetchUser?: FetchCurrentUser }) {
   const [state, setState] = useState<SessionState>({ status: 'loading' });
   const generation = useRef(0);
   const inFlight = useRef<AbortController | null>(null);
+  /** Generación en la que la sesión quedó `authenticated` (por `/me` o por `signedIn`). */
+  const authenticatedAt = useRef<number | null>(null);
 
   /** Invalida la consulta en curso y devuelve la generación nueva. */
   const supersede = useCallback(() => {
@@ -36,7 +43,9 @@ export function SessionProvider({ children, fetchUser = getMe }: { children: Rea
 
     fetchUser(controller.signal).then(
       (user) => {
-        if (generation.current === current) setState({ status: 'authenticated', user });
+        if (generation.current !== current) return;
+        authenticatedAt.current = current;
+        setState({ status: 'authenticated', user });
       },
       (err: unknown) => {
         if (generation.current !== current || controller.signal.aborted) return;
@@ -58,7 +67,7 @@ export function SessionProvider({ children, fetchUser = getMe }: { children: Rea
 
   const signedIn = useCallback(
     (user: PublicUser) => {
-      supersede();
+      authenticatedAt.current = supersede();
       setState({ status: 'authenticated', user });
     },
     [supersede],
@@ -69,6 +78,19 @@ export function SessionProvider({ children, fetchUser = getMe }: { children: Rea
     setState({ status: 'unauthenticated' });
   }, [supersede]);
 
+  const epoch = useCallback(() => generation.current, []);
+
+  const expired = useCallback(
+    (observed: number) => {
+      // Solo una sesión confirmada en esta misma época puede caducar: ni una respuesta antigua, ni
+      // durante una restauración en curso (no se aborta su `/me`), ni tras desmontar.
+      if (observed !== generation.current || authenticatedAt.current !== observed) return;
+      supersede();
+      setState({ status: 'unauthenticated' });
+    },
+    [supersede],
+  );
+
   useEffect(() => {
     // El estado inicial ya es `loading`: el efecto solo lanza la consulta.
     fetchSession();
@@ -78,5 +100,10 @@ export function SessionProvider({ children, fetchUser = getMe }: { children: Rea
   }, [fetchSession, supersede]);
 
   const value = useMemo(() => ({ state, restore, signedIn, signedOut }), [state, restore, signedIn, signedOut]);
-  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+  const expiry = useMemo(() => ({ epoch, expired }), [epoch, expired]);
+  return (
+    <SessionContext.Provider value={value}>
+      <SessionExpiryContext.Provider value={expiry}>{children}</SessionExpiryContext.Provider>
+    </SessionContext.Provider>
+  );
 }

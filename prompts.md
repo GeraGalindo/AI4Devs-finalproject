@@ -72,7 +72,13 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 47 | D3-10 y DEV-005: reconciliación, análisis e implementación local de la API de perfil (publicado en la PR #28) | **Prompts de la Entrega 3** | Código nuevo (`backend/src/modules/profile/`, `backend/src/shared/validation/time-zone.ts` y pruebas), `backend/src/app.ts`, `server.ts`, `auth.schemas.ts`, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
 | 48 | DEV-005: preparación controlada de la PR | **Prompts de la Entrega 3** | Ninguno (commit `00d953c` con los archivos del 47 y PR #28) |
 | 49 | DEV-005: merge controlado | **Prompts de la Entrega 3** | Ninguno (merge de la PR #28 y *fast-forward* de `main` local) |
-| 50 | DOC-DEV-005-HA8: cierre documental de DEV-005 y del piloto HA8 (en curso) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
+| 50 | DOC-DEV-005-HA8: cierre documental de DEV-005 y del piloto HA8 (PR #29, *merge commit* `2f414b5`) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
+| 51 | DOC-DEV-005-HA8: preparación de la PR documental (D12–D14) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (corrección D12); commit `f5c9559` y PR #29 |
+| 52 | DOC-DEV-005-HA8: merge controlado (D15 y D16) | **Prompts de la Entrega 3** | Ninguno (merge de la PR #29 y *fast-forward* de `main` local) |
+| 53 | DEV-006, DEV-007 y DEV-008: análisis conjunto de solo lectura (D11) | **Prompts de la Entrega 3** | Ninguno |
+| 54 | DEV-006: primer intento, bloqueado porque la rama ya existía | **Prompts de la Entrega 3** | Ninguno |
+| 55 | DEV-006: implementación local con la rama `feature/dev-006-completion` (publicada en el 56) | **Prompts de la Entrega 3** | Frontend (`app/`, `features/auth/`, `shared/ui/`, `locales/en/common.json`), `e2e/tests/spa-build.signup.spec.ts`, `readme.md`, `prompts.md`, `docs/design-system.md` y `docs/entrega-3-baseline.md` |
+| 56 | DEV-006: preparación de la PR (D-7 y D-8) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (D-7, D-8 y registros); commit y PR de DEV-006 |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -13545,6 +13551,496 @@ Always save complete execution report to `~/response-50.md` outside repository, 
 **Resultado de la IA:** **pendiente.** Implementado en local en la rama `docs/dev-005-ha8-closure`, sin commit.
 
 **Validación y revisión humana:** **pendientes.** Publicación, CI, revisión independiente y merge, cuando se autoricen.
+
+**Actualización (2026-12-13, registrada en el Prompt 55).** Resultado del Prompt 50: publicado en el commit `f5c9559` y la PR #29 (Prompt 51), con la corrección D12 y la CI en verde (828/828), y fusionado con el *merge commit* `2f414b5` (Prompt 52), con la CI de `main` en verde (815/815 ejecutadas, E2E omitido por diseño). Detalle en `docs/entrega-3-baseline.md` §17 y §18.
+
+**Prompt 51 — DOC-DEV-005-HA8: preparación de la PR documental**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** aplicar D12 a los literales de los Prompts 48 y 49 y publicar el cierre documental: commit, push de la rama, PR y CI sobre el head exacto. Sin merge.
+- **Archivos afectados:** `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (corrección D12 sobre el trabajo del Prompt 50); commit `f5c9559` y PR #29.
+- **Versión de la skill:** `pr-preparation`, cargada desde `605a9962dcfaaabe4dddbf923341ca0fa269a4b1` (rama `docs/dev-005-ha8-closure`); último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro aplazado y hecho en el Prompt 55** (D16).
+- **Privacidad (D15, Prompt 52):** el texto publicado **no es idéntico al original**: ver los dos *hashes* más abajo.
+
+Invocación recibida (`a86b31a0008f376f7dd2eabae2def916ac88a51af5861b3e050d5e9a518b17af`):
+
+```text
+/pr-preparation ticket=DOC-DEV-005-HA8 repo=GeraGalindo/AI4Devs-finalproject base=605a9962dcfaaabe4dddbf923341ca0fa269a4b1 alcance=Lee ~/prompt-51-dev-005-documentary-pr.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-51-dev-005-documentary-pr.md`. **Texto publicado con una sustitución por privacidad (D15):** las dos apariciones de la ruta personal del directorio de usuario se sustituyen por el marcador `<HOME>`; el resto es literal. Se usa un marcador y no `~/` porque el propio texto describe la sustitución de esas rutas por `~/…` y, con `~/`, la frase se contradiría. Original recibido: 7 022 bytes, SHA-256 `07f30dd52b68062ba6b23dff25492a7ba359d03c3e01a146f3c390722dab6b60`. Texto publicado (el bloque siguiente): 7 014 bytes, SHA-256 `ecda745dead87aabe9c216304e4f085542399fc632a4124a4686e64a01bd4e12`. Los dos *hashes* se calculan sobre los bytes exactos, con el salto de línea final, como en el Prompt 50.
+
+```text
+# Prompt 51 — DOC-DEV-005-HA8: privacidad y preparación de PR documental
+
+## Autorización del Product Owner
+
+D12: sustituir exclusivamente las rutas locales de los literales nuevos de P48 y P49 por `~/response-48.md` y `~/response-49.md`, respectivamente, y registrar los SHA-256 originales y publicados conforme a CLAUDE.md §10. D13: diferir la ficha de PR #27. D14: autorizar corrección local, commit, push de la rama documental, creación de PR y observación de CI, sin merge. No autoriza cambios funcionales ni otros tickets.
+
+Invocación manual de `/pr-preparation`. Lee la skill y CLAUDE.md; respeta sus puertas. Si una regla exige autorización adicional o impide la corrección previa, detente y reporta; no encadenes otra skill automáticamente.
+
+## 1. Preflight
+
+- Repositorio `GeraGalindo/AI4Devs-finalproject`, remoto origin correcto, autenticación gh válida.
+- Rama local `docs/dev-005-ha8-closure`, HEAD, main local, origin/main y main remoto en `605a9962dcfaaabe4dddbf923341ca0fa269a4b1`. Verifica tras fetch sin prune. Rama documental remota ausente y ninguna PR abierta inesperada.
+- Estado esperado según response-50.md: tres archivos modificados sin preparar, +306/-5, sin untracked, sin stashes. Inspecciona diff completo; cualquier divergencia no explicada bloquea. No descartes trabajo.
+- Únicos archivos autorizados: `readme.md`, `prompts.md`, `docs/entrega-3-baseline.md`. Preserva ramas de entrega, rama DEV-005, skills, configuración y Cali Auto. No crees rama final.
+- Confirma PR #28 merged, head `00d953c9c64cd80e0b4f38c807e42fa3ee806b02`, merge indicado arriba, runs 49102159860 y 49103774995 exitosas, E2E de main omitido por diseño. Registra versión de skill.
+
+## 2. Corrección de privacidad autorizada
+
+Antes de editar, comprueba los archivos fuente locales de P48 y P49 contra sus hashes registrados en P50. Conserva los originales fuera del repositorio, sin modificarlos. En los nuevos bloques literales publicados de P48 y P49, reemplaza únicamente `<HOME>/response-48.md` y `<HOME>/response-49.md` por las rutas con `~/` correspondientes. No publiques las rutas originales en notas, mensajes de commit, cuerpo de PR ni registros nuevos. No alteres las invocaciones si no contienen esas rutas.
+
+Calcula SHA-256 de los bytes exactos originales y de los textos publicados, con la misma convención de saltos de línea de P50. Registra ambos hashes completos, la naturaleza de la sustitución por privacidad y D12; distingue explícitamente texto publicado de literal original. Comprueba que la transformación inversa en memoria reproduce exactamente los originales, sin imprimirlos. No inventes hashes ni sustituyas hashes históricos. Ajusta las afirmaciones de literalidad en los nuevos registros para reflejar la excepción. Verifica que no queden rutas personales nuevas en el diff; si aparecen otras, detente y solicita decisión, no redactes silenciosamente.
+
+## 3. Revisión documental
+
+Revisa los tres archivos completos en el diff. Confirma los requisitos de P50: DEV-005 terminado técnicamente, PR #28, CA1–CA8, 828/828 PR y 815/815 main, E2E omitido por diseño, D5–D11, HA8 cerrado y harness adoptado, limitaciones de revisión y protección de main, SEC-002 y CHORE-D3-004 abiertos, DEV-016/021 excluidos, siguiente análisis de solo lectura DEV-006/007/008 considerando DEV-038/039. No declares integración documental antes de su merge. Registra D12–D14 en los lugares pertinentes y P51 según convención existente y reglas de privacidad de CLAUDE.md; no inventes resultados futuros ni hashes autorreferenciales. Si la convención exige diferir el registro de P51, informa dónde quedará pendiente. No añadas ficha de PR #27.
+
+Repite validación documental: `git diff --check`, manifiesto exacto, 71 bloques históricos de base idénticos y en orden, 40 hashes históricos preservados, anexo idéntico, verificación de nuevos bloques y hashes (con excepción D12 explícita), enlaces y referencias, búsqueda heurística de secretos y rutas privadas en contenido nuevo. Comprueba que el diff no incluye código, pruebas, migraciones, dependencias ni CI. No ejecutes pruebas funcionales locales innecesarias si el perfil documental y la skill lo permiten; informa las omitidas y por qué. Si detectas defectos fuera de la corrección autorizada, detente antes de publicar.
+
+## 4. Preparación y publicación
+
+Aplica las puertas de `/pr-preparation`. Solo si todas pasan, prepara exclusivamente los tres archivos, revisa diff staged, crea commit documental conforme a convenciones, push normal de `docs/dev-005-ha8-closure` y abre una PR hacia main. Sin force push, sin cambios de ajustes, sin auto-merge ni merge. El cuerpo de PR debe explicar alcance, D12–D14, evidencia documental, validaciones realizadas y omitidas, y cierre pendiente de aprobación; no incluir rutas personales originales ni secretos. Verifica base exacta, head local/remoto/PR, archivos y commits de PR. Si la base cambia, detente y solicita autorización, no rebase ni actualices automáticamente.
+
+Observa CI sobre el head exacto con espera acotada (máximo 15 minutos, o límite menor de la skill). Registra ID, evento, intento, SHA, jobs y conclusiones reales, recuentos si están disponibles. No asumas que una PR documental omite E2E; aplica la política real de CI. No reintentes automáticamente, no cambies código o CI para obtener verde. Si falla, queda pendiente o no hay checks, informa NO-GO o pendiente según corresponda. No realices merge aunque todo pase. Deja rama de trabajo y árbol en estado verificable.
+
+## 5. Informe obligatorio fuera del repositorio
+
+Genera automáticamente `~/response-51.md` en Markdown, incluso si hay bloqueo o ejecución parcial. Incluye:
+
+- Resultado GO/NO-GO/pendiente y fase alcanzada, versión de skill, autorización y preflight con SHA completos.
+- Evidencia D12: hashes completos originales/publicados por prompt, convención de bytes y comprobación de sustitución exacta, sin repetir rutas personales originales; D13 y D14.
+- Diff final, manifiesto, validación documental, preservación histórica, hallazgos y correcciones; comandos y resultados reales, pruebas omitidas con motivo.
+- Commit, rama, PR número y URL, base/head completos, CI por job y run, intentos y estado; si no existen, indica no creado.
+- Estado local/remoto, ramas protegidas por el proceso, Cali Auto, desviaciones, decisiones pendientes, duración medida, correcciones PO, controles omitidos y operaciones no autorizadas. Tokens solo si disponibles; no inventes métricas.
+- Recomendación para revisión independiente y eventual P52 de merge controlado. No autorices ni ejecutes merge ni análisis de otros tickets.
+
+Escribe el informe fuera del repo, comprueba que existe y no está vacío (`test -s ~/response-51.md` y `wc -c ~/response-51.md`). No lo añadas a git. En la respuesta de terminal indica ruta abreviada, tamaño y resultado. No expongas credenciales. Si no puedes escribirlo, informa el bloqueo explícitamente.
+```
+
+**Decisiones humanas:** D12, D13 y D14, en el propio texto.
+
+**Resultado de la IA:** commit `f5c9559bec8048911a0ba358ade48879e16b5f72` (3 archivos, +310 −5) y [PR #29](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/29). CI [49106060345](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49106060345) (`pull_request`, intento 1) en verde sobre el head exacto: 828/828 (backend 297, frontend 337, salvaguardas 12, integración 169, Playwright 13). El literal del Prompt 51 se aplazó porque contenía rutas personales (D16).
+
+**Validación y revisión humana:** el Product Owner aprobó D15 y D16 y, tras la revisión independiente (ChatGPT, sin ejecutar pruebas; no es una *review* formal de GitHub), autorizó el merge (Prompt 52).
+
+**Prompt 52 — DOC-DEV-005-HA8: merge controlado de la PR #29**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** fusionar la PR #29 fijada a la base `605a996` y al head `f5c9559`, verificar el merge y la CI de `main` y sincronizar `main` en local.
+- **Archivos afectados:** ninguno (merge de la PR #29 y *fast-forward* de `main` local).
+- **Versión de la skill:** `controlled-merge`, cargada desde `f5c9559bec8048911a0ba358ade48879e16b5f72` (rama `docs/dev-005-ha8-closure`); último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro aplazado y hecho en el Prompt 55** (D16).
+
+Invocación recibida (`88462563a19bd7c2603aca8356a811509e251409cbf535ea01a7390af360e439`):
+
+```text
+/controlled-merge ticket=DOC-DEV-005-HA8 repo=GeraGalindo/AI4Devs-finalproject pr=29 base=605a9962dcfaaabe4dddbf923341ca0fa269a4b1 head=f5c9559bec8048911a0ba358ade48879e16b5f72 alcance=Lee ~/prompt-52-dev-005-documentary-merge.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-52-dev-005-documentary-merge.md` (7 007 bytes, `9fee06d3e12027aeb3cc5d8ba59c54fd58839809f6aea76a3d2dc06cea0d4d1c`):
+
+````text
+# Prompt 52 — DOC-DEV-005-HA8 controlled documentary merge
+
+## Human authorization — 2026-12-13
+
+The Product Owner explicitly approved D15 and D16 and authorized the controlled merge of PR #29 pinned to the exact head below.
+
+- D15: authorize privacy substitutions of personal local paths in Prompt 51 and future published prompt records, using portable `~/` paths where appropriate. Preserve original source files and record original and published SHA-256 hashes and the nature of each substitution. Never publish personal paths or secrets in new records. This does not authorize rewriting historical records indiscriminately.
+- D16: defer registration of Prompts 51 and 52 and their evidence to the next ordinary documentary increment. Do not create a dedicated PR for this purpose or modify the reviewed head now. The PR #27 README entry remains deferred under D13.
+
+## Fixed inputs
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- Ticket: `DOC-DEV-005-HA8`
+- PR: #29, https://github.com/GeraGalindo/AI4Devs-finalproject/pull/29
+- Base: `main` @ `605a9962dcfaaabe4dddbf923341ca0fa269a4b1`
+- Head: `docs/dev-005-ha8-closure` @ `f5c9559bec8048911a0ba358ade48879e16b5f72`
+- PR CI: run `49106060345`, attempt 1, success, functional and Chromium E2E jobs successful; 828/828 tests reported in response-51.md.
+- Exact scope: `readme.md`, `prompts.md`, `docs/entrega-3-baseline.md`; one commit, +310/-5 lines, no functional changes.
+- Independent review: ChatGPT inspected GitHub PR metadata, documentary diff and CI run/jobs on the exact head; no blocking issue found. It did not execute tests or independently recalculate every historical hash. This is not a formal GitHub review. The Product Owner accepted the deferred literal records and explicitly authorized merge.
+
+## Execute the manually invoked /controlled-merge skill
+
+Use the existing skill as the governing procedure. Do not modify it, bypass gates or invoke another skill automatically. Stop and report if any required input or authorization is missing.
+
+### Preflight and gates
+
+1. Verify repository identity, fetch/push remotes, authenticated GitHub account (never print credentials), current branch, HEAD, upstream, clean working tree/index and no stashes. Verify local and remote main and source branch match the fixed inputs. Do not reset or overwrite work.
+2. Verify PR #29 is open, non-draft, mergeable, targets main in the same repository, and has the exact authorized base/head. Verify the one-commit and three-file manifest and diff statistics. Confirm no code, tests, dependencies, migrations, CI, harness or settings changes.
+3. Reconcile documentary evidence with response-51.md: D12 substitutions only in P48/P49, original/published hashes, preserved historical blocks and annex, D13 deferred, D14 publication only, P51 literal deferred. Check no personal paths in additions, commit message or PR body; heuristic secret checks are not proof of absence. Do not modify documents during this phase.
+4. Verify run 49106060345 belongs to the exact authorized head and pull_request event, completed successfully, with functional and E2E jobs successful. Verify required checks and any review/branch protection requirements; never bypass them. Record the independent review and its limitations. The absence of branch protection was previously accepted under D10; verify actual current state.
+5. Verify all remaining skill gates and record evidence. Recheck remote main, PR base/head, identity and required checks immediately before merge. Any drift, scope mismatch, failed/pending required check or blocker means NO-GO. No automatic repair, rebase, force push or CI rerun.
+
+### Merge
+
+Merge only PR #29 using the skill-approved merge-commit method, pinning the head. Expected command, if consistent with the skill:
+
+```bash
+gh pr merge 29 --repo GeraGalindo/AI4Devs-finalproject --merge --match-head-commit f5c9559bec8048911a0ba358ade48879e16b5f72
+```
+
+No admin bypass, auto-merge, squash, rebase or branch deletion. Preserve the documentary branch, DEV-005 branch, delivery branches and Cali Auto. Head pinning does not atomically pin the base; verify the first parent afterward. If the base cannot be safely reconciled before merging, stop.
+
+### Post-merge verification
+
+- Verify remote PR state, merge timestamp, exact merge SHA, parents (approved base then approved head), tree equality with approved head, and diff from base (only the three approved files, no unrelated commits). Verify remote main points to the resulting merge SHA; report any discrepancy without automatic revert.
+- Observe main CI on the exact merge SHA, with a bounded wait of up to 15 minutes. Record run ID, event, attempt, job conclusions and actual test totals. Under existing policy Chromium E2E is skipped on main push; verify rather than assume. No automatic rerun. If CI fails or remains pending, report actual merged state and keep documentary closure pending.
+- Synchronize local main through the skill's safe procedure, only after successful verification and CI, using fast-forward only. Verify clean tree/index, no stashes, local main = origin/main = verified merge SHA. Preserve source branches and delivery branch SHAs; verify final-project branch status and Cali Auto unchanged.
+- If all gates pass, report DEV-005 and HA8 documentary closure integrated, subject to independent confirmation. Distinguish the functional checkpoint 605a996 from the new documentary main checkpoint. D15/D16 and literal records of P51/P52 remain for the next ordinary documentary increment; no additional closure-only PR.
+- Do not edit any tracked file, create extra commits, change settings, start DEV-006/007/008 or invoke another skill. The next activity is the separately authorized read-only joint analysis under D11.
+
+## Mandatory response artifact
+
+Before finishing, write the complete report to `~/response-52.md`, outside the repository, even if blocked, failed or awaiting approval, insofar as the environment permits. Include:
+
+1. Authorization, skill version, exact inputs and preflight/gate evidence.
+2. Documentary scope, privacy checks and deferred records; independent review limitations.
+3. Actual commands and outcomes, with secrets redacted.
+4. PR state, merge SHA, timestamp, parents, tree, diff and remote main verification, if applicable.
+5. Main CI run, exact SHA, attempt, jobs, test counts and intentionally skipped checks; any pending/failure state.
+6. Local synchronization, final repository state, branch preservation, Cali Auto status, deviations and blockers.
+7. Elapsed time, manual invocation length and prompt file size separately, corrections, omitted controls, unauthorized operations, and unavailable metrics.
+8. GO/NO-GO for final closure and subsequent read-only analysis; explicitly list deferred D15/D16 records and PR #27 entry.
+
+Do not commit the report. Verify it exists, is nonempty and complete; report its path and byte size in the terminal response. If writing fails, report that explicitly. Stop for human review.
+````
+
+**Decisiones humanas:** D15 (sustituciones por privacidad en registros futuros) y D16 (aplazar los registros de los Prompts 51 y 52 al siguiente incremento documental ordinario), y la autorización de merge del propio texto.
+
+**Resultado de la IA:** *merge commit* `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` (2026-12-13T11:59:14Z), con padres `605a996` y `f5c9559` en ese orden y el árbol del head. CI de `main` [49106768529](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49106768529) (`push`, intento 1) en verde: 815/815 ejecutadas, E2E omitido por diseño. `main` local por *fast-forward*; rama documental conservada.
+
+**Validación y revisión humana:** el Product Owner aceptó el cierre y autorizó el análisis conjunto de DEV-006, DEV-007 y DEV-008 (Prompt 53).
+
+**Prompt 53 — DEV-006, DEV-007 y DEV-008: análisis conjunto de solo lectura**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** conciliar lo implementado de DEV-006 y DEV-007 con sus dependencias (DEV-038 y DEV-039) y DEV-008, y proponer una secuencia (D11).
+- **Archivos afectados:** ninguno (análisis de solo lectura).
+- **Versión de la skill:** `ticket-analysis`, cargada desde `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`; último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro aplazado y hecho en el Prompt 55** (D16).
+
+Invocación recibida (`33f0326694e4c97a2b0468774193b0f29ee07e8515f62c1c945394ec87e106f6`):
+
+```text
+/ticket-analysis ticket=DEV-006,DEV-007,DEV-008 repo=GeraGalindo/AI4Devs-finalproject base=2f414b58c2c243f40d8ac2fa68cf40089df2e2f0 alcance=Lee ~/prompt-53-frontend-foundation-profile-analysis.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-53-frontend-foundation-profile-analysis.md` (8 245 bytes, `e9c2e80453bcdfd10f533e5995e5644705b6f6f38d5171251c3f231a2977d578`):
+
+```text
+# Prompt 53 — Joint frontend foundation, authentication and profile analysis
+
+## Authorization and checkpoint
+
+The Product Owner explicitly authorizes a joint read-only analysis of DEV-006, DEV-007 and DEV-008, including dependencies and reconciliation of existing code (D11). DEV-005 and HA8 are closed. Use the manually invoked `/ticket-analysis` skill as the governing procedure. Do not modify the skill or invoke another skill automatically. If its contract does not permit a joint analysis, stop and explain the limitation; do not silently bypass it.
+
+Repository: `GeraGalindo/AI4Devs-finalproject`.
+Expected checkpoint: `main` at `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` (PR #29, documentary closure).
+Functional DEV-005 baseline: `605a9962dcfaaabe4dddbf923341ca0fa269a4b1` (PR #28).
+Expected local state: main clean, index clean, no stashes, no open PRs. Verify actual state, do not assume it.
+
+## 1. Read-only preflight
+
+- Verify repository identity, current branch, HEAD, local origin/main, remote main via read-only query, working tree/index, stashes, open PRs and relevant CI evidence. Verify PR #29 merge and run 49106768529. Do not print credentials.
+- Record skill version and source commit. Stop on checkpoint drift, unexpected changes or missing required evidence; do not fetch into refs, switch branches, reset, stash, install dependencies, start services or repair anything.
+- Preserve delivery branches, DEV-005 and documentary branches, final-project branch status, and Cali Auto. Do not access or modify Cali Auto.
+- The only permitted write is the response artifact outside the repository. No tests/builds that create files, caches, database writes or other side effects. Inspect existing test sources and recorded CI instead; distinguish inspected from executed.
+
+## 2. Establish authoritative requirements
+
+Read the current README, prompts history, Entrega 3 baseline, governing CLAUDE.md and applicable repository specifications, product decisions, stories, screen designs, API contracts and technical backlog. Locate the exact definitions and acceptance criteria of DEV-006/007/008 and relevant dependencies, including DEV-038/039. Cite repository paths, sections and line ranges at the checkpoint. Do not infer ticket definitions from their titles or rewrite approved requirements. Distinguish requirements, implementation evidence, historical claims and recommendations. Flag conflicts or missing specifications for PO decision.
+
+Respect D3-10 (supervised development independent of Cali Auto), D8 (existing harness adopted), and D11. Preserve approved DP-01–DP-17 and D3 decisions. Do not reopen completed DEV-005 or change its API contract. D5/D6 and exclusions DEV-016/021 remain as approved. D13/D16 defer the PR #27 entry and P51/P52/D15/D16 documentation to an ordinary later increment; do not perform that work now. D15 requires portable paths and explicit privacy substitutions with original/published hashes when applicable to future published prompt records. Do not expose personal paths or secrets.
+
+## 3. Reconcile existing frontend implementation
+
+For each target ticket, map each acceptance criterion to concrete evidence: implemented, partial, missing, conflicting, or unverified. Inspect actual source, configuration, tests and relevant history, not just README claims. Identify exact files, symbols, routes and tests; distinguish existing code from proposed changes. Do not declare a criterion complete solely because a file or test exists.
+
+Inspect frontend architecture, routing/navigation, providers, API client, session/authentication state, loading/error handling, form validation, accessibility, responsive/mobile-first behavior, and relevant existing UI components. For DEV-007 reconcile login, registration, logout, session restoration and protected navigation only as required by the authoritative ticket. Verify cookie/session and CSRF integration against actual backend contracts. For DEV-008 inspect the existing profile UI (if any), GET/PATCH /api/profile integration, availability days and IANA timezone behavior, validation, partial updates, error states and no unintended writes. Respect actual backend contract and distinguish frontend requirements from deferred backend functionality.
+
+Identify dependencies and ordering, including DEV-038/039, and any other tickets supported by the specifications. Explain whether each dependency is hard, soft, already satisfied or deferred. Do not silently expand the implementation scope to adjacent tickets. Report any mismatch between documented status and actual code.
+
+## 4. Module 12 and meaningful testing
+
+Apply D3-05 (limited Module 12 adoption) using repository evidence of the approved scope. Inspect existing design tokens, reusable components, catalog/Storybook if present, accessibility and visual regression mechanisms. If the course readings are not available locally, say so; do not fabricate their content or assume new tooling is required. Recommend the smallest coherent reuse strategy consistent with the approved mobile-first dark UI and existing navigation/design specifications. Avoid introducing a new design system, dependencies, Storybook or visual testing infrastructure unless justified and explicitly proposed for approval.
+
+Inventory relevant unit, component, integration and E2E tests, including existing authentication and profile coverage. Map them to behavioral risks and acceptance criteria. Identify gaps, overlapping tests and tests that would provide false confidence. Recommend a minimal meaningful validation plan, distinguishing required regression coverage from optional improvements. Do not delete, consolidate or execute tests in this phase. Preserve D3-07 on deferred test consolidation. Existing CI totals are historical evidence, not proof of new acceptance criteria.
+
+## 5. Recommend implementation sequence
+
+Compare separate tickets versus a bounded combined increment where dependencies and existing code justify it. Recommend one sequence with rationale, smallest useful vertical slice, exact proposed file scope (existing/new), acceptance criteria, dependencies, risk, test plan and estimated complexity. Explicitly identify what can be marked complete based on evidence versus what needs implementation and validation. If evidence is insufficient, mark unverified. Do not authorize implementation yourself. Propose numbered PO decisions only where a genuine choice or conflict exists, with options, tradeoffs and recommended default. Avoid unnecessary administrative cycles. Suggest how documentation can be included in the normal future implementation/PR cycle without altering historical literals or creating a dedicated closure PR.
+
+## 6. Mandatory response artifact
+
+Before finishing, write the complete report to `~/response-53.md`, outside the repository, even if blocked or partially complete insofar as the environment permits. Include:
+
+1. Executive summary and GO/NO-GO for the recommended next implementation (not authorization).
+2. Preflight, checkpoint, skill version, commands actually run and limitations.
+3. Authoritative ticket requirements and acceptance criteria with source references.
+4. Per-ticket reconciliation matrix: criterion, source, code/test evidence, status, missing work.
+5. Dependency map including DEV-038/039, blockers and exclusions.
+6. Frontend reuse and Module 12 recommendations, with evidence and limitations.
+7. Test inventory, meaningful gaps, proposed validation and tests not executed.
+8. Recommended implementation sequence, proposed file manifest, acceptance criteria, risks and PO decisions.
+9. Deferred documentation items and proposed normal-cycle handling; no changes now.
+10. Final repository state (read-only verification), elapsed time, omitted controls, unauthorized operations, deviations and remaining uncertainties.
+
+Use Spanish for the report, preserving exact identifiers and technical terminology. Do not include secrets or personal absolute paths in report content intended for publication. Verify the report exists and is nonempty; report its portable path and byte size in the terminal. If writing fails, state it explicitly. Stop for PO review. No implementation, commits, pushes, PRs, branch creation or chained skills.
+```
+
+**Decisiones humanas:** la autorización del propio texto (análisis conjunto, sin implementación).
+
+**Resultado de la IA:** matrices de conciliación por ticket, mapa de dependencias e inventario de pruebas; propuesta de un ticket por incremento (DEV-006 → DEV-008 → DEV-007) y de las decisiones D-1 a D-6 y D-3b. Declarado que la skill está pensada para un ticket y que el análisis conjunto lo autorizaba el texto.
+
+**Validación y revisión humana:** el Product Owner aprobó D-1 a D-6, D-3b y las decisiones menores (Prompt 54).
+
+**Prompt 54 — DEV-006: primer intento de implementación, bloqueado**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** implementar DEV-006 con las decisiones D-1 a D-6 y D-3b en la rama `feature/dev-006-frontend-foundation`.
+- **Archivos afectados:** ninguno.
+- **Versión de la skill:** `ticket-implementation`, cargada desde `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`; último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro aplazado y hecho en el Prompt 55** (D16).
+
+Invocación recibida (`8df60438da7eb58353402c760c494ca27f113f92350c2c850ab609fed98114a8`):
+
+```text
+/ticket-implementation ticket=DEV-006 repo=GeraGalindo/AI4Devs-finalproject base=2f414b58c2c243f40d8ac2fa68cf40089df2e2f0 alcance=Lee ~/prompt-54-dev-006-frontend-foundation.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-54-dev-006-frontend-foundation.md` (13 057 bytes, `aabd08b0b7ffdeb9085012cb8095f256cd503e51f17fb254c860751bdce627d4`):
+
+```text
+# Prompt 54 — Cali Coach · DEV-006 Frontend Foundation
+
+## 1. Authorization and checkpoint
+
+Execute the manually invoked `/ticket-implementation` skill for DEV-006 only, using the existing harness and CLAUDE.md. Repository: GeraGalindo/AI4Devs-finalproject. Expected main, origin/main and remote main: `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` (PR #29 merged; CI run 49106768529 success). Proposed branch: `feature/dev-006-frontend-foundation`. This is Cali Coach Prompt 54, not the separate Cali Auto prompt series. Preserve all unrelated files, including any existing report with a conflicting name: if ~/response-54.md already exists, preserve its original bytes in a uniquely named backup outside the repository before writing the new report; report the backup path.
+
+PO approved all decisions from Prompt 53 and the following refinements:
+- D-1: one ticket per increment, DEV-006 → DEV-008 → DEV-007. Implement only the DEV-038/039 pieces consumed by DEV-006; update their partial status with evidence.
+- D-2: progressive navigation: Today only in DEV-006 (existing approved provisional P1); Profile appears in DEV-008; Program and Progress only when their actual screens exist. No empty routes or fake screens. Preserve final four-tab design.
+- D-3: unauthenticated root redirects to /signin only once S-02 exists in DEV-007. Until then retain working /signup destination.
+- D-3b: preserve registration rate limit. DEV-006 adds no registrations to the E2E budget; DEV-008 may add one integrated journey (5/5); DEV-007 extends it without additional registration. Verify actual isolation and retry behavior; never weaken security or silently increase limits.
+- D-4: date formatting deferred to DEV-038 at first real consumer; not a DEV-006 closure blocker. Record transfer explicitly.
+- D-5: DEV-008 I1 scope includes mocked AVAILABILITY_LOCKED handling; active-program disabled state and timezone warning transfer to DEV-017, backend 409 remains DEV-016. Do not implement now.
+- D-6: Storybook and visual pilot after DEV-008, separate approval for dependencies. No new dependencies now.
+- Minor decisions for later tickets: weekdays Monday–Sunday (1–6,0), saved confirmation via InlineAlert, logout without confirmation dialog. Record but do not implement now.
+
+Authorization: local implementation and validation plus documentary consolidation only. No commit unless the skill strictly requires one and permits it under this authorization; otherwise leave changes uncommitted. No push, PR, merge, automatic chaining or changes to credentials/settings. If a required gate conflicts, stop and report.
+
+## 2. Preflight and scope gate
+
+Read CLAUDE.md, skill, README DEV-006/038/039 and applicable HU/CT/API contracts, docs/design-system.md, docs/entrega-3-baseline.md and actual Prompt 53 evidence if available. Reconcile against current source; do not treat this summary as a replacement for authoritative requirements. Verify repository identity, clean index/worktree, zero stashes, local/remote main exact SHA, PR #29 and CI, no unexpected open PRs, retained feature/dev-005-profile-api and docs/dev-005-ha8-closure branches, delivery branches unchanged, final-project-GeraGalindo absent. Stop on drift or unexpected changes; no reset/stash/overwrite. Do not access Cali Auto.
+
+Before editing, enumerate exact existing/new paths within the allowed groups below and reconcile required files with the skill. No broad refactors. If a necessary file is outside the groups, stop for approval before modifying it. Estimates in Prompt 53 (17–22 files) are not a hard cap or target; report actual manifest and rationale.
+
+Allowed groups (frontend paths relative to actual frontend source root):
+- app/AppRoutes.tsx and corresponding tests; features/auth/HomeRoute, SessionBoundary, SessionStatus, SessionProvider, session and their directly relevant tests; new RequireSession and its tests.
+- shared/api/client.ts and client.test.ts only if needed for common session expiry integration; directly relevant existing auth API tests only if required for regression coverage. Preserve HTTP/CSRF semantics.
+- shared/ui: new AppShell, TopBar, BottomNav/NavRail, ErrorState, Spinner, Skeleton and corresponding CSS/RTL tests, plus minimal existing shared UI export wiring if present. No unused component scaffolding; EmptyState only if an actual DEV-006 consumer exists, otherwise explicitly defer with DEV-039 traceability.
+- locales/en/common.json and errors.json; directly necessary existing i18n tests. No premature profile/login translations except keys genuinely consumed now.
+- e2e/tests/spa-build.csp.spec.ts or a new DEV-006 E2E spec without additional registrations; minimal relevant existing E2E tests for intentional route behavior. No E2E infrastructure/configuration or security changes without approval.
+- readme.md, prompts.md, docs/design-system.md, docs/entrega-3-baseline.md.
+
+Excluded: backend, migrations, dependencies/lockfiles, CI, harness, unrelated UI, DEV-007 login/logout, DEV-008 profile, DEV-016/017/019/021, Storybook/axe/visual tools, TanStack Query, date utilities without consumer, delivery branches, Cali Auto.
+
+## 3. Implementation requirements
+
+Reuse existing tokens.css, Card, Button, TextField, InlineAlert, i18n, four-state session and HTTP client. Preserve signup, session restoration and diagnostics behavior, including diagnostics not making /me calls where existing contract requires it. Auth routes outside protected shell. Keep existing provisional Today P1 until DEV-019. Protected routes must not render protected content during restoration or unavailable state. Unauthenticated destination remains /signup until DEV-007; no /signin placeholder.
+
+AppShell and TopBar with responsive BottomNav (up to 1023 px) and NavRail (from 1024 px), safe areas via CSS env(), active link aria-current, accessible names, keyboard navigation, 44 px targets per existing design contract, no horizontal overflow at 320 px. Only Today is visible now. Use existing tokens, cc- convention, translated labels, no inline style attributes or CSP relaxation. Follow existing design system and reduced-motion behavior.
+
+Implement a common session-expiry mechanism for authenticated requests returning 401 UNAUTHENTICATED. Distinguish invalid credentials, initial /me restoration and genuine session expiry. Avoid redirect loops, duplicate notifications, stale responses invalidating a newer session, races between restoration and sign-in/out, and effects after unmount. Use the existing session model; choose the smallest testable mechanism. Do not introduce global mutable state without lifecycle safeguards. Preserve CSRF, same-origin credentials, content-type and ApiError semantics. Do not implement login/logout yet.
+
+Connect ErrorState and loading components to actual existing consumers. A 503 or network error on a read may offer explicit manual retry; unavailable is not unauthenticated. No automatic replay of mutations or ambiguous writes. Preserve single-submit pattern for existing signup; future profile/login/logout coverage belongs to their tickets. Skeleton only if there is a real consumer; otherwise document deferral rather than create unused code. Do not claim empty-state or date formatting functionality if deferred. If authoritative DEV-006 closure requires an additional deferral not approved here, flag it for PO decision instead of silently marking complete.
+
+## 4. Acceptance and validation
+
+Provide a criterion-by-criterion matrix against authoritative DEV-006 requirements, plus related DEV-038/039 partial criteria. At minimum:
+- CA1: existing CSRF behavior preserved on modifying requests; no regressions in client tests.
+- CA2: existing signup double-submit protection preserved; future mutation consumers explicitly tracked, not claimed implemented.
+- CA3: protected shell responsive at 320 and 1024 px; correct nav variant, accessible active link and target sizes; no fake tabs or horizontal overflow.
+- CA4: protected routing for loading/authenticated/unauthenticated/unavailable states; existing signup and diagnostics contracts preserved.
+- CA5: actual authenticated 401 expiry reaches unauthenticated route; stale response cannot invalidate newer session; restoration and invalid credentials do not trigger loops; non-401 errors do not sign out.
+- CA6: actual 503/read failure shows recoverable error and manual retry; no automatic mutation replay; reduced motion and accessible loading/error semantics.
+- CA7: CSP preserved; no inline styles or new dependencies; i18n checks pass; regression coverage meaningful and nonduplicative.
+- CA8: local functional validation and documentary integrity pass; PR CI remains pending until later authorized phase.
+
+Add focused behavioral RTL tests, not snapshot-only assertions. Test session races deterministically and verify actual route outcome, not just callback invocation. Exercise both responsive breakpoints with real browser E2E and existing CSP policy. Reuse an existing authenticated scenario without adding registration calls; do not weaken assertions, change rate limits, disable security, or use production/development DB. Inspect Playwright retries, process isolation and registration budget; if existing retry behavior makes budget unsafe, report and stop before unsafe execution. No arbitrary test count targets; no deletion/consolidation of tests (D3-07). Do not use mocked E2E as proof of real persistence/auth behavior.
+
+Use Node 24.22.3 and repository toolchain; follow CLAUDE.md functional validation profile: lint, typecheck, test, test:integration, build and test:e2e. Use isolated *_test and *_e2e databases and existing safety checks; verify actual database identity before any destructive operation. No modifications to development database. Record exact commands, environment/tool versions, exit codes, actual test counts and failures, corrections and reruns with reasons. No CI reruns in this local phase. If environment prevents validation, report NO-GO/pending rather than invent results. Preserve existing SEC-002 and CHORE-D3-004 status.
+
+## 5. Documentary consolidation within this increment
+
+Update README and design system to reflect actual DEV-006 implementation, progressive navigation, D-1 through D-6 including D-3b, approved minor decisions, remaining DEV-038/039 scope and explicit transfers. Do not mark DEV-007/008 complete. Mark DEV-006 local implementation status only; no claim of PR/CI/merge completion. Preserve historical sections and decisions; use dated annotations and minimal current-status edits. Record checkpoint PR #29 merge and CI run 49106768529, D15/D16 and deferred records of P51/P52, plus P53 and this P54 under existing convention. Keep PR #27 missing ficha deferred (D13). No separate documentary PR.
+
+Use actual local source files and actual invocation texts, never reconstruct literal prompts from summaries. Verify original SHA-256 from available reports: P51 `07f30dd52b68062ba6b23dff25492a7ba359d03c3e01a146f3c390722dab6b60`; P52 `9fee06d3e12027aeb3cc5d8ba59c54fd58839809f6aea76a3d2dc06cea0d4d1c`; P53 `e9c2e80453bcdfd10f533e5995e5644705b6f6f38d5171251c3f231a2977d578`. D15 authorizes privacy substitutions of personal local paths with portable ~/ equivalents in new records, preserving original files and recording original/published hashes and exact nature of substitution without exposing personal paths. Check all new literals including P54; never publish credentials or personal paths. Preserve existing historical literal blocks, hashes, ordering and annex byte-for-byte. If source unavailable, hash mismatch or privacy ambiguity, defer that specific record with reason; do not fabricate or silently rewrite. Record P54 per convention without recursive self-hash claims. Report documentary validation, changed existing lines and all outstanding items. No independent review or merge claims for DEV-006.
+
+## 6. Stop and mandatory response artifact
+
+Before finishing, write complete Spanish report to `~/response-54.md`, outside repository, even if blocked or failed. Preserve any pre-existing file as described in section 1. Do not commit the report. Include:
+- authorization, skill version, checkpoint, preflight, exact allowed/actual manifest and branch/HEAD/index/worktree/remote state;
+- implementation summary and decisions, reuse, session expiry design and race safeguards, responsive behavior and CSP evidence;
+- acceptance matrix with evidence, actual commands/results, test counts, E2E registration budget/isolation/retries, limitations and failures/corrections;
+- DEV-038/039 remaining scope, documentary changes, literal/hash integrity and deferred records;
+- deviations, blockers, decisions needed, elapsed time, prompt sizes separately, omitted controls and unauthorized operations; distinguish observed from verified;
+- GO/NO-GO recommendation for separate PR preparation, not merge.
+
+Verify report exists and is nonempty (`wc -c`), state its absolute path and byte count in terminal response, then stop. No push, PR, merge, next ticket or automatic skill chaining.
+```
+
+**Decisiones humanas:** D-1 a D-6, D-3b y las decisiones menores, en el propio texto.
+
+**Resultado de la IA:** **parada en las comprobaciones previas**: la rama autorizada ya existía en local y en remoto (`201ded5`, la rama histórica de la PR #15, fusionada y antecesora de `main`), y la skill obliga a parar. Sin ramas nuevas, ediciones ni pruebas. Se propuso un nombre de rama nuevo.
+
+**Validación y revisión humana:** el Product Owner autorizó la rama `feature/dev-006-completion` y mantuvo el resto de la autorización (Prompt 55). Recomendación para análisis futuros: comprobar pronto que la rama propuesta no existe.
+
+**Prompt 55 — DEV-006: implementación con la rama nueva**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** aplicar el Prompt 54 sin cambios de alcance, con la rama `feature/dev-006-completion` y el informe fuera del repositorio.
+- **Archivos afectados:** `frontend/src/app/AppRoutes.tsx` y su prueba; `frontend/src/features/auth/` (`HomeRoute.tsx`, `RequireSession.tsx` nuevo con su prueba, `SessionProvider.tsx` y su prueba, `SessionStatus.tsx` y `session.ts`); `frontend/src/shared/ui/` (`AppShell`, `TopBar`, `BottomNav`, `ErrorState` y `Spinner`, con su CSS y sus pruebas); `frontend/src/locales/en/common.json`; `e2e/tests/spa-build.signup.spec.ts`; `readme.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md` y `prompts.md`.
+- **Versión de la skill:** `ticket-implementation`, cargada desde `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`; último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro en el propio incremento** (Prompt 55), sin *hash* del registro sobre sí mismo.
+
+Invocación recibida (`623093a883c91eb9fb5ea06a24098def5781bebb91ff2c911530f36246f98367`):
+
+```text
+/ticket-implementation ticket=DEV-006 repo=GeraGalindo/AI4Devs-finalproject base=2f414b58c2c243f40d8ac2fa68cf40089df2e2f0 alcance=Lee ~/prompt-55-dev-006-implementation-resume.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-55-dev-006-implementation-resume.md` (4 330 bytes, `d196d1de4158e76adcfe79518d8f5de1a4b0be0f08756f9a75e1e9abb7d694bd`):
+
+```text
+# Prompt 55 — Cali Coach · DEV-006 implementation resume
+
+## Authorization
+
+The Product Owner explicitly authorizes a new branch `feature/dev-006-completion`, preserving the historical branch `feature/dev-006-frontend-foundation` intact. All functional, testing and documentary authorizations and exclusions of Prompt 54 remain in force. Execute the manually invoked `/ticket-implementation` skill for DEV-006 only. No commit, push, PR or merge is authorized. If a skill gate conflicts, stop and report.
+
+## Resume procedure
+
+1. Read `~/prompt-54-dev-006-frontend-foundation.md` in full and verify its SHA-256 is `aabd08b0b7ffdeb9085012cb8095f256cd503e51f17fb254c860751bdce627d4` (13 057 bytes). Read `~/response-54.md` as evidence of the blocked attempt. If either is missing or inconsistent, stop; do not reconstruct it. Preserve both originals unchanged.
+2. Apply Prompt 54 in full, with only the operational overrides in this Prompt 55: the authorized new branch is `feature/dev-006-completion`; the output report is `~/response-55.md`; Prompt 54 is recorded as blocked before implementation, and Prompt 55 as the actual implementation attempt. No expansion of functional scope. The explicit prohibition on commits in this authorization takes precedence over any conditional commit wording in Prompt 54.
+3. Repeat all preflight gates from Prompt 54 and the skill. Repository `GeraGalindo/AI4Devs-finalproject`; local main, origin/main and remote main must equal `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`. Confirm clean worktree/index, zero stashes, no unexpected open PRs, and unchanged delivery and retained branches. Verify the historical DEV-006 branch in local and remote is still at `201ded5f1508e383d551e7c44f5be5c330a4390e`, associated with merged PR #15. Do not switch to, advance, delete, rename or recreate it.
+4. Verify the new branch is absent locally and remotely (query exact refs, distinguishing absence from command/authentication failure). If present or any other gate fails, stop and report; do not choose another name automatically. Only after all gates pass, create the new branch from the exact approved checkpoint and execute Prompt 54's implementation, validation and documentary requirements. Keep its file-scope gate, CA1–CA8, local E2E requirement, zero additional registrations, session race safeguards, exclusions and database protections unchanged. Do not access Cali Auto.
+
+## Documentary traceability
+
+Within the four documentation files already authorized by Prompt 54, record the blocked P54 attempt and the new branch authorization in P55, using dated annotations and the existing prompt-recording convention. Record actual P54/P55 source texts and invocations where available, preserving historical literals and hashes. Do not alter the original P54 literal to pretend the new branch was originally authorized. Apply D15 privacy policy and D16 deferred-record consolidation as specified in P54; retain the PR #27 ficha deferral. No recursive self-hash claims or invented source texts. If a source is missing, defer that specific record with reason. Do not claim PR or merge completion. For future ticket analyses, note the recommendation to check proposed branch availability early; do not modify any skill or harness in this increment.
+
+## Mandatory response artifact
+
+Write the complete Spanish execution report required by Prompt 54 to `~/response-55.md` outside the repository, even if blocked or failed. Never overwrite `~/response-54.md`. If `~/response-55.md` already exists, preserve its original bytes in a uniquely named backup outside the repository before writing; report the backup location using a portable path. Include all P54 report fields, actual commands and results, preflight evidence for both branch names, original P54 hash, P55 invocation and source size, CA1–CA8, exact manifest, tests, documentary integrity, final local/remote state, blockers and GO/NO-GO for separate PR preparation. Distinguish the blocked P54 attempt from P55 execution and report actual elapsed time and limitations. Do not expose secrets or personal absolute paths in versioned documentation. Verify `test -s ~/response-55.md` and `wc -c ~/response-55.md`; report the portable path and byte count in the terminal. Stop for PO review. No commit, push, PR, merge or automatic chaining.
+```
+
+**Decisiones humanas:** la nueva rama, en el propio texto; el resto de decisiones, en el Prompt 54.
+
+**Resultado de la IA:** **pendiente.** Implementado y validado en local en la rama `feature/dev-006-completion`, sin commit (detalle en el README, DEV-006, y en `docs/entrega-3-baseline.md` §18).
+
+**Validación y revisión humana:** **pendientes.** Publicación, CI, revisión independiente y merge, cuando se autoricen.
+
+**Actualización (2026-12-13, registrada en el Prompt 56).** Resultado del Prompt 55: se publica sin cambios de código en el commit y la PR de DEV-006 del Prompt 56. La longitud de la invocación del Prompt 53 (224 caracteres) está comprobada en el registro de la sesión; el informe externo del Prompt 53 decía 258 por un error de copia.
+
+**Prompt 56 — DEV-006: preparación de la PR**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** revisar el trabajo del Prompt 55, aplicar D-7 y D-8 en la documentación, repetir la validación funcional y publicar: un commit, el push de la rama `feature/dev-006-completion`, la PR contra `main` y la CI sobre el head exacto. Sin merge.
+- **Archivos afectados:** los 30 del Prompt 55; en esta fase, además, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (D-7, D-8 y este registro).
+- **Versión de la skill:** `pr-preparation`, cargada desde `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` (rama `feature/dev-006-completion`, sin commits propios); último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final.
+- **Registro en el propio incremento**, sin *hash* del registro sobre sí mismo ni el SHA del commit que lo contiene.
+
+Invocación recibida (`da07e12e1fdc8af43465f7aabe5ea1112cf47bb1ce2d7209e0b80aad8138d7a0`):
+
+```text
+/pr-preparation ticket=DEV-006 repo=GeraGalindo/AI4Devs-finalproject base=2f414b58c2c243f40d8ac2fa68cf40089df2e2f0 alcance=Lee ~/prompt-56-dev-006-pr-preparation.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-56-dev-006-pr-preparation.md` (10 008 bytes, `97cf044eaaf64cbad402154255012bd5f3272c2f46b9ffe77820e6a19056e70e`):
+
+```text
+# Prompt 56 — DEV-006: preparación y publicación controlada de PR
+
+## Autorización del Product Owner — 2026-12-13
+
+Se aprueban D-7 y D-8 y las verificaciones adicionales propuestas tras response-55.md. Se autoriza revisar, validar, confirmar (commit), publicar (push) la rama de DEV-006, abrir una PR contra main y observar su CI. NO se autoriza merge, auto-merge, cambios de configuración, ampliación funcional ni encadenar otra skill.
+
+- D-7: aceptar CA5 validado mediante RTL en DEV-006 y diferir la comprobación de caducidad durante el uso en navegador a DEV-008, mediante GET /api/profile como primer consumidor real de useAuthenticatedRequest(). Registrar ese criterio obligatorio y su trazabilidad; no declarar que el E2E de caducidad ya pasó.
+- D-8: aceptar el marcador literal `<HOME>` en las dos sustituciones del Prompt 51 publicado, preservando el sentido, los originales y ambos SHA-256. Verificar transformación inversa exacta. Reconciliar longitudes y hashes de invocaciones, especialmente P53 (258 caracteres en response-53.md frente a 224 en response-55.md), usando evidencia original; si no existe, declarar incertidumbre, nunca reconstruir una invocación como si fuera literal.
+
+## Entradas fijas
+
+- Repo: GeraGalindo/AI4Devs-finalproject
+- Ticket: DEV-006
+- Base: main @ 2f414b58c2c243f40d8ac2fa68cf40089df2e2f0
+- Rama: feature/dev-006-completion
+- Rama histórica que debe permanecer intacta: feature/dev-006-frontend-foundation @ 201ded5f1508e383d551e7c44f5be5c330a4390e (PR #15 fusionada).
+- Fuentes: ~/prompt-54-dev-006-frontend-foundation.md, ~/prompt-55-dev-006-implementation-resume.md, ~/response-54.md y ~/response-55.md. P54 bloqueado; P55 implementado sin commit. Conservar ambos informes.
+- Evidencia local P55: lint/typecheck/build correctos; backend 297, frontend 365, salvaguardas 12, integración 169, E2E Chromium 13; total 856/856, sin reintentos E2E. No hay evidencia CI todavía.
+
+## Procedimiento
+
+Ejecutar la skill /pr-preparation invocada manualmente como procedimiento rector. No modificarla ni saltar sus puertas. Si exige una autorización adicional, detenerse. No ejecutar automáticamente /controlled-merge.
+
+### 1. Preflight
+
+Verificar identidad del repositorio y remotos fetch/push, autenticación gh sin mostrar secretos, versión de skill, rama actual, HEAD exacto, main local/remota y origin/main, índice, stashes, PR abiertas y ausencia de rama nueva remota. Esperar HEAD igual a base, 13 archivos modificados y 17 nuevos sin seguimiento, nada staged, sin commits propios. Verificar rama histórica, ramas DEV-005/documental/entregas preservadas y ausencia de final-project-GeraGalindo. No acceder a Cali Auto. Si hay deriva, archivos inesperados o conflicto, detenerse sin reset, rebase, borrado ni reparación automática.
+
+### 2. Revisar el diff completo, incluidos archivos no rastreados
+
+Manifest esperado (30 rutas):
+- Modificados: frontend/src/app/{AppRoutes.tsx,AppRoutes.test.tsx}; frontend/src/features/auth/{HomeRoute.tsx,SessionProvider.tsx,SessionProvider.test.tsx,SessionStatus.tsx,session.ts}; frontend/src/locales/en/common.json; e2e/tests/spa-build.signup.spec.ts; readme.md; prompts.md; docs/design-system.md; docs/entrega-3-baseline.md.
+- Nuevos: frontend/src/features/auth/{RequireSession.tsx,RequireSession.test.tsx}; frontend/src/shared/ui/{AppShell,TopBar,BottomNav,ErrorState,Spinner}.{tsx,css,test.tsx} (15 rutas).
+- Sin borrados, renombrados, dependencias, lockfiles, backend, CI, configuración ni harness. No incorporar artefactos ignorados, credenciales ni informes externos.
+
+Revisar el contrato real contra README, design system, baseline, P54/P55 y decisiones aprobadas. Comprobar:
+- Rutas protegidas en cuatro estados; signup fuera del shell; diagnostics sin /me; Today provisional como única pestaña; /signin solo cuando exista DEV-007.
+- useAuthenticatedRequest captura la época al iniciar cada petición; solo 401 UNAUTHENTICATED de la sesión vigente invalida sesión; errores antiguos, múltiples 401, restauración en curso, desmontaje y sesión nueva no producen transiciones incorrectas. Revisar estabilidad de callbacks/contextos, propagación del error y ausencia de bucles. /me y login no se confunden con caducidad. No afirmar interceptación automática de todo HTTP: futuros consumidores deben usar el mecanismo.
+- ErrorState permite reintento manual de lectura /me, sin reintentos automáticos de escrituras ni cierre de sesión por 503/red.
+- CSRF y protección de envío único existentes intactos; CA2 futuras escrituras se validan en DEV-008/007.
+- CSS responsive 320/1023/1024 px, rail/barra, objetivos 44 px, foco, aria-current, reduced motion, áreas seguras, tokens, CSP sin style inline, i18n sin textos literales. No introducir Skeleton/EmptyState sin consumidor ni fechas diferidas a DEV-038.
+- Pruebas nuevas protegen comportamiento real; revisar las tres mutaciones reportadas en P55 y restauración del código, sin necesidad de repetir mutaciones si evidencia suficiente. No borrar ni debilitar pruebas.
+- D-7: comprobar cobertura RTL de redirección real y carreras; dejar E2E de caducidad explícitamente pendiente y obligatorio en DEV-008.
+
+Si se detecta un defecto funcional, de seguridad o alcance que requiera editar código, detenerse antes de commit/push y solicitar autorización. Solo se autorizan ajustes documentales estrictamente necesarios para D-7/D-8, reconciliación de evidencia y registro de esta fase según la skill, dentro de los cuatro documentos ya incluidos. No modificar otros archivos.
+
+### 3. Integridad documental
+
+Verificar sobre el contenido real: 84 bloques históricos de base idénticos y en orden, 48 hashes históricos preservados, anexo idéntico; P55 informa 94 bloques y 11 hashes nuevos antes de esta fase. Reconciliar cambios legítimos del registro P56 si procede. Verificar P51–55 con fuentes originales y hashes completos, no solo prefijos. P51 original SHA-256 07f30dd52b68062ba6b23dff25492a7ba359d03c3e01a146f3c390722dab6b60; publicado ecda745dead87aabe9c216304e4f085542399fc632a4124a4686e64a01bd4e12. Confirmar dos sustituciones <HOME>, 7022/7014 bytes, reversibilidad exacta y ninguna otra alteración. No imprimir rutas privadas. Verificar P52–55 sin cambios y sus invocaciones con fuentes verificables; resolver discrepancia P53 sin inventar evidencia. Registrar D-7/D-8 y trazabilidad CA5 en DEV-008; conservar D-1 a D-6, D-3b, D15/D16 y decisiones menores. Mantener DEV-038/039 parciales según consumidores reales. PR #27 sigue diferida (D13). No marcar DEV-006 integrado antes del merge. Registrar P56 conforme a la convención vigente si es posible sin autorreferencia ni reconstrucción; de otro modo diferir al siguiente incremento ordinario, sin PR documental separada. Comprobar git diff --check y ausencia de rutas personales/secretos en adiciones, commit y cuerpo PR; búsqueda heurística no demuestra ausencia absoluta.
+
+### 4. Validación funcional
+
+Seguir perfil funcional de CLAUDE.md y skill. Usar Node 24.22.3/npm 11.19.1 según nvm use. Revalidar lint, typecheck, test, test:integration contra PostgreSQL real calicoach_test, build y test:e2e Chromium. Registrar comandos, códigos y recuentos reales, sin imponer números arbitrarios. Si la skill permite reutilizar evidencia, justificarlo expresamente; preferir revalidación completa. No modificar .env ni base de desarrollo. Comprobar aislamiento de calicoach_e2e, puertos libres, servidores nuevos, retries=0 y presupuesto máximo actual de cuatro registros por ejecución; no relajar rate limits ni configuración. No reintentar automáticamente fallos. Restaurar estado de servicios iniciados por esta fase sin eliminar datos. Ante fallo, detener publicación y reportar.
+
+### 5. Publicación
+
+Tras superar puertas, preparar exclusivamente el manifest autorizado, inspeccionar diff staged, crear commit conforme a skill, verificar HEAD y padre exacto, publicar rama sin force push y abrir PR no draft contra main. Reconfirmar base antes de publicar; si cambia, detenerse. PR debe describir alcance, decisiones, pruebas, CA1–CA8, D-7 pendiente obligatorio DEV-008, CA2 futuras escrituras, fechas/estados diferidos, integridad documental y limitaciones. No incluir rutas privadas. Registrar URL, número, SHA exacto y manifest/estadísticas. No merge ni borrado de ramas.
+
+### 6. CI y estado final
+
+Observar CI pull_request sobre el head exacto con espera máxima de 15 minutos. Verificar run ID, evento, intento, SHA, conclusiones de jobs funcional y Chromium E2E, recuentos reales y salvaguardas de BD. Registrar SEC-002, CHORE-D3-004 y otros pendientes observados sin corregirlos fuera de alcance. No rerun automático. Si CI pendiente/fallida, reportar estado real y NO-GO para merge. Si verde, GO para revisión independiente, nunca autorización de merge. Verificar rama local/remota, árbol e índice limpios, main sin cambios, ramas históricas y entregas intactas. No cambiar ajustes ni iniciar DEV-008.
+
+## Informe obligatorio
+
+Antes de terminar, escribir el informe completo en español en ~/response-56.md, fuera del repositorio, incluso si hay bloqueo o fallo. Si existe un informe previo, conservarlo con nombre de respaldo único sin sobrescribirlo. Incluir autorización y versión de skill; preflight; manifest y revisión técnica; decisiones D-7/D-8 y evidencia documental (incluida reconciliación P53); comandos/resultados y recuentos; CA1–CA8 con pendientes explícitos; PR/commit/head/base y CI si existen; estado final, desviaciones, bloqueos y pendientes; tiempo, longitud de invocación y tamaño del prompt por separado, correcciones PO, controles omitidos, operaciones no autorizadas y métricas no disponibles. Distinguir evidencia histórica de comprobaciones ejecutadas. No incluir secretos ni rutas privadas innecesarias. Verificar archivo no vacío, completo, indicar ruta y bytes en terminal. Si no puede escribirse, informar explícitamente. No confirmar el informe en Git. Detenerse para revisión humana.
+```
+
+**Decisiones humanas:** D-7 y D-8, en el propio texto, y la autorización de commit, push, PR y CI, sin merge.
+
+**Resultado de la IA:** **pendiente** en este registro: el commit, la PR y la CI se documentan en el informe de la fase y se anotarán en el siguiente incremento.
+
+**Validación y revisión humana:** **pendientes.** Revisión independiente y, si se autoriza, merge controlado.
 
 ---
 
