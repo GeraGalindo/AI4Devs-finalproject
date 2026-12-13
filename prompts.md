@@ -68,7 +68,8 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 43 | QA-D3-001: implementación controlada | **Prompts de la Entrega 3** | `e2e/playwright.config.ts` y `e2e/tests/spa-build.csp.spec.ts` |
 | 44 | QA-D3-001: preparación controlada de la PR | **Prompts de la Entrega 3** | Los mismos dos archivos (PR #26) |
 | 45 | QA-D3-001: merge controlado | **Prompts de la Entrega 3** | Ninguno (merge de la PR #26 y *fast-forward* de `main` local) |
-| 46 | DOC-D3-002: cierre documental del arnés y de QA-D3-001 (en curso) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
+| 46 | DOC-D3-002: cierre documental del arnés y de QA-D3-001 (PR #27, *merge commit* `7530b37`) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
+| 47 | D3-10 y DEV-005: reconciliación, análisis e implementación local de la API de perfil (en curso) | **Prompts de la Entrega 3** | Código nuevo (`backend/src/modules/profile/`, `backend/src/shared/validation/time-zone.ts` y pruebas), `backend/src/app.ts`, `server.ts`, `auth.schemas.ts`, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -13164,6 +13165,194 @@ END OF PROMPT 46.
 **Decisiones humanas:** HI1–HI10 están en el propio texto.
 
 **Resultado, validación y revisión humana:** **pendientes.** DOC-D3-002 está implementado en local y sin publicar. Su resultado se registrará después de la publicación autorizada, la CI, la revisión independiente y el merge. Aquí no se documenta ningún resultado futuro.
+
+**Prompt 47 — D3-10 y DEV-005: reanudación supervisada y API de perfil**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión para las tres fases. La sesión se compactó durante la implementación; los textos literales se toman de los archivos y mensajes originales, no del resumen.
+- **Objetivo:** reconciliar el repositorio con la decisión D3-10, analizar DEV-005 con `/ticket-analysis` e implementarlo en local con `/ticket-implementation`, como piloto del arnés (D3-04, HA8).
+- **Archivos afectados:** código nuevo (`backend/src/modules/profile/`, `backend/src/shared/validation/time-zone.ts`, `backend/tests/support/profile-app.ts` y las pruebas `profile.*`), `backend/src/app.ts`, `backend/src/server.ts`, `backend/src/modules/auth/auth.schemas.ts`, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md`.
+- **Versiones de las skills:** las dos cargadas desde `7530b37ac356d5c3fd0bfe142e18baf36b9049fb`; último commit de `ticket-analysis` y de `ticket-implementation`: `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales en `.claude/skills/`.
+- **Fuente del texto:** los mensajes reales de la sesión y los dos archivos Markdown que citan. La expansión de las skills consta en el registro y no se publica. Los *hashes* son SHA-256: de los archivos, sobre sus bytes exactos (con el salto de línea final); de los mensajes, sobre el texto sin salto de línea final.
+
+**Fase 1: reconciliación y decisión D3-10.** Mensaje recibido (`836b5487b6fd605cbba9dc22d6377e5c53950849b91348fb6117aa4cb3c1609b`):
+
+```text
+Read ~/prompt-dev-005-analysis.md and execute its instructions.
+```
+
+Archivo citado, `prompt-dev-005-analysis.md` (2 244 bytes, `8e4e41430eabe147ca69f616955224a6d7a23a8a553b26db5851895f85b13b14`):
+
+```text
+# Entrega 3 — Resume supervised development
+
+## Approved decision D3-10
+
+Resume supervised Cali Coach MVP development independently of the autonomous orchestrator initiative.
+
+- The existing development harness remains mandatory.
+- Autonomous orchestrator safety restrictions remain unchanged.
+- Supervised development of DEV-005 is authorized.
+- Main remains the integration branch.
+- Previously approved product and architectural decisions remain valid.
+
+## Task 1 — Repository reconciliation
+
+Perform a read-only reconciliation of the current repository state.
+
+Verify:
+
+- Current branch, HEAD SHA and working tree status.
+- Local main alignment with origin/main.
+- Open pull requests and unfinished development branches.
+- Latest main CI status.
+- Current Entrega 3 baseline and documented decisions.
+- DEV-001 through DEV-004 closure status.
+- DEV-005 status, dependencies and existing blockers.
+- Availability and current versions of the four harness skills.
+- Any pending documentation or maintenance work that could affect DEV-005.
+
+Distinguish between blockers applicable to autonomous execution and blockers applicable to supervised development.
+
+Do not modify, discard or merge existing work.
+
+## Task 2 — DEV-005 analysis
+
+If no actual supervised-development blocker exists, invoke `/ticket-analysis` for DEV-005.
+
+Use the existing repository specifications, approved product decisions and technical backlog as the source of truth.
+
+Do not duplicate or bypass the skill's established procedure.
+
+## Constraints
+
+- Read-only phase.
+- No implementation.
+- No file modifications.
+- No commits, pushes or pull requests.
+- No changes to the autonomous orchestrator.
+- No new product or architectural decisions without approval.
+- Do not silently resolve conflicting documentation.
+
+## Expected output
+
+1. Repository reconciliation summary.
+2. Current development checkpoint.
+3. DEV-005 analysis produced by the harness.
+4. Proposed implementation scope and acceptance criteria.
+5. Testing strategy focused on meaningful behavioral coverage.
+6. Dependencies, risks and blockers.
+7. Decisions requiring human approval.
+8. GO / NO-GO recommendation for DEV-005 implementation.
+
+Stop after presenting the report and wait for approval.
+```
+
+Resultado: reconciliación sin bloqueos para el desarrollo supervisado. Claude Code no invocó la skill por su cuenta (`disable-model-invocation: true`) y propuso el comando.
+
+**Fase 2: análisis.** Primera invocación, sin argumentos (`b7257bb32c1fafa98c81e84fe50aa4b581f9904372b454d29d60a3de70952b3f`):
+
+```text
+/ticket-analysis
+```
+
+La skill paró sin deducir las entradas (§2). Segunda invocación (`467b17ca8585146f97de9cca0cd7525fdc8b553476e0c1bbed9cace9304f68ff`):
+
+```text
+/ticket-analysis ticket=DEV-005 repo=GeraGalindo/AI4Devs-finalproject base=7530b37ac356d5c3fd0bfe142e18baf36b9049fb alcance=analisis de solo lectura de DEV-005 (D3-10), sin implementacion
+```
+
+Resultado: análisis con las decisiones D1–D4 propuestas, los criterios CA1–CA8 y la recomendación GO. A petición del autor, el informe se exportó a un archivo local fuera del repositorio, que no se publica.
+
+**Fase 3: implementación.** Invocación (`c1b7bf639afb3bdca0408780484a3c22a8fe34ccee8e44b95d048bc5603ac82a`):
+
+```text
+/ticket-implementation ticket=DEV-005 repo=GeraGalindo/AI4Devs-finalproject base=7530b37ac356d5c3fd0bfe142e18baf36b9049fb alcance=Lee ~/prompt-47-dev-005-implementation.md y ejecuta el alcance autorizado.
+```
+
+Archivo citado, `prompt-47-dev-005-implementation.md` (6 645 bytes, `f7009aaa147c13df00689924f4cc52fa95abff4f4c96b32b184ded3fb867f4ec`):
+
+```text
+# Prompt 47 — DEV-005 Profile API implementation
+
+## Authorization
+
+The Product Owner approves implementation of DEV-005 under D3-10 (supervised development independent of Cali Auto), including D1-A, D2-A, D3-A, D4-A and the three additional behavioral testing checks below. This is not authorization to merge or push.
+
+Repository: `GeraGalindo/AI4Devs-finalproject`.
+Approved base: `7530b37ac356d5c3fd0bfe142e18baf36b9049fb`.
+Branch: `feature/dev-005-profile-api`, from verified origin/main.
+
+This file supplies the approved scope to the manually invoked `/ticket-implementation` skill. Follow that skill and CLAUDE.md; do not invoke other skills automatically or bypass their controls. If the base, clean working tree, approved analysis or skill requirements cannot be verified, stop and report. Do not discard existing work.
+
+## Approved decisions
+
+- D1-A: transaction-local `SET LOCAL lock_timeout = '5s'`; map PostgreSQL `55P03` and `40P01` to sanitized `503 TEMPORARILY_UNAVAILABLE`, including the actual Prisma error wrapping. No retry; defer shared retry mechanism to DEV-021.
+- D2-A: extract existing timezone validation into `backend/src/shared/validation/time-zone.ts`; reexport from auth.schemas.ts and preserve authentication behavior.
+- D3-A: persist and return available weekdays in ascending numeric order, rejecting duplicates rather than deduplicating.
+- D4-A: record D3-10 and approved DEV-005 decisions in the existing documentation as dated additions; preserve historical baseline and record Prompt 47. Record HA8 pilot evidence; do not mark merged work as complete prematurely.
+
+## Functional scope and acceptance criteria
+
+- GET /api/profile: authenticated identity only; 200 `{ timezone, availableWeekdays }`; normalize Prisma `[]` to `null` for unset days; no writes or reconciliation.
+- PATCH /api/profile: authenticated identity only; strict JSON object with at least one supported field; 2–6 distinct integer weekdays 0–6 (0 Sunday), valid IANA timezone; reject null weekdays, unknown fields and invalid values with 400 VALIDATION_ERROR and details.fields per contract. Return full profile; preserve omitted fields.
+- Perform partial update in one transaction, locking the authenticated user's row with parameterized SELECT ... FOR UPDATE before updating. Preserve updated_at semantics. No user-supplied identity.
+- Follow existing middleware and error conventions: 401 unauthenticated, 403 missing CSRF protection, 415 unsupported/missing JSON content type, 503 lock failure; Cache-Control: no-store for user data; no SQL or stack leakage.
+- Mount profile router and inject repository through existing createApp/server conventions.
+
+## Authorized file scope
+
+- `backend/src/modules/profile/profile.routes.ts`
+- `backend/src/modules/profile/profile.controller.ts`
+- `backend/src/modules/profile/profile.service.ts`
+- `backend/src/modules/profile/profile.repository.ts`
+- `backend/src/modules/profile/profile.schemas.ts`
+- `backend/src/shared/validation/time-zone.ts`
+- `backend/src/modules/auth/auth.schemas.ts`
+- `backend/src/app.ts`
+- `backend/src/server.ts`
+- `backend/tests/support/` (only necessary profile test helpers)
+- `backend/src/modules/profile/*.test.ts`
+- `backend/tests/integration/profile.*.test.ts`
+- `readme.md`, `prompts.md`, `docs/entrega-3-baseline.md`
+
+Stop and request approval before changing any other file. No migrations, dependencies, CI configuration, harness changes, delivery branches or Cali Auto changes.
+
+## Testing and validation
+
+Use the functional validation profile in CLAUDE.md §11, Node 24.22.3 and npm 11.19.1 via nvm use. Run lint, typecheck, test, test:integration against real PostgreSQL test database (`*_test`), and build. No local E2E required for this backend-only change; E2E remains required in PR CI as configured.
+
+Cover the approved analysis cases with meaningful behavioral tests, parameterizing related invalid inputs rather than inflating test counts:
+
+1. GET/PATCH unauthenticated: 401 and no writes. Newly registered user GET returns timezone and null days, without changing updated_at.
+2. Valid 2 and 6 days, unsorted input normalized; invalid 1 or 7 days, duplicates, out-of-range values, fractional numbers, strings, booleans and null rejected without persistence.
+3. Valid America/Bogota; reject +01:00, Etc/Unknown and timezone strings over 64 characters, consistent with existing validator.
+4. Partial updates preserve omitted fields, including null weekdays; combined valid update returns full profile.
+5. Empty body object, unknown fields, missing JSON content type, missing CSRF protection: expected errors and no changes.
+6. User A cannot alter user B or specify another userId.
+7. Real PostgreSQL lock contention: verify 503 and unchanged data; use a deterministic bounded test consistent with the production 5s timeout, without weakening production settings. Verify deadlock error mapping with appropriate evidence.
+8. no-store and sanitized error format.
+9. Additional approved check: concurrent PATCH requests changing different fields must both persist, with no lost update; use independent connections and deterministic synchronization where practical.
+10. Additional approved check: mixed valid and invalid fields in one PATCH must persist neither field.
+11. Additional approved check: existing registration/auth timezone behavior remains unchanged after extraction; use existing regression suite and targeted evidence, requesting scope approval if additional auth test files are necessary.
+
+No arbitrary test count or coverage target. Report any test not executed or failing; do not conceal failures or weaken assertions. Do not change unrelated tests.
+
+## Explicit exclusions
+
+DEV-016: active-program availability lock (409 AVAILABILITY_LOCKED), reconciliation and API-46. DEV-021: shared lock retry. DEV-008: profile UI. No i18n or unrelated refactoring. Do not resolve deferred SEC/CHORE debt.
+
+## Stop and report
+
+Follow the implementation skill's approved local workflow, including local commit only if its procedure requires it. No push, PR creation or merge in this phase. GitHub CLI authentication is a known pending operational issue; do not modify credentials in this phase.
+
+Return the checkpoint/base, branch and final HEAD, working tree status, changed files, D1–D4 implementation evidence, acceptance criteria CA1–CA8 status (PR CI remains pending), test commands and actual results, concurrency/atomicity/regression evidence, HA8 effort and corrections, documentation changes, deviations, blockers and recommendation for PR preparation. Clearly distinguish local validation from future PR CI. Stop for human review.
+```
+
+**Decisiones humanas:** D3-10 (fase 1) y D1-A a D4-A, con las comprobaciones adicionales 9 a 11 (fase 3), en los propios textos.
+
+**Resultado de la IA (local):** módulo `profile` y extracción de la validación de zonas; validación funcional local en verde (detalle en `readme.md` 2.6 y en el ticket DEV-005). Desviaciones y hallazgos: la primera ejecución de las pruebas de concurrencia falló por un error de la propia prueba, ya corregido; el código de Prisma para `40P01` es `P2010`, no `P2034` como se suponía; una mutación sin `FOR UPDATE` no se detectaba y la prueba se reforzó.
+
+**Validación y revisión humana:** **pendientes.** Sin commit, push ni PR. La CI de la PR, la revisión independiente y el merge se registrarán cuando se autoricen.
 
 ---
 
