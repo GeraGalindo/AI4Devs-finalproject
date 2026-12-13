@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { Navigate, Outlet, Route, Routes } from 'react-router';
+import { Navigate, Outlet, Route, Routes, useMatch } from 'react-router';
 import { HomeRoute } from '../features/auth/HomeRoute';
 import { RequireSession } from '../features/auth/RequireSession';
 import { SessionBoundary } from '../features/auth/SessionBoundary';
 import { SignUpRoute } from '../features/auth/SignUpRoute';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
+import { ProfilePage } from '../features/profile/ProfilePage';
 import { AppShell } from '../shared/ui/AppShell';
 import { BottomNav } from '../shared/ui/BottomNav';
 import { TopBar } from '../shared/ui/TopBar';
@@ -19,17 +20,34 @@ function TodayIcon() {
   );
 }
 
+/** Icono de *Profile* (decorativo): una persona. */
+function ProfileIcon() {
+  return (
+    <svg viewBox="0 0 20 20" focusable="false">
+      <circle cx="10" cy="6.5" r="3.25" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M3.5 17.25c.75-3.25 3.5-5 6.5-5s5.75 1.75 6.5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /**
  * Estructura de las pantallas con sesión (DEV-006 y DEV-039). Navegación progresiva (D-2): solo
- * aparecen las pestañas con una pantalla real. Hoy, *Today* (la vista provisional P1); *Profile*
- * llega con DEV-008 y *Program* y *Progress* con sus pantallas. El orden final sigue siendo
+ * aparecen las pestañas con una pantalla real: *Today* (la vista provisional P1) y, desde DEV-008,
+ * *Profile*; *Program* y *Progress* llegarán con sus pantallas. El orden final sigue siendo
  * Today · Program · Progress · Profile (`docs/design-system.md` §4).
  */
 function AuthenticatedLayout() {
   const { t } = useTranslation('common');
-  const items = [{ to: '/', label: t('nav.today'), icon: <TodayIcon /> }];
+  const onProfile = useMatch('/profile') !== null;
+  const items = [
+    { to: '/', label: t('nav.today'), icon: <TodayIcon /> },
+    { to: '/profile', label: t('nav.profile'), icon: <ProfileIcon /> },
+  ];
   return (
-    <AppShell topBar={<TopBar title={t('nav.today')} />} navigation={<BottomNav label={t('nav.label')} items={items} />}>
+    <AppShell
+      topBar={<TopBar title={onProfile ? t('nav.profile') : t('nav.today')} />}
+      navigation={<BottomNav label={t('nav.label')} items={items} />}
+    >
       <Outlet />
     </AppShell>
   );
@@ -41,7 +59,8 @@ function AuthenticatedLayout() {
  * - dentro de `SessionBoundary` (restaura la sesión con `/me`):
  *   - `/signup`, fuera de la estructura con sesión: con sesión lleva a `/`;
  *   - las rutas protegidas (`RequireSession` y `AuthenticatedLayout`): `/`, que muestra la vista
- *     provisional hasta *Today* (S-06). Sin sesión, o si caduca durante el uso, → `/signup`;
+ *     provisional hasta *Today* (S-06), y `/profile` (S-04 y S-05, DEV-008). Sin sesión, o si
+ *     caduca durante el uso, → `/signup`;
  * - cualquier otra ruta: a `/`.
  */
 export function AppRoutes() {
@@ -53,6 +72,7 @@ export function AppRoutes() {
         <Route element={<RequireSession />}>
           <Route element={<AuthenticatedLayout />}>
             <Route path="/" element={<HomeRoute />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Route>
         </Route>
       </Route>

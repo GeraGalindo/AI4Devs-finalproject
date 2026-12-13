@@ -9,10 +9,11 @@ import { expectNoHorizontalScroll, expectTouchTargets, watchPage } from '../supp
  *
  * Límite de peticiones (A2): el backend admite 5 registros por hora e IP, en memoria y por
  * proceso. El `429` se prueba con *mocks* en RTL; aquí nunca se fuerza. Presupuesto por
- * ejecución: **4 registros** (1 + 2 + 1), todos contra el servidor de `spa-build`, que Playwright
+ * ejecución: **4 registros** en este archivo (1 + 2 + 1) y 1 en `spa-build.profile.spec.ts`
+ * (DEV-008), 5 en total, todos contra el servidor de `spa-build`, que Playwright
  * arranca de nuevo en cada ejecución (`reuseExistingServer: false`), así que el contador empieza
  * en cero. Cada escenario comprueba cuántos hace. Sin reintentos: un reintento sumaría registros.
- * Un escenario nuevo que registre usuarios debe caber en el presupuesto (máximo 5).
+ * El presupuesto está completo (5 de 5): DEV-007 amplía el recorrido del perfil sin registros nuevos (D-3b).
  */
 const PASSWORD = 'correct horse battery staple';
 const ME_UNAUTHENTICATED = { method: 'GET', path: '/api/auth/me', status: 401 };
@@ -87,10 +88,11 @@ test('a new user signs up, gets a session stored in PostgreSQL and keeps it afte
   await expect(page.getByTestId('signed-in-as')).toHaveText(`You are signed in as ${email}.`);
 
   // 10b. DEV-006 (sin registros nuevos): la estructura con sesión en el build real con la CSP.
-  // A 320 px, barra inferior con solo *Today* (D-2), activa; sin desplazamiento horizontal; 44 px.
+  // A 320 px, barra inferior con *Today* y, desde DEV-008, *Profile* (D-2); *Today* activa; sin
+  // desplazamiento horizontal; 44 px.
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   const today = nav.getByRole('link', { name: 'Today' });
-  await expect(nav.getByRole('link')).toHaveCount(1);
+  await expect(nav.getByRole('link')).toHaveCount(2);
   await expect(today).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('banner')).toHaveText('Today');
   await expect(page.getByRole('main')).toContainText(`You are signed in as ${email}.`);

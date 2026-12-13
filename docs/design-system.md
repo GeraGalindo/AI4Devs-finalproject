@@ -162,7 +162,7 @@ Inventario mínimo para las pantallas del MVP. Cada componente define los estado
   - de 768 a 1023 px, barra inferior y contenido de hasta 640 px, centrado;
   - a partir de 1024 px, rail lateral y contenido de hasta 720 px.
 - **Coherencia con el README:** la tarea 1 de T-02 (sección 6) ya refleja esta navegación. El calendario no desaparece: es parte de **Program** (S-13, HU-12).
-- **Navegación progresiva (decisión D-2 del Product Owner, 2026-12-13):** la barra solo muestra las pestañas cuya pantalla existe, sin pestañas bloqueadas ni marcadores (§9). Desde DEV-006 solo aparece **Today**, que lleva a la vista provisional P1; **Profile** se añade con DEV-008, y **Program** y **Progress** con sus pantallas. El orden y el conjunto final de cuatro pestañas no cambian. La pestaña activa lleva `aria-current="page"` y se distingue también por fondo, borde y subrayado, no solo por el color.
+- **Navegación progresiva (decisión D-2 del Product Owner, 2026-12-13):** la barra solo muestra las pestañas cuya pantalla existe, sin pestañas bloqueadas ni marcadores (§9). Desde DEV-006 solo aparece **Today**, que lleva a la vista provisional P1; **Profile** se añade con DEV-008 (en local desde el Prompt 58, con el título de la barra superior según la ruta), y **Program** y **Progress** con sus pantallas. El orden y el conjunto final de cuatro pestañas no cambian. La pestaña activa lleva `aria-current="page"` y se distingue también por fondo, borde y subrayado, no solo por el color.
 
 ## 5. Inventario de pantallas del MVP
 
@@ -173,8 +173,8 @@ Los títulos son orientativos y se mostrarán mediante claves de traducción (se
 | S-01 | Sign up. **Implementada en DEV-007 (parcial):** email, contraseña y zona del navegador, con selección manual si no se detecta | — | `POST /api/auth/register` | HU-04 |
 | S-02 | Sign in | — | `POST /api/auth/login` | HU-05 |
 | S-03 | Restaurar la sesión (carga inicial). **Implementada en DEV-007 (parcial):** carga, y reintento si la sesión no se puede comprobar | — | `GET /api/auth/me` | HU-05 |
-| S-04 | Training days. Con un programa activo, el selector está **desactivado** y explica por qué (DP-06) | Profile | `GET` y `PATCH /api/profile` | HU-06 |
-| S-05 | Profile: zona horaria, editable también con un programa activo, y *Sign out* | Profile | `PATCH /api/profile`, `POST /api/auth/logout` | HU-07, HU-05 |
+| S-04 | Training days. Con un programa activo, el selector está **desactivado** y explica por qué (DP-06). **Implementada en DEV-008 (en local):** casillas de lunes a domingo, de 2 a 6 días y el `409 AVAILABILITY_LOCKED` junto a los días; el selector desactivado llega con DEV-017 | Profile | `GET` y `PATCH /api/profile` | HU-06 |
+| S-05 | Profile: zona horaria, editable también con un programa activo, y *Sign out*. **Implementada en DEV-008 (en local), sin *Sign out*:** la zona guardada en un selector de zonas IANA; *Sign out* llega con DEV-007 y el aviso con un programa activo con DEV-017 | Profile | `PATCH /api/profile`, `POST /api/auth/logout` | HU-07, HU-05 |
 | S-06 | Today: sesión de hoy o la próxima | Today | `GET /api/sessions/today` | HU-13 |
 | S-07 | Workout: registrar, editar y borrar series | Today | `POST`, `PATCH` y `DELETE …/sets` | HU-15, HU-16 |
 | S-08 | Finish session (confirmación). "Finish" está desactivado hasta que haya al menos una serie (DP-09) | Today | `POST …/complete` | HU-17 |

@@ -1,6 +1,7 @@
 import auth from '../locales/en/auth.json';
 import common from '../locales/en/common.json';
 import errors from '../locales/en/errors.json';
+import profile from '../locales/en/profile.json';
 import { startMissingKeyDetection, stopMissingKeyDetection, takeMissingKeys } from '../test/missing-keys';
 import { createI18n } from './config';
 import { translateErrorCode, UNKNOWN_ERROR_KEY } from './errors';
@@ -24,7 +25,7 @@ describe('i18n configuration', () => {
     expect(i18n.options.supportedLngs).toEqual(['en', 'cimode']);
     expect(i18n.modules.languageDetector).toBeUndefined();
     expect(i18n.modules.backend).toBeUndefined();
-    expect(namespaces).toEqual(['common', 'auth', 'errors']);
+    expect(namespaces).toEqual(['common', 'auth', 'errors', 'profile']);
   });
 
   it('creates independent instances', () => {
@@ -42,10 +43,11 @@ describe('i18n configuration', () => {
     expect(i18n.t('auth:signUp.title')).toBe('Create your account');
     expect(i18n.t('signUp.title', { ns: 'auth' })).toBe('Create your account');
     expect(i18n.t('errors:EMAIL_ALREADY_REGISTERED')).toBe('This email already has an account.');
+    expect(i18n.t('profile:weekdays.legend')).toBe('Training days');
   });
 
   it('has a non-empty English string for every key of every catalog', () => {
-    for (const catalog of [common, auth, errors]) {
+    for (const catalog of [common, auth, errors, profile]) {
       for (const [key, value] of leaves(catalog)) {
         expect(typeof value, key).toBe('string');
         expect((value as string).trim(), key).not.toBe('');

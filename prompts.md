@@ -78,7 +78,10 @@ Los prompts se registran por la sección del README a la que se refieren, con un
 | 53 | DEV-006, DEV-007 y DEV-008: análisis conjunto de solo lectura (D11) | **Prompts de la Entrega 3** | Ninguno |
 | 54 | DEV-006: primer intento, bloqueado porque la rama ya existía | **Prompts de la Entrega 3** | Ninguno |
 | 55 | DEV-006: implementación local con la rama `feature/dev-006-completion` (publicada en el 56) | **Prompts de la Entrega 3** | Frontend (`app/`, `features/auth/`, `shared/ui/`, `locales/en/common.json`), `e2e/tests/spa-build.signup.spec.ts`, `readme.md`, `prompts.md`, `docs/design-system.md` y `docs/entrega-3-baseline.md` |
-| 56 | DEV-006: preparación de la PR (D-7 y D-8) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (D-7, D-8 y registros); commit y PR de DEV-006 |
+| 56 | DEV-006: preparación de la PR (D-7 y D-8; PR #30, *merge commit* `d0a2a5b`) | **Prompts de la Entrega 3** | `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md` (D-7, D-8 y registros); commit y PR de DEV-006 |
+| 57 | DEV-006: merge controlado (D-9) | **Prompts de la Entrega 3** | Ninguno (merge de la PR #30 y *fast-forward* de `main` local) |
+| 58 | DEV-008: pantalla de perfil en local y cierre documental de DEV-006 (D-9; publicado en el 59) | **Prompts de la Entrega 3** | Frontend (`features/profile/`, `app/`, `i18n/`, `locales/en/`), `e2e/tests/spa-build.{profile,signup}.spec.ts`, `readme.md`, `prompts.md`, `docs/design-system.md` y `docs/entrega-3-baseline.md` |
+| 59 | DEV-008: estabilización de una prueba de DEV-006 (D-11) y preparación de la PR | **Prompts de la Entrega 3** | `frontend/src/features/auth/RequireSession.test.tsx`, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md`; commit y PR de DEV-008 |
 
 **Notas:**
 - **Numeración:** los prompts 01–05 y 11–15 llevan el número que les dio el autor. Los números 06–10 los asignó la IA al documentarlos, siguiendo la secuencia.
@@ -14037,6 +14040,236 @@ Antes de terminar, escribir el informe completo en español en ~/response-56.md,
 ```
 
 **Decisiones humanas:** D-7 y D-8, en el propio texto, y la autorización de commit, push, PR y CI, sin merge.
+
+**Resultado de la IA:** **pendiente** en este registro: el commit, la PR y la CI se documentan en el informe de la fase y se anotarán en el siguiente incremento.
+
+**Validación y revisión humana:** **pendientes.** Revisión independiente y, si se autoriza, merge controlado.
+
+**Actualización (2026-12-13, registrada en el Prompt 58; D-9).** Resultado del Prompt 56: commit `7ed2f6298e897ae0de1572a06084f229e981e121` (padre `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`), push de `feature/dev-006-completion` y PR #30 (30 archivos, +1505 −40); CI de la PR [49117600617](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49117600617), `pull_request`, intento 1: 856/856. Sin merge en esa fase.
+
+**Prompt 57 — DEV-006: merge controlado**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** fusionar la PR #30 fijada al head aprobado, verificar el merge y la CI de `main`, y sincronizar `main` en local por *fast-forward*. Sin editar documentos (D-9).
+- **Archivos afectados:** ninguno (merge de la PR #30 y *fast-forward* de `main` local).
+- **Versión de la skill:** `controlled-merge`, cargada desde `7ed2f6298e897ae0de1572a06084f229e981e121` (rama `feature/dev-006-completion`); último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita. La expansión de la skill consta en el registro y no se publica. *Hashes* SHA-256: del archivo, sobre sus bytes exactos; del mensaje, sobre el texto sin salto de línea final. El archivo contiene un bloque de código, así que el literal va entre cuatro acentos graves.
+
+Invocación recibida (`4b14d05a5eb8840a6d8b3544a7b329a3b738cc1e14530572faa78d6e0dd3fce2`):
+
+```text
+/controlled-merge ticket=DEV-006 repo=GeraGalindo/AI4Devs-finalproject pr=30 base=2f414b58c2c243f40d8ac2fa68cf40089df2e2f0 head=7ed2f6298e897ae0de1572a06084f229e981e121 alcance=Lee ~/prompt-57-dev-006-controlled-merge.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-57-dev-006-controlled-merge.md` (7 927 bytes, `cf667b9d402d3d7ccf3509dc79333b5f4aa2c1cc0598ef64ce50ac2f04790aa3`):
+
+````text
+# Prompt 57 — DEV-006 Controlled Merge
+
+## Authorization
+
+The Product Owner explicitly approves D-9 and authorizes the controlled merge of PR #30 at the exact head below. Execute the manually invoked `/controlled-merge` skill as governing procedure. Do not modify the skill, bypass its gates or chain another skill. Stop if its requirements cannot be satisfied.
+
+- Repository: `GeraGalindo/AI4Devs-finalproject`
+- PR: #30, non-draft, same repository, `feature/dev-006-completion` → `main`
+- Authorized base: `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`
+- Authorized head: `7ed2f6298e897ae0de1572a06084f229e981e121`
+- PR CI: run `49117600617`, pull_request, attempt 1, success on exact head
+- Expected diff: 30 files (13 modified, 17 added), +1505/-40, one commit whose parent is the authorized base.
+- D-9: defer the final DEV-006 closure, P56/P57 outcome and merge evidence to the next ordinary DEV-008 increment. No dedicated documentation PR.
+
+Independent review by ChatGPT verified GitHub metadata, both successful CI jobs, the 30-file manifest and the diff of AppRoutes.tsx, RequireSession.tsx, SessionProvider.tsx and session.ts. No blocking defect identified. This was not an exhaustive review of all files, independent test execution, recomputation of documentary hashes or a formal GitHub review. PO explicitly authorizes merge with these limitations.
+
+## 1. Preflight — stop on any discrepancy
+
+Verify actual repository identity, fetch/push remote, authenticated gh account without printing credentials, skill version and last source commit. Verify clean working tree/index, zero stashes, current feature branch and its upstream at the exact head, local main/origin/main and remote main at exact base. Verify only PR #30 is open, non-draft, mergeable, correct source repository/refs, exact base/head, one commit and exact parent. Check actual branch protection/rulesets and required checks; do not change settings or bypass restrictions. Previously main had no protection under D10; report actual state.
+
+Verify PR diff manifest against P56 and the authorized 30 paths, no backend/dependencies/lockfiles/CI/harness/config changes. Verify PR CI exact SHA/event/run/attempt, both jobs successful, no pending or failed required checks. Inspect evidence for 297 backend, 365 frontend, 12 safeguards, 169 integration, 13 E2E = 856; distinguish actual logs from prior report. No rerun. Verify D-7 and D-8 recorded, P53 invocation correction (224 chars), historical integrity (84 blocks and 48 hashes preserved, annex unchanged) using actual evidence and skill requirements. Do not edit documents. If evidence cannot be verified, report limitation and stop if a gate requires it.
+
+Preserve historical branch `feature/dev-006-frontend-foundation` at `201ded5f1508e383d551e7c44f5be5c330a4390e`, DEV-005 branch at `00d953c9c64cd80e0b4f38c807e42fa3ee806b02`, documentary branch at `f5c9559bec8048911a0ba358ade48879e16b5f72`, delivery branches (record full actual refs; expected prefixes ac5a392e and 3e478b60), and absence of `final-project-GeraGalindo`. Preserve all branches, including source branch. Do not access or modify Cali Auto.
+
+## 2. Acceptance and exclusions
+
+CA1 CSRF, CA3 responsive, CA4 protected routes, CA6 manual read recovery, CA7 CSP/i18n/regressions and CA8 local/PR CI pass per P56. CA2 passes for existing signup only; future writes in DEV-008/007 remain pending. CA5 passes RTL under approved D-7; browser expiry during actual authenticated use remains mandatory in DEV-008 (GET /api/profile using useAuthenticatedRequest). Never claim this E2E has passed. D-8 privacy marker <HOME> accepted with verified original/published hashes and inverse transformation. DEV-038/039 remain partial. SEC-002 low, CHORE-D3-004 and timezone diagnostic remain outside scope. PR #27 documentary entry remains deferred D13. Do not implement DEV-008/007 or any adjacent ticket.
+
+## 3. Controlled merge
+
+Immediately before merge repeat remote main/base, PR head/base, state, mergeability and CI gates. If drift, ambiguity or failed gate: NO-GO, no merge. Only execute the following command if all skill gates pass:
+
+```bash
+gh pr merge 30 --repo GeraGalindo/AI4Devs-finalproject --merge --match-head-commit 7ed2f6298e897ae0de1572a06084f229e981e121
+```
+
+No --admin, --auto, --squash, --rebase, --delete-branch, force push or alternative merge path. The head guard is not an atomic base guard: recheck base immediately before execution and verify parents afterwards. Do not retry blindly if command outcome is uncertain; inspect remote state. Do not treat GitHub's provisional merge_commit_sha before merge as the actual merge commit.
+
+## 4. Post-merge verification
+
+Verify PR merged=true, actual merge commit SHA and UTC time, exact ordered parents (authorized base then head), merge tree identical to authorized head, base-to-merge diff exactly authorized 30 files and +1505/-40, remote main at actual merge SHA, source branch retained. If mismatch, report NO-GO for closure and stop; do not revert/reset/repair or perform further remote mutations.
+
+Observe CI for the exact actual merge SHA with event push on main. Wait at most 15 minutes total for discovery/completion; no automatic reruns. Verify functional job success and E2E skipped only as designed for main push. Expected functional total 843 = 297+365+12+169; verify actual logs, timezone parity subset 33/33, database guard/sentinel, drift and audit, distinguishing informational warnings from failures. Do not claim tests were personally executed if only logs were inspected. If CI fails or remains pending, report merge already performed but technical closure pending; no automatic repair.
+
+If verified and clean, synchronize local main by fast-forward only (fetch and switch to main only after checking cleanliness and refs). Verify local main/origin/main/remote main exact merge SHA, clean index/worktree, zero stashes, all preserved refs unchanged and no unexpected PRs. Do not delete branches. If synchronization fails, stop and report actual state; no reset. No local functional rerun unless explicitly required by skill; do not alter tracked files or create additional commits. No documentation edits under D-9.
+
+## 5. Mandatory response artifact
+
+Write the complete Spanish report to `~/response-57.md` outside the repository, even if blocked or partially complete insofar as environment permits. If an existing report has that name, preserve it in a uniquely named backup before writing; never overwrite earlier P54/P55/P56 reports. Include:
+
+- Executive GO/NO-GO for technical closure, distinguish merge outcome from CI and closure status.
+- Authorization, skill version, prompt byte size and SHA-256, actual invocation length/hash if verifiable (do not reconstruct), preflight gates and commands/results.
+- Independent review scope and limitations; acceptance criteria and explicit deferred CA2/CA5 evidence.
+- PR metadata, exact base/head, CI run and jobs, actual test evidence and documentary verification.
+- Exact merge command, exit code, actual merge SHA/time/parents/tree and diff verification; note base guard limitation.
+- Main CI run URL/id/event/attempt/SHA, jobs, actual counts, warnings, skipped jobs and timeout/failure if applicable.
+- Final local/remote refs, cleanliness, preserved branches, no unauthorized operations, no Cali Auto access.
+- D-9 deferred closure and P56/P57 records for DEV-008, mandatory D-7 E2E and future CA2, other outstanding items. Do not start DEV-008.
+- Elapsed execution time, report-writing time if available, PO corrections, omitted controls, deviations, blockers and token availability. Distinguish observed facts from historical evidence.
+
+Verify report exists and is nonempty; print portable path and byte size. If report writing fails, state it explicitly. No secrets or personal absolute paths in report content intended for publication. Stop for PO review. No chained skills or additional work.
+````
+
+**Decisiones humanas:** D-9 y la autorización del merge ligada al repositorio, la PR #30, la base y el head completos, con los límites declarados de la revisión independiente.
+
+**Resultado de la IA:** comprobaciones previas en verde (identidad, PR abierta y fusionable, base y head exactos, 30 archivos, CI de la PR, integridad documental en el head; `main` sin protección de rama ni *rulesets*). `gh pr merge 30 --repo GeraGalindo/AI4Devs-finalproject --merge --match-head-commit 7ed2f6298e897ae0de1572a06084f229e981e121` (código 0): *merge commit* `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` (2026-12-13T13:57:19Z), padres la base y el head en ese orden, árbol `8fdddac5e8e51a92529c2302643161eff628d905` igual al del head, 30 archivos (+1505 −40) y ningún commit ajeno; rama de origen conservada. CI de `main` [49118381913](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49118381913), `push`: 843/843 ejecutadas, E2E omitido por diseño. `main` local de `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0` a `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` por *fast-forward*.
+
+**Validación y revisión humana:** revisión independiente previa al merge (ChatGPT: metadatos, jobs, manifiesto y diff de los archivos centrales; sin pruebas, sin recalcular *hashes* y sin *review* formal de GitHub). La verificación independiente del cierre queda a cargo del Product Owner.
+
+**Prompt 58 — DEV-008: pantalla de perfil y cierre de DEV-006 (D-9)**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** implementar DEV-008 en local (pestaña *Profile*, días y zona horaria con `GET` y `PATCH /api/profile`, escritura dudosa sin repetición y el E2E real de la caducidad durante el uso, D-7) y registrar el cierre de DEV-006 (D-9). Sin commit, push ni PR.
+- **Archivos afectados:** `frontend/src/features/profile/` (nuevo), `frontend/src/app/AppRoutes.tsx` y su prueba, `frontend/src/i18n/{resources.ts,i18n.test.ts}`, `frontend/src/locales/en/{profile.json,common.json,errors.json}`, `e2e/tests/spa-build.profile.spec.ts` (nuevo), `e2e/tests/spa-build.signup.spec.ts`, `readme.md`, `prompts.md`, `docs/design-system.md` y `docs/entrega-3-baseline.md`.
+- **Versión de la skill:** `ticket-implementation`, cargada desde `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` (`main`); último commit `a061b836c598192a976de10bd0e9b31ad5ffdb51`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita, como en el Prompt 57.
+- **Registro en el propio incremento**, sin *hash* del registro sobre sí mismo ni el SHA del commit que lo contenga.
+
+Invocación recibida (`a518cbefc69186cbabb0d3ff0d751ca9651bceebe38af9f5afcab4bbb68873a9`):
+
+```text
+/ticket-implementation ticket=DEV-008 repo=GeraGalindo/AI4Devs-finalproject base=d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20 alcance=Lee ~/prompt-58-dev-008-profile-ui.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-58-dev-008-profile-ui.md` (10 862 bytes, `d08be621cb4bfb67aaf0f71dd1c8faed7576799732705525e56ff4027a65333a`):
+
+```text
+# Prompt 58 — Cali Coach · DEV-008 Profile UI
+
+## 1. Authorization and preflight
+
+Execute the manually invoked `/ticket-implementation` skill for DEV-008 only. Follow CLAUDE.md and the skill contract. Repository `GeraGalindo/AI4Devs-finalproject`; authorized base `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20`; proposed branch `feature/dev-008-profile-ui`. Local implementation, validation and documentary consolidation only. No commit, push, PR, merge, automatic chaining, dependency installation that changes manifests, settings changes or access to Cali Auto.
+
+Read authoritative README DEV-008, HU-06/07, S-05, CT01–03, API contracts, design system, baseline, existing frontend/backend source and Prompt 53 analysis/report if available. Reconcile with current code; do not reconstruct missing requirements. Verify identity, local main/origin/main/remote main exact base, clean index/worktree, zero stashes, no open PRs, PR #30 merged and push CI 49118381913 successful. Before creating any branch verify proposed name absent locally and remotely (distinguish absent from network/auth failure); stop on collision or drift. Preserve historical branches: DEV-006 partial `201ded5f1508e383d551e7c44f5be5c330a4390e`, DEV-006 completion `7ed2f6298e897ae0de1572a06084f229e981e121`, DEV-005 `00d953c9c64cd80e0b4f38c807e42fa3ee806b02`, documentary `f5c9559bec8048911a0ba358ade48879e16b5f72`, delivery 1 `ac5a392e0021172a02a86f9fa6a302d076886add`, delivery 2 `3e478b60885a6f6aabb3621281e48057f97284c4`; final-project-GeraGalindo absent. No reset, stash, deletion or overwrite to resolve drift.
+
+Before edits enumerate exact required/allowed paths from actual repository and reconcile with skill. Allowed groups: frontend profile feature (API/types/page/components/styles/tests), AppRoutes and directly relevant tests, existing shared UI components only for minimal actual profile consumers and tests, English locale files and relevant i18n tests, one integrated E2E profile scenario and minimal directly relevant existing assertions, readme.md, prompts.md, docs/design-system.md, docs/entrega-3-baseline.md. Existing auth/session or HTTP client changes only if indispensable and explicitly approved separately; reuse current mechanism. No backend, migrations, CI, harness, dependencies/lockfiles, E2E infrastructure/config, unrelated refactors or delivery branches. Stop before editing outside allowed groups. No test consolidation (D3-07). No Storybook/axe/visual pilot yet (D-6). No login/logout implementation (DEV-007), active-program restrictions (DEV-016/017), Today implementation (DEV-019), speculative date utilities or other tickets.
+
+## 2. Approved product decisions and implementation
+
+Apply D-1 through D-9 including D-3b and minor decisions. Progressive navigation Today and Profile only; final four-tab order unchanged. Protected `/profile` within existing RequireSession/AppShell, correct active tab and TopBar title, no fake routes. Unauthenticated redirect remains `/signup` until DEV-007. S-05 profile according to authoritative specification, with logout deferred, no fake logout control. Reuse tokens, Card, Button, TextField, InlineAlert, Spinner, ErrorState and i18n. English only, accessible labels/errors, keyboard and focus, 44px targets, responsive at 320/1023/1024, no inline styles or CSP relaxation.
+
+Use real GET /api/profile and PATCH /api/profile, actual response/error schemas, CSRF and same-origin client. Both authenticated calls must use useAuthenticatedRequest() from DEV-006. Do not duplicate session logic. Load canonical profile; keep editable draft separate from last confirmed server state. Use actual editable/read-only fields per contract. Weekdays Monday–Sunday (1–6,0), 2–6 distinct days, preserve backend numbering and canonical ordering; validate IANA timezone against actual contract, no invented restrictions or unsupported assumptions. Partial PATCH only changed permitted fields; no unchanged or unauthorized fields. Confirm save with InlineAlert and canonical server response. Preserve unsaved edits appropriately on validation failures; prevent double submit synchronously, including rapid click/keyboard, and guard against stale async results after unmount, navigation or session change. No automatic replay of writes. Do not silently discard edits or overwrite newer state with stale reads.
+
+Handle 400 field errors using actual API mapping, 409 AVAILABILITY_LOCKED via simulated contract tests (D-5; backend DEV-016, disabled availability and timezone warning DEV-017), 503 and network errors with explicit recovery. Read failure: manual retry. Ambiguous write failure (network/503 where outcome uncertain): explain uncertainty, reconcile using GET real server state before any new explicit save; never automatically resend PATCH, never claim success without evidence. Preserve or clearly reconcile draft versus confirmed state, prevent conflicting saves during reconciliation; if GET fails keep uncertainty visible and offer manual read retry. Distinguish genuine 401 UNAUTHENTICATED from other errors; use existing expiry mechanism, do not create redirect loops. If contract or UX decisions beyond approved scope are essential, stop and request PO decision.
+
+## 3. Acceptance and testing
+
+Map authoritative DEV-008 criteria and HU/CT to evidence, distinguish local pass, mocked coverage, deferred work and pending PR CI. Minimum: protected navigation and profile load; availability boundaries and numbering; timezone validation; partial payload and persistence; canonical response and confirmation; double-submit protection; field errors; mocked 409; 503/manual read retry; ambiguous write reconciliation without replay (including GET failure); stale response and unmount safeguards; authenticated 401 routing; responsive/accessibility/CSP and regression. Focused RTL tests for behavior, not snapshots or arbitrary counts. Verify actual API contract against backend source and existing integration tests; do not modify backend. No claim that mocked 409 proves real backend restriction.
+
+D-7 mandatory real browser E2E: one integrated journey using at most one additional registration (existing four + one = five per execution). Exercise real signup, Profile navigation, GET, PATCH, persistence after reload and actual session expiry during profile use via GET /api/profile wrapped by useAuthenticatedRequest. Use existing supported test mechanisms to invalidate session (e.g. remove authentication cookie in isolated browser context while UI remains authenticated, then trigger profile GET by navigating Today → Profile); assert actual backend 401 UNAUTHENTICATED and redirect to /signup without reload/restoration substituting for the protected request. No mocked 401 as sole proof, no test-only production endpoints, no security weakening. Verify actual request/response and absence of protected content. Use real build/CSP, responsive checks and no unexpected console errors (explicitly account for expected 401). If existing infrastructure cannot support this within scope, stop and report. DEV-007 will extend journey without extra signup. Verify registration count, retries 0, server/process isolation and ports; never raise rate limit or silently rerun against same rate-limited process. No additional registrations in other scenarios.
+
+Use Node 24.22.3 and repository toolchain. Execute functional profile lint, typecheck, test, test:integration, build, test:e2e; follow CLAUDE.md. Verify actual isolated calicoach_test/calicoach_e2e identity and safeguards before destructive operations; no writes to development DB, no .env changes. Record exact commands, versions, exit codes, actual counts, failures/corrections and rerun reasons. Stop only containers started by this task when appropriate. Preserve SEC-002, CHORE-D3-002/004 and timezone diagnostic status. No CI runs in this local phase. Report NO-GO if mandatory validation fails or unavailable.
+
+## 4. Documentary consolidation D-9
+
+Within same increment, mark DEV-006 technically completed with approved D-7 transfer and CA2 future writes; record PR #30 head `7ed2f6298e897ae0de1572a06084f229e981e121`, base `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`, PR CI 49117600617 (856/856), merge `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` at 2026-12-13T13:57:19Z, parents base/head, tree `8fdddac5e8e51a92529c2302643161eff628d905`, main CI 49118381913 (843/843, E2E skipped by design). Distinguish independent GitHub metadata/job verification from Claude's local/tree/hash checks. Record D-9, P56 outcome, P57 literal and outcome, P58 literal/invocation per convention. No separate documentation PR. Update DEV-008 local status only, DEV-038/039 partial actual consumers and remaining scope, DEV-007 pending, DEV-016/017 transfers, design system. D13 PR #27 ficha remains deferred. No claims of integration/CI for DEV-008.
+
+Use actual source files and session invocation records, not summaries. P56 SHA-256 `97cf044eaaf64cbad402154255012bd5f3272c2f46b9ffe77820e6a19056e70e`; P57 SHA-256 `cf667b9d402d3d7ccf3509dc79333b5f4aa2c1cc0598ef64ce50ac2f04790aa3`; verify before publication. P56 already registered: annotate result without duplicating literal. P57 invocation 249 characters, hash `4b14d05a5eb8840a6d8b3544a7b329a3b738cc1e14530572faa78d6e0dd3fce2`; verify against actual history. Preserve all 96 existing literal blocks, 61 historical hashes and annex byte-for-byte/in order; reconcile actual baseline before editing. D15/D-8 privacy: preserve original files, document exact substitutions and original/published hashes without exposing personal paths; no credentials, no recursive self-hash. If source unavailable or mismatch, defer specific record explicitly, never fabricate. Check git diff --check and new additions for private paths/secrets; heuristic is not proof. Report exact changed existing lines and documentary integrity.
+
+## 5. Mandatory report and stop
+
+Write complete Spanish report outside repository to `~/response-58.md` even on failure/blocker. If already exists, preserve original bytes in unique backup outside repo and report backup path. Include authorization, skill version, preflight, exact allowed/actual manifest, branch/HEAD/index/worktree/remote state; implementation and decisions; actual API payload/error contract; async safety and ambiguous write recovery; criterion matrix and evidence; all validation commands/results/counts; real E2E expiry evidence and registration budget; documentation integrity, source hashes and deferred items; elapsed time, prompt sizes separately, deviations, blockers, decisions needed, omitted controls and unauthorized operations; distinguish observed from verified. Recommend GO/NO-GO for separate PR preparation only. Verify report exists and is nonempty with wc -c, state absolute path and byte count in terminal, then stop. No commit, push, PR, merge or next ticket.
+```
+
+**Decisiones humanas:** las del propio texto (D-1 a D-9 y las menores) y, durante la fase, la autorización de registrar el catálogo `profile` en `frontend/src/i18n/resources.ts`, que el prompt no nombraba.
+
+**Resultado de la IA:** **pendiente** en este registro: la implementación, la validación local y el informe de la fase se anotarán en el siguiente incremento, con la PR.
+
+**Validación y revisión humana:** **pendientes.** Publicación, CI, revisión independiente y merge, cuando se autoricen.
+
+**Actualización (2026-12-13, registrada en el Prompt 59).** Resultado del Prompt 58: DEV-008 implementado en local en `feature/dev-008-profile-ui` (25 rutas), con la validación local completa (911/911; el primer E2E falló por una casilla de 42 px, corregida) y el E2E real de D-7 en verde en local. Se publica en el Prompt 59.
+
+**Prompt 59 — DEV-008: estabilización de una prueba (D-11) y preparación de la PR**
+
+- **Herramienta:** Claude Code (modelo `claude-opus-5-5`), en la misma sesión que el Prompt 47.
+- **Objetivo:** estabilizar, solo en la prueba, la prueba intermitente de DEV-006 (D-11), revisar el trabajo del Prompt 58, repetir la validación funcional y publicar: un commit, el push de `feature/dev-008-profile-ui`, la PR contra `main` y la CI sobre el head exacto. Sin merge.
+- **Archivos afectados:** los 25 del Prompt 58 y `frontend/src/features/auth/RequireSession.test.tsx` (D-11); en la documentación, `readme.md`, `prompts.md` y `docs/entrega-3-baseline.md`.
+- **Versión de la skill:** `pr-preparation`, cargada desde `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` (rama `feature/dev-008-profile-ui`, sin commits propios); último commit `41274fca590f05f33d0537b24345ab048620a9b4`; sin cambios locales.
+- **Fuente del texto:** el mensaje real de la sesión y el archivo Markdown que cita, como en el Prompt 57.
+- **Registro en el propio incremento**, sin *hash* del registro sobre sí mismo ni el SHA del commit que lo contiene.
+
+Invocación recibida (`a93208c71826c47b6d684536015b86262d833d0fc37c5f2843582c4261b83e49`):
+
+```text
+/pr-preparation ticket=DEV-008 repo=GeraGalindo/AI4Devs-finalproject base=d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20 alcance=Lee ~/prompt-59-dev-008-pr-preparation.md y ejecuta sus instrucciones.
+```
+
+Archivo citado, `prompt-59-dev-008-pr-preparation.md` (11 165 bytes, `c75784040656371cb463c39393faa92562a937d3396903f030da10f561b5c6a9`):
+
+```text
+# Prompt 59 — DEV-008 · Controlled test stabilization and PR preparation
+
+## Authorization
+
+The Product Owner approves D-10 through D-14 as proposed after Prompt 58, and authorizes controlled stabilization of the intermittent test, local validation, commit, push, PR creation and CI validation. No merge, automatic chaining, branch deletion, force push, production-code changes beyond the existing P58 implementation, dependency/configuration changes or access to Cali Auto. Execute the manually invoked `/pr-preparation` skill; if its gates conflict with this authorization, stop and report.
+
+Repository: `GeraGalindo/AI4Devs-finalproject`.
+Branch: `feature/dev-008-profile-ui`.
+Base: `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20`.
+
+## 1. Preflight and evidence
+
+Read CLAUDE.md, the actual skill, `~/prompt-58-dev-008-profile-ui.md` (10862 bytes, SHA-256 `d08be621cb4bfb67aaf0f71dd1c8faed7576799732705525e56ff4027a65333a`), `~/response-58.md`, relevant specification, design system and baseline. Preserve source files. Stop if missing or inconsistent; do not reconstruct evidence. Confirm repository identity, local/origin/remote main exact base, PR #30 merged at base and push run 49118381913 successful, no open PRs, branch HEAD exact base, remote feature branch absent, index empty, zero stashes. Expect the authorized dirty worktree: 11 modified and 14 untracked files from P58, no deletions or renames. Inspect actual content including untracked files; do not reset, stash or overwrite. Verify preserved branches locally/remotely: historical DEV006 `201ded5f1508e383d551e7c44f5be5c330a4390e`, completed DEV006 `7ed2f6298e897ae0de1572a06084f229e981e121`, DEV005 `00d953c9c64cd80e0b4f38c807e42fa3ee806b02`, documentary `f5c9559bec8048911a0ba358ade48879e16b5f72`, delivery1 `ac5a392e0021172a02a86f9fa6a302d076886add`, delivery2 `3e478b60885a6f6aabb3621281e48057f97284c4`; final-project-GeraGalindo absent. Distinguish missing refs from network/auth errors.
+
+## 2. Scope gate
+
+P58 manifest (25 paths):
+- Modified: `frontend/src/app/AppRoutes.tsx`, `frontend/src/app/AppRoutes.test.tsx`, `frontend/src/i18n/resources.ts`, `frontend/src/i18n/i18n.test.ts`, `frontend/src/locales/en/common.json`, `frontend/src/locales/en/errors.json`, `e2e/tests/spa-build.signup.spec.ts`, `readme.md`, `prompts.md`, `docs/design-system.md`, `docs/entrega-3-baseline.md`.
+- New under `frontend/src/features/profile/`: `api.ts`, `api.test.ts`, `profileForm.ts`, `profileForm.test.ts`, `ProfilePage.tsx`, `ProfilePage.css`, `ProfilePage.test.tsx`, `WeekdaySelector.tsx`, `WeekdaySelector.css`, `WeekdaySelector.test.tsx`, `TimezoneSelect.tsx`, `TimezoneSelect.test.tsx`.
+- New: `frontend/src/locales/en/profile.json`, `e2e/tests/spa-build.profile.spec.ts`.
+- Sole additional authorized path: `frontend/src/features/auth/RequireSession.test.tsx`, exclusively for D-11. Verify actual path before editing. Maximum expected 26 paths, not permission to add others. Documentation edits only in the four existing authorized documents. No backend, migrations, session production code, HTTP client, CI, harness, E2E configuration, dependencies, lockfiles, delivery branches or other tickets.
+
+## 3. D-11 — mandatory quality gate before publication
+
+Investigate the existing test `two requests failing with 401 at the same time produce a single transition` in RequireSession.test.tsx. P58 observed signUpMounts=0 once, then 8/8 isolated passes and a full-suite pass. Hypothesis: assertion precedes React effect execution; not yet proven. Inspect test lifecycle, act/waitFor usage, deferred requests, effect timing and actual observable behavior. Establish evidence of the synchronization defect, preferably a deterministic reproduction or controlled scheduling experiment; report if reproduction is unavailable and distinguish evidence from hypothesis. If cause cannot be established or production defect is suspected, NO-GO, no publication. Correct only the test synchronization, awaiting the relevant observable condition and completion of both requests, preserving the assertion of exactly one transition and all existing security semantics. No sleeps, arbitrary timeout increases, retries, assertion removal, skipping, weakening, or production changes. Ensure the test would still fail for duplicate transitions; use a temporary controlled mutation or equivalent negative control if feasible without changing tracked production code, restore all temporary changes and report limitations. Run the affected test 10 independent times after correction, then full suite. This finite diagnostic experiment is not a retry policy or proof of zero flakiness. Any unexplained failure blocks publication. Report exact commands, counts and cause evidence.
+
+## 4. Review actual diff and acceptance
+
+Review all 25 P58 paths plus authorized test correction, not just report. D-10: resources.ts only import/registration of profile and corresponding namespace test. D-12: preserve late-response guard; report surviving mutation honestly, do not claim observable coverage after unmount. D-13: stale session profile data is deferred until DEV019 or first real consumer; verify current screens do not rely on stale fields. D-14: feature-local selectors accepted. Review 54 new frontend tests and one E2E for behavioral value, redundancy, meaningful assertions and negative cases; report recommendations without broad consolidation or unauthorized edits (D3-07). Stop for functional defects requiring changes.
+
+Verify HU06/HU07 and CT01–03 against actual specification: protected S05, Today/Profile only, no logout until DEV007; GET/PATCH real contract, 2–6 distinct weekdays 0–6, display Monday–Sunday, canonical ascending payload, IANA timezone, null availability onboarding, partial PATCH only changed fields, canonical response, no-op save, single submit even same tick, safe localized 400 field errors, 409 mock only (DEV016 real enforcement), active-program disabled state and timezone warning transferred to DEV017. Verify CSRF, no raw server messages, accessibility, 44px targets, 320/1023/1024 widths, CSP, no inline styles, English catalog.
+
+Review uncertain writes carefully: network/5xx/invalid response never automatically replay PATCH; manual GET reconciliation compares only submitted fields against confirmed canonical server values, preserves subsequent user edits and unrelated server changes, handles failed GET without clearing uncertainty, prevents concurrent writes and stale responses. Do not equate matching state with proof that a particular request executed. Verify both GET/PATCH use useAuthenticatedRequest, only genuine current-session 401 UNAUTHENTICATED expires session, no extra /me or loops. D-7 must pass real browser/backend E2E: isolated cookie removal, actual GET profile 401, redirect /signup and protected content absent; no mocked response. Review actual persistence assertions and exact PATCH bodies. Any unapproved deferral or defect blocks publication.
+
+## 5. Local validation
+
+Use Node 24.22.3 and existing scripts; lint, typecheck, test, build, test:integration and test:e2e. Verify database identity before any destructive operation: isolated calicoach_test and calicoach_e2e only; preserve development DB and .env. Verify ports/process isolation, fresh servers, reuseExistingServer false, retries 0, maximum five registrations per E2E run (4 existing + 1 profile), no rate-limit changes. Record actual commands, exit codes, test counts, failures and causes; expected 297 backend +419 frontend +12 safeguards +169 integration +14 E2E =911, unless justified and authorized difference. P58 first E2E failure (42px touch target) corrected; second passed; retain history. Do not rerun unexplained failures to obtain green. Preserve SEC-002, CHORE-D3-002, CHORE-D3-004 and timezone diagnostic as existing exceptions only; check no new regressions. Stop only DB service started by this phase if appropriate, preserve data.
+
+## 6. Documentation and privacy
+
+Apply D-9 and record P58 outcome, D-10–D-14, D-11 evidence, P59 actual source and invocation, current status (not merged). Distinguish local D-7 pass from pending PR CI until observed. Preserve historical 96 literal blocks and 61 hashes from base, plus P58's 100 blocks and 65 hashes, in order, and unchanged annex. Verify P57/P58 actual sources and hashes, no invented or reconstructed invocation, D15 privacy substitutions only if needed with original/published hashes and reversible verification; no personal paths or secrets. No recursive self-hash claims. Record actual P59 source and invocation from session evidence where available, defer unavailable evidence with reason. Keep historical D13 PR27 ficha deferral distinct from current D-13 session decision; DEV038/039 partial. No extra closure PR. Run diff --check and inspect staged content for secrets, paths and scope; test credentials must be clearly synthetic. Report exact manifest and counts.
+
+## 7. Publish only after all gates pass
+
+Recheck remote main exact base, remote feature absent, no unexpected PRs, local branch and manifest, all validation and skill gates. Stage explicit authorized paths only, review staged diff, create one commit with appropriate DEV008 message, verify parent exact base, clean worktree, exact manifest and tree. Push only feature/dev-008-profile-ui with upstream; no force. Open non-draft PR against main in same repository, body with scope, decisions, per-file changes, local validation, D-11 evidence, P58 failures and correction, surviving mutation, D-7 real E2E, remaining transfers and review limitations. Verify remote head exact commit, base exact checkpoint, one commit, diff matches local. If ambiguity or unexpected remote state, stop and report; no duplicate PR or automatic correction. No merge.
+
+## 8. CI
+
+Identify pull_request run for exact published head, attempt 1; wait up to 15 minutes. Verify both functional and E2E Chromium jobs success, inspect logs for actual counts, D-7 scenario and safeguards. No rerun or automatic fixes; timeout, failure, missing job or SHA mismatch means NO-GO for merge, leave PR intact. Record run URL, ID, head, event, attempt, conclusions and counts. Final state must distinguish local/remote facts, CI evidence and historical evidence. Independent review and explicit merge authorization remain mandatory.
+
+## 9. Mandatory response artifact
+
+Write complete Spanish report to `~/response-59.md` outside repository even if blocked. If existing, preserve original bytes in uniquely named backup outside repo and report portable path. Include authorization, actual skill version, prompt/invocation hashes and sizes where available, preflight, exact manifest, D-11 diagnosis and negative control, all test runs including failures, review findings and criteria, documentation integrity, commit/PR/base/head/tree/CI details if created, final local and remote state, pending issues, elapsed time and limitations, GO/NO-GO for independent review and subsequent merge. Do not expose secrets or personal absolute paths. Verify `test -s ~/response-59.md` and `wc -c ~/response-59.md`; print portable path and byte count. Stop for PO review. No merge or next ticket.
+```
+
+**Decisiones humanas:** D-10 a D-14, en el propio texto, y la autorización de commit, push, PR y CI, sin merge.
 
 **Resultado de la IA:** **pendiente** en este registro: el commit, la PR y la CI se documentan en el informe de la fase y se anotarán en el siguiente incremento.
 

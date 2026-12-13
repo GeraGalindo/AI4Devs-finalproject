@@ -631,3 +631,42 @@ Implementado y validado **en local** en `feature/dev-006-completion` (Prompt 55)
 | 54 | DEV-006, primer intento | Bloqueado: la rama ya existía |
 | 55 | DEV-006, implementación | En local, sin commit; se publica en el 56 |
 | 56 | DEV-006, preparación de la PR (D-7 y D-8) | Commit, push, PR y CI de la rama `feature/dev-006-completion`; sin merge |
+
+## 19. Nota posterior (2026-12-13): cierre de DEV-006 y DEV-008 en local
+
+### 19.1. Punto de control
+
+| Dato | Valor |
+|------|-------|
+| PR #30 (DEV-006) | Base `2f414b58c2c243f40d8ac2fa68cf40089df2e2f0`, head `7ed2f6298e897ae0de1572a06084f229e981e121` (un commit) |
+| CI de la PR #30 | [49117600617](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49117600617), `pull_request`, intento 1: 856/856, con el E2E |
+| *Merge commit* | `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20` (2026-12-13T13:57:19Z); padres la base y el head, en ese orden; árbol `8fdddac5e8e51a92529c2302643161eff628d905`, igual al del head |
+| CI de `main` | [49118381913](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49118381913), `push`, intento 1: 843/843 ejecutadas, E2E omitido por diseño |
+| Base técnica actual | `d0a2a5b`: DEV-006 terminado técnicamente |
+
+**Fuentes de la evidencia:** la revisión independiente (ChatGPT) comprobó los metadatos de GitHub, los jobs, el manifiesto y el diff de los archivos centrales, sin ejecutar pruebas, sin recalcular *hashes* y sin ser una *review* formal de GitHub. Claude comprobó en GitHub y en local los padres, el árbol, el diff, los commits, los recuentos de los logs y la integridad documental.
+
+### 19.2. Decisiones del Product Owner
+
+| Id. | Decisión | Prompt |
+|-----|----------|--------|
+| D-9 | El cierre de DEV-006 y los resultados de los Prompts 56 y 57 se registran en el incremento ordinario de DEV-008, sin PR documental aparte | 57 |
+| Alcance de i18n | Registrar el catálogo `profile` en `frontend/src/i18n/resources.ts` (una línea y su importación) | 58 |
+| D-10 | Se acepta ese registro: solo la importación y el registro de `profile`, con la prueba de los espacios de nombres | 59 |
+| D-11 | Estabilizar, solo en la prueba, la prueba intermitente de DEV-006 (`RequireSession.test.tsx`) antes de publicar DEV-008 | 59 |
+| D-12 | Conservar la guarda de respuestas tardías de la pantalla de perfil, aunque tras desmontar no sea observable en RTL | 59 |
+| D-13 | Los días y la zona del usuario de la sesión pueden quedar desactualizados tras guardar el perfil; se resuelve en DEV-019 o con su primer consumidor real. Es distinta de D13 (la ficha del PR #27) | 59 |
+| D-14 | `WeekdaySelector` y `TimezoneSelect` se quedan en `features/profile/` mientras solo tengan este consumidor | 59 |
+
+### 19.3. DEV-008
+
+Implementado y validado **en local** en `feature/dev-008-profile-ui` (Prompt 58), **sin commit, PR ni CI**. Incluye el E2E real de la caducidad durante el uso (D-7), que pasa en local. Detalle y criterios en `readme.md` (DEV-008 y 2.6). Siguen fuera: el selector desactivado y el aviso de la zona con un programa activo (DEV-017), el `409` real (DEV-016) y *Sign out* (DEV-007). La ficha del PR #27 sigue aplazada (D13).
+
+### 19.4. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 56 | DEV-006, preparación de la PR (D-7 y D-8) | Commit `7ed2f62`, PR #30; CI 856/856 |
+| 57 | DEV-006, merge controlado (D-9) | Merge `d0a2a5b`; CI de `main` 843/843 ejecutadas |
+| 58 | DEV-008, implementación | En local, sin commit; se publica en el 59 |
+| 59 | DEV-008, estabilización (D-11) y preparación de la PR | Commit, push, PR y CI de `feature/dev-008-profile-ui`; sin merge |

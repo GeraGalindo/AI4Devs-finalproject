@@ -1,0 +1,37 @@
+{
+  "title": "Profile",
+  "intro": "Set the days you train and the time zone used to work out your day.",
+  "weekdays": {
+    "legend": "Training days",
+    "hint": "Choose from 2 to 6 days.",
+    "notSet": "Choose your training days before you start a program.",
+    "tooFew": "Choose at least 2 days.",
+    "tooMany": "Choose at most 6 days.",
+    "invalid": "Choose from 2 to 6 different days.",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
+  },
+  "timezone": {
+    "label": "Time zone",
+    "hint": "Your day starts and ends in this time zone.",
+    "manualHint": "Enter an IANA time zone, for example Europe/Madrid.",
+    "required": "Enter a time zone.",
+    "invalid": "Enter a valid IANA time zone, for example Europe/Madrid."
+  },
+  "save": "Save changes",
+  "saved": "Your profile has been saved.",
+  "noChanges": "There are no changes to save.",
+  "errorSummary": "Some fields are not valid. Check them and try again.",
+  "uncertain": "We couldn't confirm whether your changes were saved. Check your saved profile before saving again.",
+  "checkSaved": "Check saved profile",
+  "reconciledSaved": "Your changes were saved.",
+  "reconciledNotSaved": "Your changes were not saved. Review them and save again.",
+  "reconcileFailed": "We still couldn't check your saved profile. Try again."
+}

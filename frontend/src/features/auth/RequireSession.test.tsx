@@ -1,6 +1,6 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { I18nProvider } from '../../i18n/I18nProvider';
 import { apiRequest, ApiError } from '../../shared/api/client';
@@ -34,6 +34,12 @@ function stubApi(me: (() => Response | Promise<Response>)[], protectedResponses:
   return { calls: (url: string) => fetchMock.mock.calls.filter((call) => call[0] === url).length };
 }
 
+/**
+ * Lecturas de `ProtectedProbe` ya terminadas (con éxito o con error). Permite esperar a que acaben
+ * todas antes de comprobar cuántas transiciones hubo (D-11, Prompt 59).
+ */
+let settledReads = 0;
+
 /** Pantalla protegida de prueba: una lectura autenticada por cada clic, y muestra su resultado. */
 function ProtectedProbe() {
   const authenticated = useAuthenticatedRequest();
@@ -42,7 +48,9 @@ function ProtectedProbe() {
     authenticated(() => apiRequest('GET', PROTECTED)).then(
       () => setResult('ok'),
       (error: unknown) => setResult(error instanceof ApiError ? `error:${error.kind}:${error.status ?? ''}:${error.code ?? ''}` : 'error'),
-    );
+    ).finally(() => {
+      settledReads += 1;
+    });
   return (
     <>
       <p data-testid="protected">protected</p>
@@ -57,9 +65,15 @@ function ProtectedProbe() {
   );
 }
 
+/**
+ * Montajes de la pantalla de acceso (D-11, Prompt 59). Se cuentan en un efecto de *layout*, que
+ * React ejecuta en el mismo *commit* que pone el elemento en el DOM: lo que la prueba ve y lo que
+ * cuenta van a la par. Con un efecto pasivo, que React ejecuta después con su planificador
+ * (`setImmediate` en jsdom), la prueba podía encontrar el elemento antes de que se contara.
+ */
 let signUpMounts = 0;
 function SignUpProbe() {
-  useEffect(() => {
+  useLayoutEffect(() => {
     signUpMounts += 1;
   }, []);
   return <p data-testid="signup">signup</p>;
@@ -91,7 +105,18 @@ const location = () => screen.getByTestId('location');
 
 beforeEach(() => {
   signUpMounts = 0;
+  settledReads = 0;
 });
+
+/**
+ * Espera a que terminen las `reads` lecturas y, después, a que la pantalla de acceso esté en el
+ * DOM. Quien llama comprueba entonces el número exacto de montajes: una segunda transición que la
+ * desmontara y volviera a montar quedaría contada.
+ */
+async function settled(reads: number) {
+  await waitFor(() => expect(settledReads).toBe(reads));
+  await screen.findByTestId('signup');
+}
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -145,6 +170,7 @@ describe('RequireSession', () => {
     expect(screen.queryByTestId('protected')).not.toBeInTheDocument();
     expect(calls('/api/auth/me')).toBe(1);
     expect(calls(PROTECTED)).toBe(1);
+    await settled(1);
     expect(signUpMounts).toBe(1);
   });
 
@@ -153,6 +179,7 @@ describe('RequireSession', () => {
     renderAt('/');
     await userEvent.click(await screen.findByRole('button', { name: 'read twice' }));
     expect(await screen.findByTestId('signup')).toBeInTheDocument();
+    await settled(2);
     expect(signUpMounts).toBe(1);
     expect(location()).toHaveTextContent('/signup');
   });

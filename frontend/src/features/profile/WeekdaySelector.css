@@ -1,0 +1,92 @@
+/*
+ * Selector de días (DEV-008). Cada día es una casilla nativa que cubre toda su etiqueta (44 px
+ * como mínimo, CT-03), así que se pulsa en cualquier punto y el lector de pantalla la anuncia
+ * como casilla. El estado marcado se ve por la marca, el borde y el fondo: no solo por el color.
+ */
+.cc-weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cc-weekdays > legend {
+  padding: 0;
+}
+
+.cc-weekdays__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.cc-weekdays__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  cursor: pointer;
+}
+
+/* La marca: un cuadrado vacío o con la señal de verificación. */
+.cc-weekdays__option::before {
+  content: '';
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-sm);
+}
+
+.cc-weekdays__option:has(.cc-weekdays__input:checked) {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-accent);
+}
+
+.cc-weekdays__option:has(.cc-weekdays__input:checked)::before {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 0.1875rem var(--color-surface-raised);
+}
+
+.cc-weekdays__option:has(.cc-weekdays__input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.cc-weekdays__option:has(.cc-weekdays__input:disabled) {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.cc-weekdays[aria-invalid='true'] .cc-weekdays__option {
+  border-color: var(--color-danger);
+}
+
+/*
+ * La casilla real ocupa toda la opción, borde incluido (así mide lo mismo que ella, 44 px como
+ * mínimo), transparente: el foco y el clic son suyos.
+ */
+.cc-weekdays__input {
+  position: absolute;
+  inset: calc(var(--border-width) * -1);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.cc-weekdays__input:focus-visible {
+  outline: none;
+}
