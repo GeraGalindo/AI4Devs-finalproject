@@ -329,6 +329,73 @@ describe('ProfilePage: save (HU-06, HU-07, CT-05)', () => {
     expect(screen.queryByText('Your profile has been saved.')).not.toBeInTheDocument();
     expect(day('Sunday')).not.toBeChecked();
   });
+
+  it('keeps day edits made while the save is in flight, and saves only them next (P60)', async () => {
+    const pending = deferred();
+    const api = stubApi({
+      'GET /api/auth/me': [ok({ user })],
+      'GET /api/profile': [ok(saved)],
+      'PATCH /api/profile': [pending.reply, ok({ timezone: 'Europe/Madrid', availableWeekdays: [1, 3, 5, 6] })],
+    });
+    renderProfile();
+    await ready();
+    await userEvent.click(day('Tuesday'));
+    await userEvent.click(save());
+    expect(api.patches()[0]?.body).toEqual({ availableWeekdays: [1, 2, 3, 5] });
+    // Mientras tanto, con el teclado otro día y con el ratón el mismo día enviado.
+    day('Saturday').focus();
+    await userEvent.keyboard(' ');
+    await userEvent.click(day('Tuesday'));
+    await act(async () => pending.resolve(json(200, { timezone: 'Europe/Madrid', availableWeekdays: [1, 2, 3, 5] })));
+    expect(save()).not.toHaveAttribute('aria-busy');
+    expect(day('Saturday')).toBeChecked();
+    expect(day('Tuesday')).not.toBeChecked();
+    expect(screen.queryByText('Your profile has been saved.')).not.toBeInTheDocument();
+    await userEvent.click(save());
+    expect(api.patches()).toHaveLength(2);
+    expect(api.patches()[1]?.body).toEqual({ availableWeekdays: [1, 3, 5, 6] });
+    expect(await screen.findByText('Your profile has been saved.')).toBeInTheDocument();
+  });
+
+  it('keeps a time zone chosen while the days are being saved, and takes the canonical days (P60)', async () => {
+    const pending = deferred();
+    const api = stubApi({
+      'GET /api/auth/me': [ok({ user })],
+      'GET /api/profile': [ok(saved)],
+      'PATCH /api/profile': [pending.reply, ok({ timezone: 'America/Bogota', availableWeekdays: [0, 1, 3, 5] })],
+    });
+    renderProfile();
+    await ready();
+    await userEvent.click(day('Sunday'));
+    await userEvent.click(save());
+    expect(api.patches()[0]?.body).toEqual({ availableWeekdays: [0, 1, 3, 5] });
+    await userEvent.selectOptions(timezone(), 'America/Bogota');
+    await act(async () => pending.resolve(json(200, { timezone: 'Europe/Madrid', availableWeekdays: [0, 1, 3, 5] })));
+    expect(timezone()).toHaveValue('America/Bogota');
+    expect(day('Sunday')).toBeChecked();
+    expect(screen.queryByText('Your profile has been saved.')).not.toBeInTheDocument();
+    await userEvent.click(save());
+    expect(api.patches()[1]?.body).toEqual({ timezone: 'America/Bogota' });
+  });
+
+  it('an edit undone before the response does not count: the draft takes the canonical response (P60)', async () => {
+    const pending = deferred();
+    const api = stubApi({ 'GET /api/auth/me': [ok({ user })], 'GET /api/profile': [ok(saved)], 'PATCH /api/profile': [pending.reply] });
+    renderProfile();
+    await ready();
+    await userEvent.click(day('Sunday'));
+    await userEvent.click(save());
+    await userEvent.click(day('Saturday'));
+    await userEvent.click(day('Saturday'));
+    // El servidor devuelve otra zona: lo que se muestra es su respuesta canónica.
+    await act(async () => pending.resolve(json(200, { timezone: 'America/Bogota', availableWeekdays: [0, 1, 3, 5] })));
+    expect(await screen.findByText('Your profile has been saved.')).toBeInTheDocument();
+    expect(timezone()).toHaveValue('America/Bogota');
+    expect(day('Saturday')).not.toBeChecked();
+    await userEvent.click(save());
+    expect(api.patches()).toHaveLength(1);
+    expect(screen.getByText('There are no changes to save.')).toBeInTheDocument();
+  });
 });
 
 describe('ProfilePage: uncertain save (CT-05), never replayed', () => {
@@ -345,7 +412,7 @@ describe('ProfilePage: uncertain save (CT-05), never replayed', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent("We couldn't confirm whether your changes were saved.");
     expect(save()).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Check saved profile' }));
-    expect(await screen.findByText('Your changes were saved.')).toBeInTheDocument();
+    expect(await screen.findByText('Your saved profile already has these changes.')).toBeInTheDocument();
     expect(save()).toBeEnabled();
     expect(day('Sunday')).toBeChecked();
     expect(api.patches()).toHaveLength(1);
@@ -404,7 +471,7 @@ describe('ProfilePage: uncertain save (CT-05), never replayed', () => {
     await screen.findByRole('button', { name: 'Check saved profile' });
     await userEvent.click(day('Saturday'));
     await userEvent.click(screen.getByRole('button', { name: 'Check saved profile' }));
-    await screen.findByText('Your changes were saved.');
+    await screen.findByText('Your saved profile already has these changes.');
     expect(day('Saturday')).toBeChecked();
     expect(day('Sunday')).toBeChecked();
   });

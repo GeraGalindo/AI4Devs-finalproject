@@ -31,7 +31,7 @@
   "errorSummary": "Some fields are not valid. Check them and try again.",
   "uncertain": "We couldn't confirm whether your changes were saved. Check your saved profile before saving again.",
   "checkSaved": "Check saved profile",
-  "reconciledSaved": "Your changes were saved.",
+  "reconciledSaved": "Your saved profile already has these changes.",
   "reconciledNotSaved": "Your changes were not saved. Review them and save again.",
   "reconcileFailed": "We still couldn't check your saved profile. Try again."
 }

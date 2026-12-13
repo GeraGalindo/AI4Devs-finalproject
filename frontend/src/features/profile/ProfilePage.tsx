@@ -10,6 +10,7 @@ import { Spinner } from '../../shared/ui/Spinner';
 import { isSessionExpiry, useAuthenticatedRequest } from '../auth/session';
 import { getProfile, updateProfile, type Profile, type ProfileChanges } from './api';
 import {
+  canonicalWeekdays,
   changesFrom,
   draftFrom,
   profileIncludes,
@@ -46,6 +47,25 @@ const isUncertainWrite = (err: ApiError) =>
 const sameDraft = (a: ProfileDraft, b: ProfileDraft) =>
   a.timezone === b.timezone && a.availableWeekdays.join() === b.availableWeekdays.join();
 
+/** Los mismos días, sin importar el orden. */
+const sameWeekdays = (a: readonly number[], b: readonly number[]) =>
+  canonicalWeekdays(a).join() === canonicalWeekdays(b).join();
+
+/**
+ * El borrador tras un guardado correcto. Los controles siguen activos mientras el `PATCH` está en
+ * curso: cada campo que no ha cambiado desde el envío pasa al valor canónico del servidor, y los
+ * que el usuario ha cambiado mientras tanto se conservan para el siguiente guardado.
+ */
+function settledDraft(current: ProfileDraft, submitted: ProfileDraft, saved: Profile): ProfileDraft {
+  const server = draftFrom(saved);
+  return {
+    availableWeekdays: sameWeekdays(current.availableWeekdays, submitted.availableWeekdays)
+      ? server.availableWeekdays
+      : current.availableWeekdays,
+    timezone: current.timezone === submitted.timezone ? server.timezone : current.timezone,
+  };
+}
+
 /**
  * S-04 y S-05, perfil (DEV-008; HU-06 y HU-07): días de entrenamiento y zona horaria.
  * - El perfil confirmado (la última respuesta del servidor) y el borrador van por separado. El
@@ -56,6 +76,8 @@ const sameDraft = (a: ProfileDraft, b: ProfileDraft) =>
  *   resultado de un guardado no se conoce (red, `5xx` o una respuesta no válida), **no se repite**:
  *   se consulta el perfil guardado antes de permitir otro guardado.
  * - Una respuesta que llega tarde (tras desmontar o tras otra operación) se descarta.
+ * - Lo que el usuario cambia mientras un guardado está en curso no se pierde cuando este termina
+ *   (`settledDraft`), y el aviso de guardado solo se ve si no queda nada sin guardar.
  * - Con un programa activo, `409 AVAILABILITY_LOCKED` se muestra junto a los días (D-5). El selector
  *   desactivado y el aviso de la zona llegan con DEV-017.
  */
@@ -196,7 +218,7 @@ export function ProfilePage() {
         const saved = await authenticated(() => updateProfile(changes, signal));
         if (!isCurrent()) return;
         setLoad({ status: 'ready', confirmed: saved });
-        setDraft(draftFrom(saved));
+        setDraft((current) => settledDraft(current, submitted, saved));
         setOutcome({ kind: 'saved' });
       } catch (err) {
         if (!isCurrent() || isSessionExpiry(err)) return;
@@ -241,13 +263,15 @@ export function ProfilePage() {
   }
 
   const uncertain = outcome?.kind === 'uncertain';
+  // Con cambios hechos durante el guardado, el aviso no se muestra: no se han guardado.
+  const unsaved = Object.keys(changesFrom(draft, load.confirmed)).length > 0;
   return (
     <Card className="cc-profile">
       <h1 className="cc-profile__title">{t('profile:title')}</h1>
       <p className="cc-profile__intro">{t('profile:intro')}</p>
       {load.confirmed.availableWeekdays === null && <InlineAlert tone="info">{t('profile:weekdays.notSet')}</InlineAlert>}
       <form className="cc-profile__form" noValidate onSubmit={onSubmit}>
-        {outcome?.kind === 'saved' && <InlineAlert tone="info">{t('profile:saved')}</InlineAlert>}
+        {outcome?.kind === 'saved' && !unsaved && <InlineAlert tone="info">{t('profile:saved')}</InlineAlert>}
         {outcome?.kind === 'noChanges' && <InlineAlert tone="info">{t('profile:noChanges')}</InlineAlert>}
         {outcome?.kind === 'reconciledSaved' && <InlineAlert tone="info">{t('profile:reconciledSaved')}</InlineAlert>}
         {outcome?.kind === 'reconciledNotSaved' && (
