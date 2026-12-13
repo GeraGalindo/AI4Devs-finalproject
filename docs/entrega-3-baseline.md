@@ -492,3 +492,97 @@ Métricas de §14, hasta el informe de implementación. Se completarán con la p
 |--------|------|-----------|
 | 46 | DOC-D3-002 | PR #27, merge `7530b37` |
 | 47 | D3-10 y DEV-005: reconciliación, análisis e implementación local | En curso: implementado en local, sin publicar |
+
+## 17. Nota posterior (2026-12-13): cierre técnico de DEV-005 y del piloto HA8
+
+Nota añadida en el Prompt 50 (DOC-DEV-005-HA8), sin reescribir las secciones anteriores. La §16 conserva el estado previo a la publicación: DEV-005 «implementado en local» y la evidencia HA8 «provisional».
+
+### 17.1. Base técnica
+
+| Dato | Valor |
+|------|-------|
+| PR | [#28](https://github.com/GeraGalindo/AI4Devs-finalproject/pull/28), `feature/dev-005-profile-api` → `main` |
+| Base y head aprobados | `7530b37ac356d5c3fd0bfe142e18baf36b9049fb` y `00d953c9c64cd80e0b4f38c807e42fa3ee806b02` |
+| *Merge commit* | `605a9962dcfaaabe4dddbf923341ca0fa269a4b1`, 2026-12-13 11:26:36 UTC, con `--match-head-commit`. Padres, en orden, `7530b37` y `00d953c`; árbol `d07dbc0fc32dc67a3e72f41b54ba280069ef40af`, idéntico al del head |
+| Alcance | 1 commit, 17 archivos, +1236 −29 |
+| CI de la PR | [#49102159860](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49102159860), `pull_request`, intento 1: **828/828** (backend 297, frontend 337, salvaguardas 12, integración 169 y Playwright 13) |
+| CI de `main` | [#49103774995](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49103774995), `push`, intento 1: **815/815 ejecutadas**; Playwright omitido por diseño |
+| Sincronización | `main` local por *fast-forward* de `7530b37` a `605a996`, después de la CI de `main` (Prompt 49) |
+| Rama de origen | Conservada en `00d953c` (D9) |
+
+**Base técnica actual: `605a9962dcfaaabe4dddbf923341ca0fa269a4b1`.** Este cierre documental (Prompt 50) es un incremento aparte: no está integrado hasta su propio merge autorizado.
+
+**Datos de la CI, en las dos runs:**
+- sin reintentos; Node 24.22.3 y PostgreSQL 17.12;
+- `npm audit --audit-level=high` sin vulnerabilidades altas; sigue la baja de `minimatch` (SEC-002);
+- el contrato de zonas horarias (bloqueante) pasa y el diagnóstico (informativo) señala una diferencia;
+- sigue el aviso `DEP0169` (CHORE-D3-004).
+
+### 17.2. Decisiones del Product Owner (2026-12-13)
+
+Decisiones de proceso y de alcance, **no requisitos de producto**: no modifican DP-01 a DP-17 ni D3-01 a D3-10.
+
+| ID | Prompt | Contenido |
+|----|--------|-----------|
+| D5 | 49 | Aceptar que `profileRepository` sea opcional en `createApp`; el servidor de producción siempre lo inyecta |
+| D6 | 49 | Aceptar el `500` genérico si Prisma no obtiene una conexión del pool a tiempo (`maxWait`); evaluarlo en DEV-021, sin ampliar DEV-005 |
+| D7 | 49 y 50 | Consolidar la documentación después del merge, en un incremento autorizado aparte (este) |
+| D8 | 50 | Cerrar el piloto HA8 y adoptar el arnés existente como procedimiento normal |
+| D9 | 50 | Conservar la rama de DEV-005 |
+| D10 | 50 | Aplazar la protección de `main` como mejora futura |
+| D11 | 50 | Siguiente actividad: análisis conjunto, de solo lectura, de DEV-006, DEV-007 y DEV-008, sin autorización de implementación |
+| D12 | 51 | Privacidad: en los textos publicados de los Prompts 48 y 49, sustituir solo la ruta local del informe por `~/response-48.md` y `~/response-49.md`, registrando los SHA-256 original y publicado (`CLAUDE.md` §10) |
+| D13 | 51 | Aplazar la ficha del PR #27 en `readme.md` §7 |
+| D14 | 51 | Autorizar la corrección local, el commit, el push de la rama documental, la PR y la observación de la CI, sin merge |
+
+### 17.3. Cierre técnico de DEV-005
+
+- **Criterios CA1–CA8:** PASS, con evidencia local (Prompts 47 y 48) y de CI (§17.1).
+- **Fuera de DEV-005, sin cambios:** la pantalla de perfil (DEV-008); el bloqueo de días con un programa activo, la reconciliación y API-46 (DEV-016); el reintento común de bloqueos (DEV-021).
+- **Limitaciones aceptadas:** D5 y D6. El `FOR UPDATE` solo ordena los `PATCH` simultáneos hasta DEV-016.
+- **Revisión independiente:**
+  - ChatGPT inspeccionó el diff de producción y las pruebas de integración y concurrencia, y consultó en GitHub los metadatos de la PR, los dos commits y las dos runs con sus jobs. **No ejecutó las pruebas** y **no es una *review* formal de GitHub**: GitHub no registra revisiones ni comentarios en la PR #28;
+  - su conector no mostraba los padres, el árbol ni la referencia actual de `main`. Se verificaron en GitHub y en local en los Prompts 49 y 50, con el mismo resultado.
+- **Controles del merge:**
+  - el repositorio sigue **sin protección de rama ni *rulesets*** (observado en el Prompt 49): las puertas solo dependen del proceso (`CLAUDE.md` §6 y las skills);
+  - `--match-head-commit` fija el head pero **no la base de forma atómica**; la verificación posterior confirmó que el primer padre es la base aprobada;
+  - la mejora queda aplazada (D10) y no se implementa.
+
+### 17.4. Cierre del piloto HA8 (D8)
+
+El piloto se cierra de forma **satisfactoria**: las cuatro skills (`ticket-analysis`, `ticket-implementation`, `pr-preparation` y `controlled-merge`) se adoptan **sin modificarlas** como procedimiento normal.
+
+| Métrica | Valor | Origen |
+|---------|-------|--------|
+| Duración de la ejecución | P47 ~15 min; P48 ~9 min; P49 ~2 min 13 s, más la redacción del informe. **Total parcial: ~26 min 13 s**. No incluye el análisis, la revisión humana ni este cierre documental | Informes de Claude Code (reloj del sistema) |
+| Prompts escritos a mano | P47: 9 359 caracteres (incluye el análisis y D3-10). P48: invocación de 193 caracteres y archivo de 4 055 bytes. P49: invocación de 249 caracteres y archivo de 4 984 bytes | Medido. Caracteres y bytes no se suman ni se comparan como una sola métrica |
+| Correcciones del Product Owner | 0 | Informes |
+| Controles omitidos | 0 | Informes |
+| Operaciones no autorizadas | 0 | Informes |
+| Errores durante la implementación | Sí: una prueba de concurrencia mal escrita (petición perezosa), una suposición falsa sobre el código de Prisma de `40P01` y una mutación sin `FOR UPDATE` que no se detectaba. Los tres se corrigieron antes de publicar | Informe del Prompt 47 |
+| *Tokens* | No disponibles | — |
+
+- **Comparación con tickets anteriores:** los tickets históricos (Prompts 24–26) no son equivalentes. **No se afirma un ahorro** de tiempo ni de *tokens*.
+- **Origen de los datos:** las métricas salen de los informes de Claude Code. Los SHA, los recuentos de la CI y la estructura del merge están además **verificados de forma independiente** en GitHub.
+
+### 17.5. Deuda y mejoras
+
+Sin cambios: **SEC-002**, **CHORE-D3-002** y **CHORE-D3-004** siguen abiertas. Mejoras aplazadas: la protección de `main` o los *rulesets* (D10) y la evaluación de D6 en DEV-021.
+
+### 17.6. Siguiente actividad (D11)
+
+Análisis conjunto, **de solo lectura**, de DEV-006, DEV-007 y DEV-008. Tiene que:
+- conciliar lo implementado en parte (DEV-006 y DEV-007) y sus dependencias, incluidas DEV-038 y DEV-039;
+- proponer una secuencia.
+
+No hay autorización de implementación.
+
+### 17.7. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 47 | DEV-005: análisis e implementación local | Implementado en local (§16) |
+| 48 | DEV-005: preparación de la PR | PR #28; CI 828/828 |
+| 49 | DEV-005: merge controlado | Merge `605a996`; CI de `main` 815/815 ejecutadas |
+| 50 | DOC-DEV-005-HA8: cierre documental | Implementado en local; se publica en el 51 |
+| 51 | DOC-DEV-005-HA8: privacidad (D12) y PR documental | En curso. **Registro literal aplazado:** su texto contiene las rutas locales que D12 sustituye en los Prompts 48 y 49, y ni D12 ni el propio prompt autorizan publicarlas ni sustituirlas en él. Queda pendiente para el siguiente incremento documental, con una decisión del Product Owner |
