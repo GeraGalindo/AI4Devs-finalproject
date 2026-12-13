@@ -119,6 +119,8 @@ Inventario mínimo para las pantallas del MVP. Cada componente define los estado
 > El resto (`Stepper`, `NumberField`, `SetRow`, `ExerciseCard`, `ProgressBar` y `StatTile`) se añade, con los mismos tokens, en el ticket de pantalla del incremento que lo necesite por primera vez: DEV-025 en I4 y DEV-033 en I6.
 >
 > **Implementado en DEV-039 (parcial):** `Card` (variante `raised`), `Button` (`primary` y `secondary`, con `disabled` y `loading`), `TextField` (etiqueta, ayuda y error) e `InlineAlert` (`error` e `info`), en `frontend/src/shared/ui/`, con clases CSS prefijadas `cc-`. Reciben los textos ya traducidos por props. El resto del inventario de I1 sigue pendiente (sección 6 del README, DEV-039).
+>
+> **Implementado en DEV-006 (2026-12-13, en local, pendiente de PR):** `AppShell`, `TopBar`, `BottomNav` (la misma navegación, como barra inferior hasta 1023 px y como rail lateral, `NavRail`, desde 1024 px), `ErrorState` y `Spinner`. Siguen pendientes `Skeleton` y `EmptyState` (sin consumidor todavía), `IconButton`, `WeekdaySelector` y `TimezoneSelect` (DEV-008), `Toast`, `ConfirmDialog` y `StatusBadge`.
 
 | Componente | Uso principal | Notas |
 |------------|---------------|-------|
@@ -160,6 +162,7 @@ Inventario mínimo para las pantallas del MVP. Cada componente define los estado
   - de 768 a 1023 px, barra inferior y contenido de hasta 640 px, centrado;
   - a partir de 1024 px, rail lateral y contenido de hasta 720 px.
 - **Coherencia con el README:** la tarea 1 de T-02 (sección 6) ya refleja esta navegación. El calendario no desaparece: es parte de **Program** (S-13, HU-12).
+- **Navegación progresiva (decisión D-2 del Product Owner, 2026-12-13):** la barra solo muestra las pestañas cuya pantalla existe, sin pestañas bloqueadas ni marcadores (§9). Desde DEV-006 solo aparece **Today**, que lleva a la vista provisional P1; **Profile** se añade con DEV-008, y **Program** y **Progress** con sus pantallas. El orden y el conjunto final de cuatro pestañas no cambian. La pestaña activa lleva `aria-current="page"` y se distingue también por fondo, borde y subrayado, no solo por el color.
 
 ## 5. Inventario de pantallas del MVP
 

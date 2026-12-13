@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 import { I18nProvider } from '../i18n/I18nProvider';
@@ -74,6 +74,33 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(location()).toHaveTextContent('/');
   });
 
+  it('with a session, / is inside the app shell: top bar, main and only the Today tab, active (D-2)', async () => {
+    stubApi([() => json(200, { user })]);
+    renderAt('/');
+    const signedIn = await screen.findByTestId('signed-in-as');
+    expect(screen.getByRole('main')).toContainElement(signedIn);
+    expect(screen.getByRole('banner')).toHaveTextContent('Today');
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+    const links = within(nav).getAllByRole('link');
+    // Navegación progresiva: sin pestañas de pantallas que aún no existen (Program, Progress, Profile).
+    expect(links.map((link) => link.textContent)).toEqual(['Today']);
+    expect(links[0]).toHaveAttribute('aria-current', 'page');
+    expect(links[0]).toHaveAttribute('href', '/');
+  });
+
+  it('the access screen, the loading status and the unavailable status are outside the app shell', async () => {
+    let release!: (response: Response) => void;
+    stubApi([() => new Promise<Response>((resolve) => (release = resolve))]);
+    renderAt('/');
+    expect(screen.getByText('Loading…')).toHaveAttribute('role', 'status');
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('signed-in-as')).not.toBeInTheDocument();
+    await act(async () => release(unauthenticated()));
+    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+  });
+
   it('/signup with a session → /', async () => {
     stubApi([() => json(200, { user })]);
     renderAt('/signup');
@@ -102,6 +129,7 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     const { meCalls } = stubApi([() => json(503, { error: { code: 'TEMPORARILY_UNAVAILABLE', message: 'x' } }), () => json(200, { user })]);
     renderAt(path);
     expect(await screen.findByRole('alert')).toHaveTextContent('We could not check your session.');
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
     await u.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByTestId('signed-in-as')).toBeInTheDocument();
     expect(meCalls()).toBe(2);

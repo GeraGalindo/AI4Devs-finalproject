@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
-import { StrictMode, useEffect } from 'react';
+import { StrictMode, useContext, useEffect } from 'react';
 import { ApiError } from '../../shared/api/client';
-import { useSession, type Session } from './session';
+import { SessionExpiryContext, useSession, type Session, type SessionExpiry } from './session';
 import { SessionProvider, type FetchCurrentUser } from './SessionProvider';
 import type { PublicUser } from './types';
 
@@ -10,10 +10,13 @@ const bea: PublicUser = { id: 'u-2', email: 'bea@example.com', timezone: 'UTC', 
 
 /** Expone la sesión a la prueba y muestra su estado (sin textos de la app: solo datos de prueba). */
 let session: Session | undefined;
+let expiry: SessionExpiry | undefined;
 function Probe() {
   const current = useSession();
+  const currentExpiry = useContext(SessionExpiryContext);
   useEffect(() => {
     session = current;
+    expiry = currentExpiry;
   });
   const { state } = current;
   return <output data-testid="state">{state.status === 'authenticated' ? `${state.status}:${state.user.email}` : state.status}</output>;
@@ -54,6 +57,7 @@ const httpError = (status: number, code?: string) => new ApiError('http', { stat
 
 afterEach(() => {
   session = undefined;
+  expiry = undefined;
   vi.unstubAllGlobals();
 });
 
@@ -221,5 +225,73 @@ describe('SessionProvider', () => {
     } finally {
       error.mockRestore();
     }
+  });
+});
+
+describe('SessionProvider: expiry during use (DEV-006)', () => {
+  async function authenticatedAs(user: PublicUser) {
+    const { fetchUser, calls } = controlledFetch();
+    const view = renderSession(fetchUser);
+    await act(async () => calls[0]?.result.resolve(user));
+    expect(state()).toBe(`authenticated:${user.email}`);
+    return { view, calls };
+  }
+
+  it('expired(current epoch) → unauthenticated, without a new GET /api/auth/me', async () => {
+    const { calls } = await authenticatedAs(ana);
+    const observed = expiry!.epoch();
+    act(() => expiry!.expired(observed));
+    expect(state()).toBe('unauthenticated');
+    expect(calls).toHaveLength(1);
+  });
+
+  it('a stale 401 cannot close a newer session (signedIn after the request started)', async () => {
+    await authenticatedAs(ana);
+    const observed = expiry!.epoch();
+    act(() => session!.signedIn(bea));
+    act(() => expiry!.expired(observed));
+    expect(state()).toBe('authenticated:bea@example.com');
+  });
+
+  it('a second 401 from the same epoch is a no-op after the first one closed the session', async () => {
+    await authenticatedAs(ana);
+    const observed = expiry!.epoch();
+    act(() => expiry!.expired(observed));
+    act(() => session!.signedIn(bea));
+    act(() => expiry!.expired(observed));
+    expect(state()).toBe('authenticated:bea@example.com');
+  });
+
+  it('during a restore, an old 401 neither aborts /me nor changes the state', async () => {
+    const { calls } = await authenticatedAs(ana);
+    const observed = expiry!.epoch();
+    act(() => session!.restore());
+    expect(state()).toBe('loading');
+    act(() => expiry!.expired(observed));
+    expect(state()).toBe('loading');
+    expect(calls[1]?.signal.aborted).toBe(false);
+    await act(async () => calls[1]?.result.resolve(bea));
+    expect(state()).toBe('authenticated:bea@example.com');
+  });
+
+  it('while loading the first time, expired(epoch) is ignored and /me is not aborted', async () => {
+    const { fetchUser, calls } = controlledFetch();
+    renderSession(fetchUser);
+    act(() => expiry!.expired(expiry!.epoch()));
+    expect(state()).toBe('loading');
+    expect(calls[0]?.signal.aborted).toBe(false);
+    await act(async () => calls[0]?.result.resolve(ana));
+    expect(state()).toBe('authenticated:ana@example.com');
+  });
+
+  it('after signedOut or unmount, a late 401 does nothing', async () => {
+    const { view } = await authenticatedAs(ana);
+    const observed = expiry!.epoch();
+    const late = expiry!;
+    act(() => session!.signedOut());
+    act(() => late.expired(observed));
+    expect(state()).toBe('unauthenticated');
+    view.unmount();
+    expect(() => late.expired(observed)).not.toThrow();
   });
 });

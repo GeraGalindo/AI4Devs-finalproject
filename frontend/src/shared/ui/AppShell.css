@@ -1,0 +1,39 @@
+/*
+ * Estructura con sesión (DEV-039). --cc-rail-width la comparten el rail (BottomNav.css) y el
+ * desplazamiento del contenido. La barra inferior es fija: el contenido deja espacio debajo.
+ */
+.cc-app-shell {
+  --cc-rail-width: 6rem;
+  --cc-bottom-nav-space: calc(var(--touch-min) + var(--space-8) + env(safe-area-inset-bottom, 0px));
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.cc-app-shell__main {
+  flex: 1 0 auto;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6) calc(var(--space-4) + env(safe-area-inset-right, 0px)) var(--cc-bottom-nav-space)
+    calc(var(--space-4) + env(safe-area-inset-left, 0px));
+}
+
+@media (min-width: 768px) {
+  .cc-app-shell__main {
+    max-width: 40rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cc-app-shell {
+    padding-left: var(--cc-rail-width);
+  }
+
+  .cc-app-shell__main {
+    max-width: 45rem;
+    padding-bottom: var(--space-8);
+  }
+}

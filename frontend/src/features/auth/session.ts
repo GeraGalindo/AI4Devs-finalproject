@@ -1,5 +1,5 @@
-import { createContext, useContext } from 'react';
-import type { ApiError } from '../../shared/api/client';
+import { createContext, useCallback, useContext } from 'react';
+import { ApiError } from '../../shared/api/client';
 import type { PublicUser } from './types';
 
 /**
@@ -20,14 +20,66 @@ export interface Session {
   restore(): void;
   /** Tras un registro correcto (DEV-007), con el `user` de la respuesta `201`. */
   signedIn(user: PublicUser): void;
-  /** Tras cerrar sesión (fuera de la Entrega 2). */
+  /** Tras cerrar sesión (DEV-007). */
   signedOut(): void;
 }
 
 export const SessionContext = createContext<Session | undefined>(undefined);
 
+/**
+ * Caducidad durante el uso (DEV-006; HU-05, criterio 4). Va en un contexto aparte de `Session`:
+ * solo lo usa `useAuthenticatedRequest`, y lo monta `SessionProvider`.
+ */
+export interface SessionExpiry {
+  /**
+   * Época de la sesión: cambia con cada restauración, `signedIn`, `signedOut`, caducidad o
+   * desmontaje. Se lee **al empezar** una petición autenticada.
+   */
+  epoch(): number;
+  /**
+   * `401 UNAUTHENTICATED` en una petición empezada en la época `observed`. Si la época ya no es la
+   * actual (otra petición ya cerró la sesión, se volvió a iniciar, se está restaurando o el
+   * proveedor se desmontó), no hace nada.
+   */
+  expired(observed: number): void;
+}
+
+export const SessionExpiryContext = createContext<SessionExpiry | undefined>(undefined);
+
 export function useSession(): Session {
   const session = useContext(SessionContext);
   if (!session) throw new Error('useSession() must be used inside <SessionProvider>');
   return session;
+}
+
+/** `401 UNAUTHENTICATED`: la única respuesta que significa "la sesión ya no es válida". */
+export function isSessionExpiry(error: unknown): boolean {
+  return error instanceof ApiError && error.kind === 'http' && error.status === 401 && error.code === 'UNAUTHENTICATED';
+}
+
+/**
+ * Envuelve las peticiones **autenticadas** de las pantallas protegidas (DEV-006). Ante un
+ * `401 UNAUTHENTICATED`, la sesión pasa a `unauthenticated` y `RequireSession` lleva a la pantalla
+ * de acceso. El error se vuelve a lanzar igualmente, sin reintentar ni repetir la petición.
+ *
+ * No se usa para `GET /api/auth/me` (lo trata `SessionProvider`) ni para `login`, cuyo `401
+ * INVALID_CREDENTIALS` no es una caducidad. Cualquier otro error (`403`, `503`, red…) no cierra
+ * la sesión.
+ */
+export function useAuthenticatedRequest(): <T>(request: () => Promise<T>) => Promise<T> {
+  const expiry = useContext(SessionExpiryContext);
+  if (!expiry) throw new Error('useAuthenticatedRequest() must be used inside <SessionProvider>');
+  const { epoch, expired } = expiry;
+  return useCallback(
+    async <T>(request: () => Promise<T>): Promise<T> => {
+      const observed = epoch();
+      try {
+        return await request();
+      } catch (error) {
+        if (isSessionExpiry(error)) expired(observed);
+        throw error;
+      }
+    },
+    [epoch, expired],
+  );
 }

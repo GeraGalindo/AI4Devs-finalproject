@@ -1,0 +1,16 @@
+.cc-top-bar {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-min);
+  padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) calc(var(--space-4) + env(safe-area-inset-right, 0px))
+    var(--space-2) calc(var(--space-4) + env(safe-area-inset-left, 0px));
+  background-color: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.cc-top-bar__title {
+  margin: 0;
+  font-size: var(--text-heading-size);
+  line-height: var(--text-heading-line);
+  font-weight: var(--text-heading-weight);
+}
