@@ -436,3 +436,59 @@ Las observaciones de §11 (Dependabot, *code scanning* y protección de rama) si
 | 44 | QA-D3-001: PR | PR #26, CI 773/773 |
 | 45 | QA-D3-001: merge | Merge `c348c4d` |
 | 46 | DOC-D3-002 | En curso |
+
+## 16. Nota posterior (2026-12-13): D3-10 y DEV-005, piloto del arnés
+
+Nota añadida en el Prompt 47 (decisión D4-A), sin reescribir las secciones anteriores. Las §14 y §15 conservan lo que se sabía el 2026-12-06; en particular, la §15.7 y la §15.8 dejaron DOC-D3-002 «en curso».
+
+### 16.1. Base técnica
+
+| Dato | Valor |
+|------|-------|
+| Base de DEV-005 | `7530b37ac356d5c3fd0bfe142e18baf36b9049fb`, *merge commit* de la PR #27 (DOC-D3-002), igual a `origin/main` al empezar |
+| CI de `main` sobre esa base | [#47783835115](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/47783835115), `success`; Playwright omitido por diseño en los *push* |
+| Ramas | 0 PR abiertas y todas las ramas remotas fusionadas en `main`; ramas de entrega sin cambios y rama final ausente (D3-09) |
+
+Esta tabla recoge lo observado en la reconciliación de solo lectura de D3-10. La CI de la PR #27 no se ha vuelto a revisar en esta nota.
+
+### 16.2. Decisión D3-10 del Product Owner
+
+> Resume supervised Cali Coach MVP development independently of the autonomous orchestrator initiative.
+>
+> - The existing development harness remains mandatory.
+> - Autonomous orchestrator safety restrictions remain unchanged.
+> - Supervised development of DEV-005 is authorized.
+> - Main remains the integration branch.
+> - Previously approved product and architectural decisions remain valid.
+
+Es una decisión de proceso: no modifica DP-01 a DP-17 ni D3-01 a D3-09. El orquestador autónomo es un proyecto aparte, con sus propios bloqueos, que no afectan al desarrollo supervisado.
+
+### 16.3. Decisiones técnicas de DEV-005 (Prompt 47)
+
+D1-A (bloqueos y `503`), D2-A (validación de zonas compartida), D3-A (días ordenados y sin repetidos) y D4-A (esta documentación). El texto completo está en `prompts.md` (Prompt 47) y su aplicación, en el ticket DEV-005 de `readme.md` §6.
+
+### 16.4. Estado de DEV-005
+
+**Implementado en local** en `feature/dev-005-profile-api`, sin commit. **Pendiente** de PR, CI sobre el head exacto (con el E2E), revisión independiente y merge. Hasta entonces, el inventario de §3 y las capacidades de §4 **no cambian**.
+
+### 16.5. Evidencia del piloto HA8 (provisional)
+
+Métricas de §14, hasta el informe de implementación. Se completarán con la publicación y el merge.
+
+| Métrica | Valor observado |
+|---------|-----------------|
+| Prompts escritos a mano | Reconciliación y análisis: 63 caracteres de instrucción, un archivo de 2 244 caracteres (D3-10) y dos invocaciones de `/ticket-analysis` (16 caracteres, sin argumentos, y 187). Implementación: invocación de 204 caracteres y un archivo de 6 645. **Total: 9 359** |
+| Referencia histórica | Análisis e implementación de DEV-039, DEV-006 y DEV-007 (Prompts 24–26): 11 905, 13 018 y 12 995 caracteres. Los tickets no son equivalentes, y la expansión de las skills no se cuenta: **no se afirma un ahorro** |
+| Correcciones del Product Owner | Ninguna sobre el contenido. La primera invocación de `/ticket-analysis` llegó sin argumentos y la skill paró sin deducirlos, como prevé su §2 |
+| Controles omitidos | 0 |
+| Operaciones no autorizadas | 0: sin commit, push, PR ni merge, y sin archivos fuera de la lista autorizada |
+| Autocorrecciones durante la implementación | Las pruebas de concurrencia fallaron en la primera ejecución por un error de la propia prueba (petición de supertest perezosa); una suposición sobre el código de Prisma de `40P01` (`P2034`) resultó falsa y se corrigió con evidencia; una mutación sin `FOR UPDATE` no se detectaba y la prueba se reforzó |
+| Duración | La que informe la terminal al cerrar el prompt; no incluye las decisiones del Product Owner ni la revisión independiente |
+| *Tokens* | No observables desde la sesión |
+
+### 16.6. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 46 | DOC-D3-002 | PR #27, merge `7530b37` |
+| 47 | D3-10 y DEV-005: reconciliación, análisis e implementación local | En curso: implementado en local, sin publicar |

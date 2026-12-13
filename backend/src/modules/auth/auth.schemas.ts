@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { timeZoneSchema } from '../../shared/validation/time-zone.js';
 
 /**
  * Esquemas de entrada de autenticación (DEV-004; sección 4, "Validación de entradas").
@@ -43,31 +44,10 @@ export const loginPasswordSchema = z
   });
 
 /**
- * Forma de un identificador IANA: el primer segmento solo con letras, dígitos y `_`
- * (`UTC`, `Europe`, `EST5EDT`); los siguientes admiten además `+` y `-` (`Etc/GMT+5`,
- * `America/Port-au-Prince`). Así se rechazan los desfases (`+01:00`, `-05:00`, `UTC+1`), que
- * `Intl` acepta pero PostgreSQL interpreta con el signo invertido (convención POSIX).
+ * Validación de zonas horarias: movida a `shared/validation/time-zone.ts` (D2-A de DEV-005)
+ * sin cambios de comportamiento. Se reexporta aquí para quien ya la importaba desde `auth`.
  */
-const IANA_TIME_ZONE_SHAPE = /^[A-Za-z][A-Za-z0-9_]*(\/[A-Za-z0-9_+-]+)*$/;
-export const TIME_ZONE_MAX_LENGTH = 64;
-
-/**
- * D7: zona IANA reconocida por `Intl.DateTimeFormat`, incluida `UTC`. Se guarda tal como llega,
- * sin normalizarla (`Intl` y PostgreSQL resuelven igual los nombres, también en minúsculas).
- */
-export function isIanaTimeZone(value: string): boolean {
-  if (value.length > TIME_ZONE_MAX_LENGTH || !IANA_TIME_ZONE_SHAPE.test(value)) return false;
-  try {
-    new Intl.DateTimeFormat('en-US', { timeZone: value });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-export const timeZoneSchema = z.string().refine(isIanaTimeZone, {
-  message: 'Must be an IANA time zone such as Europe/Madrid',
-});
+export { isIanaTimeZone, TIME_ZONE_MAX_LENGTH, timeZoneSchema } from '../../shared/validation/time-zone.js';
 
 export const registerBodySchema = z.strictObject({
   email: emailSchema,

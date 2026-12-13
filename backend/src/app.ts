@@ -6,6 +6,9 @@ import { authRouter } from './modules/auth/auth.routes.js';
 import { createAuthService } from './modules/auth/auth.service.js';
 import { createSessionTokens } from './modules/auth/auth.token.js';
 import { healthRouter } from './modules/health/health.routes.js';
+import type { ProfileRepository } from './modules/profile/profile.repository.js';
+import { profileRouter } from './modules/profile/profile.routes.js';
+import { createProfileService } from './modules/profile/profile.service.js';
 import { sessionCookieFor, type Config } from './shared/config.js';
 import type { DatabaseCheck } from './shared/db.js';
 import { csrfProtection } from './shared/http/csrf.js';
@@ -25,6 +28,12 @@ export interface AppDeps {
   checkDatabase: DatabaseCheck;
   /** Acceso a `users` para la autenticación (DEV-004). El servidor lo crea con Prisma. */
   authRepository: AuthRepository;
+  /**
+   * Acceso a `users` para el perfil (DEV-005). El servidor lo crea siempre con Prisma. Es opcional
+   * para que las pruebas que no usan el perfil no tengan que crearlo: sin él, `/api/profile` no se
+   * monta y responde 404.
+   */
+  profileRepository?: ProfileRepository;
   /** Reloj inyectable (D5). Solo se puede sustituir con NODE_ENV=test. */
   clock?: Clock;
   /** Carpeta del build de la SPA. Si no existe, no se sirve nada fuera de /api. */
@@ -40,7 +49,15 @@ export interface AppDeps {
  * ruta (`register` y `login`); 5. autenticación, por ruta (`requireAuth`); 6. validación Zod, por
  * ruta; 7. servicio. Después, 404 y errores.
  */
-export function createApp({ config, checkDatabase, authRepository, clock, spaDir, extraApiRoutes }: AppDeps): Express {
+export function createApp({
+  config,
+  checkDatabase,
+  authRepository,
+  profileRepository,
+  clock,
+  spaDir,
+  extraApiRoutes,
+}: AppDeps): Express {
   if (clock && clock !== systemClock && config.nodeEnv !== 'test') {
     throw new Error('A custom Clock can only be injected with NODE_ENV=test');
   }
@@ -66,6 +83,10 @@ export function createApp({ config, checkDatabase, authRepository, clock, spaDir
   api.use(csrfProtection(config.appOrigin));
   api.use(healthRouter(checkDatabase));
   api.use('/auth', authRouter({ service: authService, cookie, requireAuth: context.requireAuth }));
+  if (profileRepository) {
+    const profileService = createProfileService({ repository: profileRepository });
+    api.use('/profile', profileRouter({ service: profileService, requireAuth: context.requireAuth }));
+  }
   extraApiRoutes?.(api, context);
   api.use(notFound);
   app.use('/api', api);

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { createApp } from './app.js';
 import { createAuthRepository } from './modules/auth/auth.repository.js';
+import { createProfileRepository } from './modules/profile/profile.repository.js';
 import { ConfigError, loadConfig } from './shared/config.js';
 import { createDatabaseCheck, createPool } from './shared/db.js';
 import { DEFAULT_SPA_DIR } from './shared/http/spa.js';
@@ -24,6 +25,7 @@ function main(): void {
     config,
     checkDatabase: createDatabaseCheck(pool),
     authRepository: createAuthRepository(prisma),
+    profileRepository: createProfileRepository(prisma),
     spaDir: DEFAULT_SPA_DIR,
   });
 
