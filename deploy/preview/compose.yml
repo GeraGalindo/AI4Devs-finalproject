@@ -1,0 +1,91 @@
+# Preview privado de Cali Coach (CHORE-PREVIEW-001; D-25 a D-34). Ver deploy/preview/README.md.
+#
+# Uso (desde la raíz del repositorio, con un archivo de variables fuera de Git):
+#   docker compose -p calicoach-preview -f deploy/preview/compose.yml --env-file <ruta>/preview.env ...
+#
+# - api: Express con la SPA compilada y /api en el mismo origen, NODE_ENV=production.
+#   Solo publica en loopback del host (D-33): 127.0.0.1:${PREVIEW_HTTP_PORT:-38080}. Nunca 0.0.0.0.
+# - db: PostgreSQL 17 dedicado, sin puertos publicados y solo en la red interna `db` (D-27).
+# - migrate: tarea puntual (perfil `tools`), se ejecuta a mano antes de arrancar una versión nueva.
+# Sin cloudflared ni Tailscale Serve (D-28, D-29).
+# Secretos e imágenes son obligatorios (`:?`): sin ellos Compose falla antes de crear nada (D-38,
+# D-40). Las imágenes no tienen valor por defecto para no arrancar nunca una imagen sin SHA.
+#
+# Endurecimiento: `cap_drop: [ALL]` y `read_only` en api y migrate. No se usa `no-new-privileges`:
+# con Docker instalado como snap (HM80), AppArmor impide entonces cualquier exec
+# ("operation not permitted"), también el de `node`. Ver README, "Limitaciones".
+
+name: ${COMPOSE_PROJECT_NAME:-calicoach-preview}
+
+x-api-env: &api-env
+  NODE_ENV: production
+  PORT: '3000'
+  APP_ORIGIN: ${APP_ORIGIN:?APP_ORIGIN is required (exact https origin)}
+  DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      # Rol de inicialización (superusuario): solo para crear el rol y la base de la aplicación.
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-calicoach_preview_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?POSTGRES_ADMIN_PASSWORD is required}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks: [db]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  migrate:
+    image: ${PREVIEW_MIGRATE_IMAGE:?PREVIEW_MIGRATE_IMAGE is required (cali-coach-preview-migrate:<sha>)}
+    profiles: [tools]
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+    networks: [db]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+
+  api:
+    image: ${PREVIEW_API_IMAGE:?PREVIEW_API_IMAGE is required (cali-coach-preview:<sha>)}
+    environment:
+      <<: *api-env
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+    networks: [app, db]
+    ports:
+      - '127.0.0.1:${PREVIEW_HTTP_PORT:-38080}:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+
+networks:
+  # Solo la base de datos, la API y la migración; sin salida a Internet.
+  db:
+    internal: true
+  # Red de la aplicación: la API publicada en loopback. Una futura red de cloudflared se
+  # conectaría aquí, nunca a `db`.
+  app: {}
+
+volumes:
+  db-data: {}
