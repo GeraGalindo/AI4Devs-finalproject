@@ -50,7 +50,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
+describe('AppRoutes (DEV-006, DEV-007 and DEV-008)', () => {
   it('/diagnostics shows the diagnostics view and never restores the session', async () => {
     const { meCalls } = stubApi();
     renderAt('/diagnostics');
@@ -59,11 +59,11 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(meCalls()).toBe(0);
   });
 
-  it('/ without a session → /signup, after a single GET /api/auth/me', async () => {
+  it('/ without a session → /signin (D-3), after a single GET /api/auth/me', async () => {
     const { meCalls } = stubApi([unauthenticated]);
     renderAt('/');
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
-    expect(location()).toHaveTextContent('/signup');
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
     expect(meCalls()).toBe(1);
   });
 
@@ -98,7 +98,7 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
     expect(screen.queryByTestId('signed-in-as')).not.toBeInTheDocument();
     await act(async () => release(unauthenticated()));
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
   });
@@ -108,6 +108,35 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     renderAt('/signup');
     expect(await screen.findByTestId('signed-in-as')).toBeInTheDocument();
     expect(location()).toHaveTextContent('/');
+  });
+
+  it('/signin with a session → /', async () => {
+    stubApi([() => json(200, { user })]);
+    renderAt('/signin');
+    expect(await screen.findByTestId('signed-in-as')).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/');
+  });
+
+  it('/signin without a session shows the form, outside the app shell', async () => {
+    stubApi([unauthenticated]);
+    renderAt('/signin');
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+  });
+
+  it('Sign in and Sign up link to each other, without another GET /api/auth/me', async () => {
+    const u = userEvent.setup();
+    const { meCalls } = stubApi([unauthenticated]);
+    renderAt('/signin');
+    await u.click(await screen.findByRole('link', { name: 'Create an account' }));
+    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signup');
+    await u.click(screen.getByRole('link', { name: 'Sign in' }));
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
+    expect(meCalls()).toBe(1);
   });
 
   it('/signup without a session shows the form', async () => {
@@ -123,10 +152,10 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     renderAt('/');
     expect(screen.getByText('Loading…')).toHaveAttribute('role', 'status');
     await act(async () => release(unauthenticated()));
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
   });
 
-  it.each(['/', '/signup'])('%s when the session is unavailable: translated message and retry', async (path) => {
+  it.each(['/', '/signin', '/signup'])('%s when the session is unavailable: translated message and retry', async (path) => {
     const u = userEvent.setup();
     const { meCalls } = stubApi([() => json(503, { error: { code: 'TEMPORARILY_UNAVAILABLE', message: 'x' } }), () => json(200, { user })]);
     renderAt(path);
@@ -137,11 +166,11 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(meCalls()).toBe(2);
   });
 
-  it.each(['/today', '/does/not/exist'])('%s → / → /signup without a session', async (path) => {
+  it.each(['/today', '/does/not/exist'])('%s → / → /signin without a session', async (path) => {
     stubApi([unauthenticated]);
     renderAt(path);
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
-    expect(location()).toHaveTextContent('/signup');
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
   });
 
   // QA-M11-001 (QA-01): esta prueba no recarga ni vuelve a consultar /me (solo hace el 401 inicial y
@@ -162,6 +191,24 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(await screen.findByTestId('signed-in-as')).toHaveTextContent('bea@example.com');
     expect(location()).toHaveTextContent('/');
     expect(fetchMock.mock.calls.map((call) => call[0])).toEqual(['/api/auth/me', '/api/auth/register']);
+  });
+
+  it('a successful sign-in signs in and leads to the provisional view, without another GET /me', async () => {
+    const u = userEvent.setup();
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url === '/api/auth/me') return unauthenticated();
+      if (url === '/api/auth/login') return json(200, { user: { ...user, email: 'bea@example.com' } });
+      throw new Error(`unexpected fetch ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    renderAt('/');
+    await u.type(await screen.findByLabelText('Email'), 'Bea@Example.com');
+    await u.type(screen.getByLabelText('Password'), 'correct horse battery');
+    await u.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByTestId('signed-in-as')).toHaveTextContent('bea@example.com');
+    expect(location()).toHaveTextContent('/');
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
+    expect(fetchMock.mock.calls.map((call) => call[0])).toEqual(['/api/auth/me', '/api/auth/login']);
   });
 
   it('after a full remount (a reload), a new app instance restores the session only from GET /api/auth/me', async () => {

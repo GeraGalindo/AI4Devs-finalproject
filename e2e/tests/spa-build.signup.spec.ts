@@ -44,8 +44,13 @@ test('a new user signs up, gets a session stored in PostgreSQL and keeps it afte
   const typed = uniqueEmail('Signup');
   const email = typed.toLowerCase();
 
-  // 1. Sin sesión, `/` lleva a `/signup`.
+  // 1. Sin sesión, `/` lleva a *Sign in* (D-3), que enlaza con `/signup` sin volver a consultar /me.
   await page.goto('/');
+  await expect(page).toHaveURL(/\/signin$/);
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
+  await expectNoHorizontalScroll(page);
+  await expectTouchTargets(page);
+  await page.getByRole('link', { name: 'Create an account' }).click();
   await expect(page).toHaveURL(/\/signup$/);
   await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
   await expect(page.getByText('Time zone: America/Bogota')).toBeVisible();

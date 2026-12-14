@@ -670,3 +670,65 @@ Implementado y validado **en local** en `feature/dev-008-profile-ui` (Prompt 58)
 | 57 | DEV-006, merge controlado (D-9) | Merge `d0a2a5b`; CI de `main` 843/843 ejecutadas |
 | 58 | DEV-008, implementación | En local, sin commit; se publica en el 59 |
 | 59 | DEV-008, estabilización (D-11) y preparación de la PR | Commit, push, PR y CI de `feature/dev-008-profile-ui`; sin merge |
+
+## 20. Nota posterior (2026-12-14): cierre de DEV-008 y DEV-007 en local
+
+### 20.1. Punto de control
+
+| Dato | Valor |
+|------|-------|
+| PR #31 (DEV-008) | Base `d0a2a5bacaa4940e32a7741e7c0fc8c4a698ef20`; commits `95ae5c18c93dd914ab39be18599a5da147eb3992` (Prompt 59) y `cf603f6445dcab1b7f71f4652b6c98142253de2d` (Prompt 60, head) |
+| CI de la PR #31 | [49125649822](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49125649822) (911/911) y, sobre el head final, [49128598575](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49128598575) (914/914); `pull_request`, intento 1, con el E2E |
+| *Merge commit* | `51168150cd2ac3c4bcb889583afb739ff943fd93` (2026-12-14T08:27:37Z); padres la base y el head, en ese orden; árbol `10defcd902e0d87188f354057896ee6e24badbe9`, igual al del head; 26 archivos, +1991 −28 |
+| CI de `main` | [49244327496](https://github.com/GeraGalindo/AI4Devs-finalproject/actions/runs/49244327496), `push`, intento 1: 900/900 ejecutadas, E2E omitido por diseño |
+| Base técnica actual | `5116815`: DEV-008 terminado técnicamente |
+
+**Fuentes de la evidencia:** la revisión independiente (ChatGPT) comprobó los metadatos de la PR, los dos jobs de CI y el diff de producción de `ProfilePage.tsx` y `profile.json`, sin ejecutar pruebas ni mutaciones y sin ser una *review* formal de GitHub. Claude comprobó en GitHub y en local los padres, el árbol, el diff, los commits, los recuentos de los logs, los *hashes* de las fuentes y la integridad documental.
+
+### 20.2. Decisiones del Product Owner
+
+| Id. | Decisión | Prompt |
+|-----|----------|--------|
+| D-15 | Texto de `reconciledSaved`: "Your saved profile already has these changes." | 60 |
+| D-16 | Tras un guardado correcto, si quedan cambios sin guardar no se muestra el aviso normal "Your profile has been saved.", sin texto nuevo | 60 |
+| D-17 | La consolidación documental del cierre de DEV-008 va en el siguiente incremento ordinario (DEV-007), sin PR documental aparte | 61 |
+| Cierre dudoso de *Sign out* | Con un fallo de red, `5xx` o una respuesta no válida, `logout` no se repite: se consulta una vez `GET /api/auth/me` (`401` → sesión cerrada; `200` → sigue abierta y se avisa; fallo → se avisa de que no se pudo confirmar); el usuario puede volver a pulsar *Sign out*, y el guardado del perfil está bloqueado mientras el cierre está en curso o sin confirmar | 62 |
+
+D-15, D-16 y D-17 son distintas de D15 (privacidad de rutas) y de D13 (la ficha del PR #27).
+
+### 20.3. DEV-008
+
+**Terminado técnicamente** (PR #31). El Prompt 60 corrigió la pérdida de lo editado durante un guardado en curso, con tres pruebas de regresión y tres mutaciones detectadas; la primera validación falló por `TS2532` en las pruebas nuevas y se corrigió con *optional chaining*. El recuento estático de 23 pruebas de `ProfilePage.test.tsx` del Prompt 59 eran 22 en ejecución (ahora 25), sin cambio en los totales. **Observación abierta:** al conciliar una escritura dudosa con el borrador ya editado, se conserva todo el borrador y los campos no tocados pueden no adoptar los valores canónicos; no se pierden datos y no se resuelve aquí. Detalle en `readme.md` (DEV-008 y 2.6).
+
+### 20.4. DEV-007
+
+Implementado y validado **en local** en `feature/dev-007-authentication-ui` (Prompt 62), **sin commit, PR ni CI**: *Sign in* (S-02), *Sign out* en S-05, `/signin` como destino sin sesión, al caducar y tras cerrar sesión (D-3), y el E2E real ampliado sin registros nuevos (5 registros y 3 intentos de `login` por ejecución). Detalle y criterios en `readme.md` (DEV-007 y 2.6). La vista provisional P1 sigue hasta *Today* (DEV-019).
+
+### 20.5. Aplazado y sin cambios
+
+D-12 (guarda de respuestas tardías sin prueba observable), D-13 (usuario de la sesión sin refrescar tras guardar el perfil), DEV-016 y DEV-017 (programa activo), SEC-002, CHORE-D3-004, la protección de `main`, la consolidación de pruebas (D3-07), Storybook, axe y la revisión visual (D-6), y la ficha del PR #27 (D13).
+
+### 20.6. Trazabilidad
+
+| Prompt | Tema | Resultado |
+|--------|------|-----------|
+| 60 | DEV-008, control de calidad final (D-15 y D-16) | Commit `cf603f6` en la PR #31; CI 914/914 |
+| 61 | DEV-008, merge controlado (D-17) | Merge `5116815`; CI de `main` 900/900 ejecutadas |
+| 62 | DEV-007, implementación y consolidación D-17 | En local, sin commit |
+| 63 | DEV-007, preparación de la PR (D-18 a D-21) | NO-GO antes de publicar: defecto de D-20 |
+| 64 | DEV-007, corrección (D-22), D-23 y preparación de la PR | Corrección y validación local (975); publicación según sus compuertas |
+
+### 20.7. Prompts 63 y 64: decisiones D-18 a D-23
+
+| Id. | Decisión | Prompt |
+|-----|----------|--------|
+| D-18 | Ratifica la semántica del cierre dudoso de §20.2: `204` o `401` actual → sesión cerrada; red, `5xx` o respuesta ilegible → una sola consulta a `GET /me`, nunca otro `POST`; `401` → cerrada; `200` → sigue abierta, se avisa y se libera *Save* sin borrar el borrador; si `/me` falla, la duda sigue visible y solo cabe reintentar a mano. *Save* bloqueado mientras el cierre está en curso o sin confirmar | 63 |
+| D-19 | Los textos nuevos del Prompt 62 quedan aprobados sin cambios | 63 |
+| D-20 | El cierre de sesión debe resistir la navegación, el desmontaje y las carreras con `PATCH` e inicios de sesión, demostrado con pruebas deterministas | 63 |
+| D-21 | Se conservan las dos guardas síncronas de *Sign in*: equivalentes en peticiones, con una diferencia de interfaz menor; sin pruebas artificiales | 63 |
+| D-22 | El `SessionProvider` es el único dueño de toda la operación de cierre (estado, guarda síncrona, `POST` y conciliación, identidad de la operación y época), que se reinicia al cambiar de época; sin bloquear la navegación ni guardar nada en el navegador | 64 |
+| D-23 | El inicio de sesión que responde después de salir de *Sign in* queda como observación aceptada, sin cambiar su comportamiento | 64 |
+
+**Prompt 63:** NO-GO antes de publicar. Los diagnósticos temporales (observacionales) mostraron que el estado del cierre vivía en la pantalla y se perdía al navegar (bloqueo de *Save*, aviso de duda y guarda contra otro `logout`). No se corrigió ni publicó nada, y las 28 rutas se restauraron byte a byte.
+
+**Prompt 64:** corrección D-22 en `SessionProvider.tsx`, `session.ts`, `SignOutSection.tsx` y `AppRoutes.tsx`, con 11 pruebas de regresión (5 en rojo con el código del Prompt 62 por sus aserciones) y 3 controles negativos detectados. D-23 se comprobó con un `fetch` que respeta la cancelación. Validación local: 297 + 482 + 12 + 169 + 15 = 975. **Límites:** el estado del cierre no sobrevive a una recarga ni se comparte entre pestañas; las guardas de la SPA no cancelan lo que el servidor ya haya hecho. Detalle en `readme.md` (DEV-007 y 2.6).

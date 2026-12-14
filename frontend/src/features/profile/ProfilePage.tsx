@@ -80,8 +80,10 @@ function settledDraft(current: ProfileDraft, submitted: ProfileDraft, saved: Pro
  *   (`settledDraft`), y el aviso de guardado solo se ve si no queda nada sin guardar.
  * - Con un programa activo, `409 AVAILABILITY_LOCKED` se muestra junto a los días (D-5). El selector
  *   desactivado y el aviso de la zona llegan con DEV-017.
+ * - `saveLocked` (DEV-007): mientras *Sign out* está en curso o sin confirmar, no se puede guardar.
+ *   Solo bloquea el envío; no cambia el borrador ni la conciliación.
  */
-export function ProfilePage() {
+export function ProfilePage({ saveLocked = false }: { saveLocked?: boolean } = {}) {
   const { t, i18n } = useTranslation(['profile', 'common', 'errors']);
   const authenticated = useAuthenticatedRequest();
 
@@ -195,7 +197,7 @@ export function ProfilePage() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current || load.status !== 'ready' || outcome?.kind === 'uncertain') return;
+    if (saveLocked || inFlight.current || load.status !== 'ready' || outcome?.kind === 'uncertain') return;
 
     const changes = changesFrom(draft, load.confirmed);
     const errors: FieldErrors = {};
@@ -299,7 +301,7 @@ export function ProfilePage() {
           onChange={(timezone) => edit({ ...draft, timezone })}
           error={fieldErrors.timezone}
         />
-        <Button type="submit" className="cc-profile__submit" loading={busy} disabled={uncertain}>
+        <Button type="submit" className="cc-profile__submit" loading={busy} disabled={uncertain || saveLocked}>
           {t('profile:save')}
         </Button>
       </form>

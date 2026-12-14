@@ -8,6 +8,7 @@
   "EMAIL_ALREADY_REGISTERED": "This email already has an account.",
   "RATE_LIMITED": "Too many attempts. Please wait and try again later.",
   "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
+  "INVALID_CREDENTIALS": "Incorrect email or password.",
   "NOT_FOUND": "We couldn't find what you were looking for.",
   "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
   "TEMPORARILY_UNAVAILABLE": "The service is temporarily unavailable. Please try again.",
