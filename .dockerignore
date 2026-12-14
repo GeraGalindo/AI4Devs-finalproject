@@ -1,0 +1,41 @@
+# Contexto de la imagen del preview (CHORE-PREVIEW-001). Solo entra lo que necesita el build:
+# manifiestos, lockfile, código, esquema, migraciones y test-fixtures. Nada de secretos, datos ni
+# artefactos. Un patrón con `**/` se aplica en cualquier carpeta; sin `**/`, solo en la raíz.
+# Estas reglas reducen el riesgo, pero no garantizan que no entre un secreto con otro nombre:
+# el release se construye siempre desde un checkout limpio del SHA (README, "Release").
+**/.git
+.github
+.claude
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+backend/src/generated
+
+# Variables de entorno reales, claves y certificados (los .env.example tampoco hacen falta)
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+**/*.pfx
+
+# Datos, copias de seguridad y volcados
+**/*.dump
+**/*.sql.gz
+**/backups
+deploy
+
+# Pruebas, informes, logs y editores
+**/coverage
+e2e/test-results
+e2e/playwright-report
+e2e/blob-report
+**/*.log
+.vscode
+.idea
+**/.DS_Store
+
+# Documentación de la raíz (no hace falta para el build)
+docs
+*.md
