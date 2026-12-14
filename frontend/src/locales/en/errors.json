@@ -10,5 +10,6 @@
   "UNAUTHENTICATED": "Your session has ended. Please sign in again.",
   "NOT_FOUND": "We couldn't find what you were looking for.",
   "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
-  "TEMPORARILY_UNAVAILABLE": "The service is temporarily unavailable. Please try again."
+  "TEMPORARILY_UNAVAILABLE": "The service is temporarily unavailable. Please try again.",
+  "AVAILABILITY_LOCKED": "Your training days can't be changed while a program is active."
 }

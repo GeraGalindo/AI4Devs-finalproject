@@ -74,7 +74,7 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(location()).toHaveTextContent('/');
   });
 
-  it('with a session, / is inside the app shell: top bar, main and only the Today tab, active (D-2)', async () => {
+  it('with a session, / is inside the app shell: top bar, main and the Today and Profile tabs, Today active (D-2)', async () => {
     stubApi([() => json(200, { user })]);
     renderAt('/');
     const signedIn = await screen.findByTestId('signed-in-as');
@@ -82,10 +82,12 @@ describe('AppRoutes (DEV-006 and DEV-007, partial)', () => {
     expect(screen.getByRole('banner')).toHaveTextContent('Today');
     const nav = screen.getByRole('navigation', { name: 'Main navigation' });
     const links = within(nav).getAllByRole('link');
-    // Navegación progresiva: sin pestañas de pantallas que aún no existen (Program, Progress, Profile).
-    expect(links.map((link) => link.textContent)).toEqual(['Today']);
+    // Navegación progresiva: sin pestañas de pantallas que aún no existen (Program y Progress).
+    expect(links.map((link) => link.textContent)).toEqual(['Today', 'Profile']);
     expect(links[0]).toHaveAttribute('aria-current', 'page');
     expect(links[0]).toHaveAttribute('href', '/');
+    expect(links[1]).not.toHaveAttribute('aria-current');
+    expect(links[1]).toHaveAttribute('href', '/profile');
   });
 
   it('the access screen, the loading status and the unavailable status are outside the app shell', async () => {
