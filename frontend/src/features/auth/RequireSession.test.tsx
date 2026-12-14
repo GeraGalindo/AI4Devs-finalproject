@@ -71,12 +71,12 @@ function ProtectedProbe() {
  * cuenta van a la par. Con un efecto pasivo, que React ejecuta después con su planificador
  * (`setImmediate` en jsdom), la prueba podía encontrar el elemento antes de que se contara.
  */
-let signUpMounts = 0;
-function SignUpProbe() {
+let signInMounts = 0;
+function SignInProbe() {
   useLayoutEffect(() => {
-    signUpMounts += 1;
+    signInMounts += 1;
   }, []);
-  return <p data-testid="signup">signup</p>;
+  return <p data-testid="signin">signin</p>;
 }
 
 function Location() {
@@ -89,7 +89,7 @@ function renderAt(path: string) {
       <MemoryRouter initialEntries={[path]}>
         <SessionProvider>
           <Routes>
-            <Route path="/signup" element={<SignUpProbe />} />
+            <Route path="/signin" element={<SignInProbe />} />
             <Route element={<RequireSession />}>
               <Route path="/" element={<ProtectedProbe />} />
             </Route>
@@ -104,7 +104,7 @@ function renderAt(path: string) {
 const location = () => screen.getByTestId('location');
 
 beforeEach(() => {
-  signUpMounts = 0;
+  signInMounts = 0;
   settledReads = 0;
 });
 
@@ -115,7 +115,7 @@ beforeEach(() => {
  */
 async function settled(reads: number) {
   await waitFor(() => expect(settledReads).toBe(reads));
-  await screen.findByTestId('signup');
+  await screen.findByTestId('signin');
 }
 
 afterEach(() => {
@@ -149,15 +149,15 @@ describe('RequireSession', () => {
     stubApi([() => Promise.reject(new TypeError('Failed to fetch'))]);
     renderAt('/');
     expect(await screen.findByRole('alert')).toBeInTheDocument();
-    expect(screen.queryByTestId('signup')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('signin')).not.toBeInTheDocument();
     expect(location()).toHaveTextContent('/');
   });
 
-  it('without a session goes to /signup (until Sign in exists, D-3)', async () => {
+  it('without a session goes to /signin (D-3)', async () => {
     stubApi([apiError(401, 'UNAUTHENTICATED')]);
     renderAt('/');
-    expect(await screen.findByTestId('signup')).toBeInTheDocument();
-    expect(location()).toHaveTextContent('/signup');
+    expect(await screen.findByTestId('signin')).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
     expect(screen.queryByTestId('protected')).not.toBeInTheDocument();
   });
 
@@ -165,23 +165,23 @@ describe('RequireSession', () => {
     const { calls } = stubApi([me200], [apiError(401, 'UNAUTHENTICATED')]);
     renderAt('/');
     await userEvent.click(await screen.findByRole('button', { name: 'read' }));
-    expect(await screen.findByTestId('signup')).toBeInTheDocument();
-    expect(location()).toHaveTextContent('/signup');
+    expect(await screen.findByTestId('signin')).toBeInTheDocument();
+    expect(location()).toHaveTextContent('/signin');
     expect(screen.queryByTestId('protected')).not.toBeInTheDocument();
     expect(calls('/api/auth/me')).toBe(1);
     expect(calls(PROTECTED)).toBe(1);
     await settled(1);
-    expect(signUpMounts).toBe(1);
+    expect(signInMounts).toBe(1);
   });
 
   it('two requests failing with 401 at the same time produce a single transition', async () => {
     stubApi([me200], [apiError(401, 'UNAUTHENTICATED'), apiError(401, 'UNAUTHENTICATED')]);
     renderAt('/');
     await userEvent.click(await screen.findByRole('button', { name: 'read twice' }));
-    expect(await screen.findByTestId('signup')).toBeInTheDocument();
+    expect(await screen.findByTestId('signin')).toBeInTheDocument();
     await settled(2);
-    expect(signUpMounts).toBe(1);
-    expect(location()).toHaveTextContent('/signup');
+    expect(signInMounts).toBe(1);
+    expect(location()).toHaveTextContent('/signin');
   });
 
   it.each([

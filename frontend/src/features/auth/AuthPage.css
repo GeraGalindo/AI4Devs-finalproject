@@ -47,3 +47,33 @@
   align-items: flex-start;
   gap: var(--space-3);
 }
+
+/* Enlace entre *Sign in* y *Sign up* (DEV-007): `color-accent` para enlaces (design-system §2), 44 px de alto. */
+.cc-auth-page__switch {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.cc-auth-page__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  color: var(--color-accent);
+  font-weight: var(--text-label-weight);
+  text-decoration: underline;
+  text-underline-offset: var(--focus-ring-offset);
+}
+
+/* *Sign out* en S-05 (DEV-007): botón secundario a todo el ancho, con su aviso encima. */
+.cc-sign-out {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.cc-sign-out__button {
+  width: 100%;
+}

@@ -2,8 +2,8 @@ import { apiRequest, isRecord } from '../../shared/api/client';
 import type { PublicUser } from './types';
 
 /**
- * Llamadas de autenticación: restaurar la sesión (DEV-006) y registrarse (DEV-007). `login` y
- * `logout` quedan fuera de la Entrega 2.
+ * Llamadas de autenticación (DEV-006 y DEV-007): restaurar la sesión, registrarse, iniciar sesión y
+ * cerrarla. La *cookie* de sesión es `HttpOnly`: ninguna de estas funciones ve ni guarda el token.
  */
 export function parsePublicUser(value: unknown): PublicUser {
   if (
@@ -48,4 +48,26 @@ export function register(input: RegisterInput, signal?: AbortSignal): Promise<Pu
     parse: parseUserResponse,
     ...(signal ? { signal } : {}),
   });
+}
+
+export interface LoginInput {
+  email: string;
+  password: string;
+}
+
+/** `POST /api/auth/login`: `200 { user }` y la cookie de sesión; `401 INVALID_CREDENTIALS` si no coinciden. */
+export function login(input: LoginInput, signal?: AbortSignal): Promise<PublicUser> {
+  return apiRequest('POST', '/api/auth/login', {
+    body: input,
+    parse: parseUserResponse,
+    ...(signal ? { signal } : {}),
+  });
+}
+
+/**
+ * `POST /api/auth/logout`, sin cuerpo: `204`, revoca todas las sesiones del usuario y borra la
+ * cookie. Es idempotente (también `204` sin sesión válida).
+ */
+export function logout(signal?: AbortSignal): Promise<void> {
+  return apiRequest('POST', '/api/auth/logout', signal ? { signal } : {});
 }

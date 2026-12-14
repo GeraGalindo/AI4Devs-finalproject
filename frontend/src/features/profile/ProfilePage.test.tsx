@@ -146,11 +146,11 @@ describe('ProfilePage: load (HU-06, HU-07 and CT-02)', () => {
     expect(api.gets()).toHaveLength(1);
   });
 
-  it('a 401 UNAUTHENTICATED on GET /api/profile ends the session and leads to /signup (DEV-006 CA5)', async () => {
+  it('a 401 UNAUTHENTICATED on GET /api/profile ends the session and leads to /signin (DEV-006 CA5, D-3)', async () => {
     const api = stubApi({ 'GET /api/auth/me': [ok({ user })], 'GET /api/profile': [apiError(401, 'UNAUTHENTICATED')] });
     renderProfile();
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
-    expect(screen.getByTestId('location')).toHaveTextContent('/signup');
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.getByTestId('location')).toHaveTextContent('/signin');
     expect(screen.queryByRole('heading', { name: 'Profile' })).not.toBeInTheDocument();
     expect(api.mes()).toHaveLength(1);
   });
@@ -300,13 +300,13 @@ describe('ProfilePage: save (HU-06, HU-07, CT-05)', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('/profile');
   });
 
-  it('a 401 UNAUTHENTICATED on the PATCH leads to /signup, without repeating it', async () => {
+  it('a 401 UNAUTHENTICATED on the PATCH leads to /signin, without repeating it', async () => {
     const api = stubApi({ 'GET /api/auth/me': [ok({ user })], 'GET /api/profile': [ok(saved)], 'PATCH /api/profile': [apiError(401, 'UNAUTHENTICATED')] });
     renderProfile();
     await ready();
     await userEvent.click(day('Sunday'));
     await userEvent.click(save());
-    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(api.patches()).toHaveLength(1);
     expect(api.mes()).toHaveLength(1);
   });

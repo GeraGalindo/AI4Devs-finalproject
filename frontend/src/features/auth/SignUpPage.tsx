@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { translateErrorCode } from '../../i18n/errors';
 import { ApiError } from '../../shared/api/client';
 import { Button } from '../../shared/ui/Button';
@@ -220,6 +220,12 @@ export function SignUpPage() {
             {t('auth:signUp.submit')}
           </Button>
         </form>
+        <p className="cc-auth-page__switch">
+          {t('auth:signUp.haveAccount')}{' '}
+          <Link className="cc-auth-page__link" to="/signin">
+            {t('auth:signUp.toSignIn')}
+          </Link>
+        </p>
       </Card>
     </main>
   );

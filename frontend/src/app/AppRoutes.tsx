@@ -3,6 +3,9 @@ import { Navigate, Outlet, Route, Routes, useMatch } from 'react-router';
 import { HomeRoute } from '../features/auth/HomeRoute';
 import { RequireSession } from '../features/auth/RequireSession';
 import { SessionBoundary } from '../features/auth/SessionBoundary';
+import { SignInRoute } from '../features/auth/SignInRoute';
+import { signOutBlocksWrites, useSignOut } from '../features/auth/session';
+import { SignOutSection } from '../features/auth/SignOutSection';
 import { SignUpRoute } from '../features/auth/SignUpRoute';
 import { DiagnosticsPage } from '../features/diagnostics/DiagnosticsPage';
 import { ProfilePage } from '../features/profile/ProfilePage';
@@ -54,13 +57,29 @@ function AuthenticatedLayout() {
 }
 
 /**
- * Rutas de la SPA (DEV-006 y DEV-007, parciales):
+ * `/profile` (S-04 y S-05): el perfil (DEV-008) y *Sign out* (DEV-007). *Sign out* va fuera de
+ * `ProfilePage` para estar disponible también si el perfil no carga. El guardado se bloquea mientras
+ * el cierre está en curso o sin confirmar; ese estado es de `SessionProvider` (D-22), así que se
+ * conserva al navegar.
+ */
+function ProfileRoute() {
+  const { state } = useSignOut();
+  return (
+    <div className="cc-profile-route">
+      <ProfilePage saveLocked={signOutBlocksWrites(state)} />
+      <SignOutSection />
+    </div>
+  );
+}
+
+/**
+ * Rutas de la SPA (DEV-006, DEV-007 y DEV-008):
  * - `/diagnostics`: la vista técnica de DEV-001, fuera de la sesión (no consulta `/api/auth/me`);
  * - dentro de `SessionBoundary` (restaura la sesión con `/me`):
- *   - `/signup`, fuera de la estructura con sesión: con sesión lleva a `/`;
+ *   - `/signin` y `/signup`, fuera de la estructura con sesión: con sesión llevan a `/`;
  *   - las rutas protegidas (`RequireSession` y `AuthenticatedLayout`): `/`, que muestra la vista
- *     provisional hasta *Today* (S-06), y `/profile` (S-04 y S-05, DEV-008). Sin sesión, o si
- *     caduca durante el uso, → `/signup`;
+ *     provisional hasta *Today* (S-06), y `/profile` (S-04 y S-05). Sin sesión, si caduca durante
+ *     el uso o tras *Sign out*, → `/signin` (D-3);
  * - cualquier otra ruta: a `/`.
  */
 export function AppRoutes() {
@@ -68,11 +87,12 @@ export function AppRoutes() {
     <Routes>
       <Route path="/diagnostics" element={<DiagnosticsPage />} />
       <Route element={<SessionBoundary />}>
+        <Route path="/signin" element={<SignInRoute />} />
         <Route path="/signup" element={<SignUpRoute />} />
         <Route element={<RequireSession />}>
           <Route element={<AuthenticatedLayout />}>
             <Route path="/" element={<HomeRoute />} />
-            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile" element={<ProfileRoute />} />
           </Route>
         </Route>
       </Route>

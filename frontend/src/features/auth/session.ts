@@ -52,6 +52,42 @@ export function useSession(): Session {
   return session;
 }
 
+/** Por qué el último *Sign out* no cerró la sesión. Los textos los pone la pantalla. */
+export type SignOutFailure =
+  /** `logout` falló sin respuesta fiable, pero `GET /me` confirmó que la sesión sigue abierta. */
+  | { reason: 'stillSignedIn' }
+  /** El servidor rechazó `logout` con un error definitivo (por ejemplo, `403`). */
+  | { reason: 'rejected'; code: string | undefined };
+
+/**
+ * Estado del cierre de sesión (DEV-007, D-22). Vive en `SessionProvider`, no en la pantalla: sobrevive
+ * a la navegación (*Profile* → *Today* → *Profile*) y se reinicia al cambiar la época de la sesión.
+ * - `idle`: sin cierre en curso; `failure`, el aviso del último intento.
+ * - `pending`: `logout` o su conciliación con `GET /me` en curso. Bloquea *Save* y otro envío.
+ * - `uncertain`: no se sabe si la sesión se cerró. Bloquea *Save*; solo admite reintentar a mano.
+ */
+export type SignOutState = { kind: 'idle'; failure?: SignOutFailure } | { kind: 'pending' } | { kind: 'uncertain' };
+
+export interface SignOut {
+  state: SignOutState;
+  /** Cierra la sesión. Si ya hay un cierre en curso, no hace nada (guarda síncrona). Nunca se repite sola. */
+  signOut(): void;
+}
+
+export const SignOutContext = createContext<SignOut | undefined>(undefined);
+
+/** El cierre de sesión compartido (D-22). */
+export function useSignOut(): SignOut {
+  const signOut = useContext(SignOutContext);
+  if (!signOut) throw new Error('useSignOut() must be used inside <SessionProvider>');
+  return signOut;
+}
+
+/** `true` mientras el cierre impide escribir (*Save*): en curso o sin confirmar. */
+export function signOutBlocksWrites(state: SignOutState): boolean {
+  return state.kind === 'pending' || state.kind === 'uncertain';
+}
+
 /** `401 UNAUTHENTICATED`: la única respuesta que significa "la sesión ya no es válida". */
 export function isSessionExpiry(error: unknown): boolean {
   return error instanceof ApiError && error.kind === 'http' && error.status === 401 && error.code === 'UNAUTHENTICATED';
